@@ -9,7 +9,7 @@
 
 <body>
     <div class="container">
-        <h1>Source</h1>
+        <h1>ソース</h1>
         <p>読み込んだSMFファイルの情報とトラック一覧を表示します</p>
         <div class="image-wrapper">
             <div class="image-area">
@@ -19,28 +19,28 @@
 
         <p>画面項目</p>
         <ul>
-            <li>File Info：読み込んだファイルの基本情報
+            <li>ファイル情報：読み込んだファイルの基本情報
                 <ul>
-                    <li>Path：読み込んだファイルのパスが表示されます</li>
-                    <li>Reload：ファイルを再読み込みします</li>
-                    <li>Format：SMFフォーマット（Format0など）が表示されます</li>
-                    <li>Track Count：トラック数が表示されます</li>
-                    <li>Division：タイムベース（分解能）が表示されます</li>
-                    <li>MIDI Type：MIDIファイルの種別（XGなど）が表示されます</li>
+                    <li>パス：読み込んだファイルのパスが表示されます</li>
+                    <li>再読み込み：確認のうえ、ファイルを再読み込みします</li>
+                    <li>フォーマット：SMFフォーマット（Format0など）が表示されます</li>
+                    <li>トラック数：トラック数が表示されます</li>
+                    <li>分解能：タイムベース（分解能）が表示されます</li>
+                    <li>MIDIタイプ：MIDIファイルの種別（XGなど）が表示されます</li>
                 </ul>
             </li>
             <li>タブ切り替え
                 <ul>
-                    <li>Tracks：トラック一覧（No / Track Name / CH / Events）を表示します</li>
-                    <li>Tempo：テンポ情報を表示します</li>
-                    <li>Key：調（キー）情報を表示します</li>
-                    <li>Lyric：歌詞データを表示します</li>
+                    <li>トラック：トラック一覧（No / トラック名 / CH / イベント数）を表示します</li>
+                    <li>テンポ：テンポ情報を表示します</li>
+                    <li>キー：調（キー）情報を表示します</li>
+                    <li>歌詞：歌詞データを表示します</li>
                     <li>SRT：字幕（SRT）データを表示します</li>
                 </ul>
             </li>
         </ul>
 
-        <h2>Tracks タブ</h2>
+        <h2>トラック タブ</h2>
         <p>読み込んだSMF内の各トラックを一覧表示します</p>
         <div class="image-wrapper">
             <div class="image-area">
@@ -61,7 +61,7 @@
                         <td>トラック番号</td>
                     </tr>
                     <tr>
-                        <td>Track Name</td>
+                        <td>トラック名</td>
                         <td>トラック名</td>
                     </tr>
                     <tr>
@@ -69,7 +69,7 @@
                         <td>MIDIチャンネル</td>
                     </tr>
                     <tr>
-                        <td>Events</td>
+                        <td>イベント数</td>
                         <td>トラック内のイベント数</td>
                     </tr>
                 </tbody>
@@ -79,7 +79,7 @@
             行を選択して右クリックすると、そのトラックのイベントを詳細表示できます（詳しくは「トラック情報詳細表示」を参照）。
         </div>
 
-        <h2>Tempo タブ</h2>
+        <h2>テンポ タブ</h2>
         <p>ファイル内のテンポ変化イベントを一覧表示します</p>
         <div class="image-wrapper">
             <div class="image-area">
@@ -96,22 +96,22 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Measure</td>
+                        <td>小節</td>
                         <td>イベントの位置（小節：拍：ティック）</td>
                     </tr>
                     <tr>
-                        <td>Ticks</td>
+                        <td>ティック</td>
                         <td>イベントの位置（ティック単位の絶対値）</td>
                     </tr>
                     <tr>
-                        <td>Message</td>
+                        <td>メッセージ</td>
                         <td>テンポ変化の内容（例：Tempo bpm=100.00）</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <h2>Key タブ</h2>
+        <h2>キー タブ</h2>
         <p>ファイル内の調（キー）設定イベントを一覧表示します</p>
         <div class="image-wrapper">
             <div class="image-area">
@@ -128,22 +128,22 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Measure</td>
+                        <td>小節</td>
                         <td>イベントの位置（小節：拍：ティック）</td>
                     </tr>
                     <tr>
-                        <td>Ticks</td>
+                        <td>ティック</td>
                         <td>イベントの位置（ティック単位の絶対値）</td>
                     </tr>
                     <tr>
-                        <td>Message</td>
+                        <td>メッセージ</td>
                         <td>調の設定内容（例：KeySignature ロ短調）</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <h2>Lyric タブ</h2>
+        <h2>歌詞 タブ</h2>
         <p>ファイル内の歌詞イベントをテキスト表示します</p>
         <div class="image-wrapper">
             <div class="image-area">

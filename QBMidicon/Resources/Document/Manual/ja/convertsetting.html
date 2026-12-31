@@ -9,7 +9,7 @@
 
 <body>
     <div class="container">
-        <h1>Convert Setting</h1>
+        <h1>コンバート設定</h1>
         <p>変換処理に関する各種オプションを設定します</p>
         <div class="image-wrapper">
             <img src="image/ConvertSetting.png" alt="QBMidiconの画面イメージ" />
@@ -28,46 +28,46 @@
                 <tbody>
                     <!-- Common -->
                     <tr>
-                        <td rowspan="6">Common</td>
-                        <td>Channel Fix</td>
+                        <td rowspan="6">共通</td>
+                        <td>チャンネルを固定</td>
                         <td>On/Off</td>
                         <td>各トラックのチャンネル番号を１に固定します（ドラムトラックは１０になります）</td>
                     </tr>
                     <tr>
-                        <td>Insert Track Name</td>
+                        <td>トラック名を挿入</td>
                         <td>On/Off</td>
                         <td>トラック名（原則インストゥルメント名）を自動挿入します</td>
                     </tr>
                     <tr>
-                        <td>Remove Program Change</td>
+                        <td>プログラムチェンジを削除</td>
                         <td>On/Off</td>
                         <td>プログラムチェンジイベントを除去します</td>
                     </tr>
                     <tr>
-                        <td>Replace Note On</td>
+                        <td>ノートオンを置換</td>
                         <td>On/Off</td>
                         <td>ヴェロシティ値０のノートオンイベントをノートオフイベントに置き換えます</td>
                     </tr>
                     <tr>
-                        <td>Create Code Track</td>
+                        <td>コードトラックを作成</td>
                         <td>On/Off</td>
                         <td>コード情報用のトラックを作成します</td>
                     </tr>
                     <tr>
-                        <td>Text Encoding</td>
+                        <td>文字コード</td>
                         <td>UTF8 ほか</td>
                         <td>テキストデータの文字エンコーディングを指定します</td>
                     </tr>
 
                     <!-- Lyric -->
                     <tr>
-                        <td rowspan="2">Lyric</td>
-                        <td>Adjustment</td>
+                        <td rowspan="2">歌詞</td>
+                        <td>補正</td>
                         <td>On/Off</td>
                         <td>歌詞データのタイミングなどを調整します</td>
                     </tr>
                     <tr>
-                        <td>Padding Plus</td>
+                        <td>余白を追加</td>
                         <td>On/Off</td>
                         <td>歌詞の区切りに padding（+）を付与します</td>
                     </tr>
@@ -75,20 +75,20 @@
                     <!-- SRT -->
                     <tr>
                         <td rowspan="2">SRT</td>
-                        <td>SRT Offset</td>
+                        <td>SRTオフセット</td>
                         <td>ms（例：-300）</td>
-                        <td>SRT字幕データの表示タイミング調整時間をします</td>
+                        <td>SRT字幕データの表示タイミング調整時間を整数で指定します。Enterキーまたは入力欄から移動した時点で確定し、Escキーで入力を取り消せます</td>
                     </tr>
                     <tr>
-                        <td>Remove Comment</td>
+                        <td>コメントを削除</td>
                         <td>On/Off</td>
                         <td>SRTデータ内のコメントを除去します</td>
                     </tr>
 
                     <!-- XF Option -->
                     <tr>
-                        <td>XF Option</td>
-                        <td>XFStyle Convert</td>
+                        <td>XFオプション</td>
+                        <td>XFスタイルを変換</td>
                         <td>On/Off</td>
                         <td>XF形式の場合に拡張データ（コード、リハーサルマーク）を変換します</td>
                     </tr>
