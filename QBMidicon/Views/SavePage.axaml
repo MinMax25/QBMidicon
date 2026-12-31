@@ -28,11 +28,19 @@
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBox Grid.Column="0" Text="{Binding Param.FolderPath, Mode=TwoWay}" />
                             <Button
+                                x:Name="SelectFolderButton"
                                 Grid.Column="1"
+                                Width="32"
+                                Height="32"
                                 Margin="6,0,0,0"
-                                Content="..."
+                                Padding="0"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
                                 ToolTip.Tip="{loc:Loc Key=QBMidicon.Resources.Save_SelectFolder}"
-                                Command="{Binding SelectFolderCommand}" />
+                                AutomationProperties.Name="{loc:Loc Key=QBMidicon.Resources.Save_SelectFolder}"
+                                Command="{Binding SelectFolderCommand}">
+                                <PathIcon Classes="QBIcon" Width="18" Height="18" Data="{StaticResource OpenFolderIcon}" />
+                            </Button>
                         </Grid>
                     </StackPanel>
                 </HeaderedContentControl>

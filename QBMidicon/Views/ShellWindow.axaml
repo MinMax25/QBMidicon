@@ -58,8 +58,9 @@
                         VerticalContentAlignment="Center"
                         Background="Transparent"
                         ToolTip.Tip="{loc:Loc Key=QBMidicon.Resources.ShellHamburgerButtonName}"
+                        AutomationProperties.Name="{loc:Loc Key=QBMidicon.Resources.ShellHamburgerButtonName}"
                         Command="{Binding TogglePaneCommand}">
-                        <PathIcon Width="20" Height="20" Data="{StaticResource MenuIcon}" />
+                        <PathIcon Classes="QBIcon" Width="24" Height="24" Data="{StaticResource MenuIcon}" />
                     </Button>
 
                     <ListBox
@@ -77,8 +78,9 @@
                                 <Grid Height="44" ColumnDefinitions="48,*" ToolTip.Tip="{Binding Label}">
                                     <PathIcon
                                         Grid.Column="0"
-                                        Width="20"
-                                        Height="20"
+                                        Classes="QBIcon"
+                                        Width="24"
+                                        Height="24"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         Data="{Binding Icon}" />
@@ -109,8 +111,9 @@
                                 <Grid Height="44" ColumnDefinitions="48,*" ToolTip.Tip="{Binding Label}">
                                     <PathIcon
                                         Grid.Column="0"
-                                        Width="20"
-                                        Height="20"
+                                        Classes="QBIcon"
+                                        Width="24"
+                                        Height="24"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         Data="{Binding Icon}" />

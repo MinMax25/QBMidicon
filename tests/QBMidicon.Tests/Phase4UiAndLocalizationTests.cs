@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -851,6 +852,129 @@ public sealed class Phase4UiAndLocalizationTests
             finally
             {
                 saveWindow.Close();
+                SettingService.ApplyLanguage("en-US");
+            }
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task R05_UiIconsResolveWith24x24TemplateAndThemeSupportAndSaveFolderButtonAccessible()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            SettingService.ApplyLanguage("en-US");
+
+            var app = Application.Current;
+            Assert.NotNull(app);
+
+            string[] iconKeys =
+            [
+                "MenuIcon",
+                "SourceDataPageIcon",
+                "ConvertedDataPageIcon",
+                "EventFilterPageIcon",
+                "ConvertSettingPageIcon",
+                "SettingPageIcon",
+                "OpenFolderIcon",
+            ];
+
+            foreach (var key in iconKeys)
+            {
+                Assert.True(app.TryGetResource(key, null, out var res), $"Missing icon resource: {key}");
+                var geometry = Assert.IsAssignableFrom<Geometry>(res);
+                Assert.True(geometry.Bounds.Width > 0 && geometry.Bounds.Height > 0, $"Empty geometry bounds: {key}");
+            }
+
+            // ページ見出しアイコン（QBIcon + PageIcon = 24x24 DIP）
+            var midiData = new MidiData();
+            var tempSettingPath = Path.Combine(Path.GetTempPath(), $"QBMidicon_R05_{Guid.NewGuid():N}.toml");
+            var settingService = new SettingService(new TomlSettingStore<AppSettings>(tempSettingPath), new ThemeSelectorService());
+            var windowService = new WindowService(new ServiceCollection().BuildServiceProvider());
+
+            var sourceVm = new SourceDataViewModel(midiData, settingService, new FakeDialogService(), windowService);
+            var convertedVm = new ConvertedDataViewModel(midiData, windowService);
+            var filterVm = new EventFilterViewModel();
+            var convertSettingVm = new ConvertSettingPageViewModel();
+            var settingVm = new SettingViewModel(settingService);
+
+            UserControl[] pages =
+            [
+                new SourceDataPage { DataContext = sourceVm },
+                new ConvertedDataPage { DataContext = convertedVm },
+                new EventFilterPage { DataContext = filterVm },
+                new ConvertSettingPage { DataContext = convertSettingVm },
+                new SettingPage { DataContext = settingVm },
+            ];
+
+            try
+            {
+                foreach (var page in pages)
+                {
+                    var host = new Window { Width = 1000, Height = 640, Content = page };
+                    try
+                    {
+                        host.Show();
+                        host.UpdateLayout();
+
+                        var pageIcon = page.GetVisualDescendants().OfType<PathIcon>().First();
+                        Assert.Contains("QBIcon", pageIcon.Classes);
+                        Assert.Contains("PageIcon", pageIcon.Classes);
+                        Assert.Equal(24d, pageIcon.Width);
+                        Assert.Equal(24d, pageIcon.Height);
+                        Assert.NotNull(pageIcon.Data);
+
+                        var canvas = pageIcon.GetVisualDescendants().OfType<Canvas>().Single();
+                        Assert.Equal(24d, canvas.Width);
+                        Assert.Equal(24d, canvas.Height);
+                    }
+                    finally
+                    {
+                        host.Close();
+                    }
+                }
+
+                // SavePage のフォルダー選択ボタン（OpenFolderIcon 18x18 DIP + ツールチップ・アクセシビリティ名）
+                var saveVm = new SaveViewModel(new FakeDialogService());
+                var saveWindow = new SavePage { DataContext = saveVm };
+                try
+                {
+                    saveWindow.Show();
+                    saveWindow.UpdateLayout();
+
+                    var folderButton = saveWindow.FindControl<Button>("SelectFolderButton");
+                    Assert.NotNull(folderButton);
+                    Assert.Equal("Select Folder", ToolTip.GetTip(folderButton));
+                    Assert.Equal("Select Folder", AutomationProperties.GetName(folderButton));
+
+                    var folderIcon = folderButton.GetVisualDescendants().OfType<PathIcon>().Single();
+                    Assert.Contains("QBIcon", folderIcon.Classes);
+                    Assert.Equal(18d, folderIcon.Width);
+                    Assert.Equal(18d, folderIcon.Height);
+                    Assert.NotNull(folderIcon.Data);
+
+                    SettingService.ApplyLanguage("ja-JP");
+                    Assert.Equal("フォルダーを選択", ToolTip.GetTip(folderButton));
+                    Assert.Equal("フォルダーを選択", AutomationProperties.GetName(folderButton));
+                }
+                finally
+                {
+                    saveWindow.Close();
+                }
+            }
+            finally
+            {
+                sourceVm.Dispose();
+                convertedVm.Dispose();
+                filterVm.Dispose();
+                convertSettingVm.Dispose();
+                settingVm.Dispose();
+                if (File.Exists(tempSettingPath))
+                {
+                    File.Delete(tempSettingPath);
+                }
+
                 SettingService.ApplyLanguage("en-US");
             }
         }, TestContext.Current.CancellationToken);

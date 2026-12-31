@@ -14,7 +14,7 @@
             Margin="{StaticResource MediumLeftMargin}"
             VerticalAlignment="Center"
             Orientation="Horizontal">
-            <PathIcon Width="20" Height="20" Margin="8,2,0,0" Data="{StaticResource ConvertSettingPageIcon}" />
+            <PathIcon Classes="QBIcon PageIcon" Data="{StaticResource ConvertSettingPageIcon}" />
             <TextBlock
                 Classes="PageTitle"
                 Text="{loc:Loc Key=QBMidicon.Resources.Title_ConvertSettingPage}" />
