@@ -23,6 +23,7 @@
                             DockPanel.Dock="Top"
                             Margin="16,12,16,4"
                             Content="{TemplateBinding Header}"
+                            Foreground="{DynamicResource QBPrimaryText}"
                             FontSize="14"
                             FontWeight="SemiBold" />
                         <ContentPresenter
@@ -89,8 +90,22 @@
         <Setter Property="Background" Value="{DynamicResource ExpanderHeaderBackground}" />
     </Style>
 
+    <!-- TabControl / TabItem (R09: ページタイトルより控えめな見出しサイズへ調整) -->
+    <Style Selector="TabItem">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
     <Style Selector="Button">
         <Setter Property="CornerRadius" Value="5" />
+    </Style>
+
+    <Style Selector="Button.Primary">
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
 
 </Styles>

@@ -11,7 +11,7 @@ using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
 
-[DIPage<ConvertedDataPage>]
+[DIPage<ConvertedDataPage>(CacheMode = PageCacheMode.Enabled)]
 public partial class ConvertedDataViewModel : ViewModelBase
 {
     private readonly MidiData _midiData;
@@ -52,6 +52,7 @@ public partial class ConvertedDataViewModel : ViewModelBase
 
     private void SetDetail()
     {
+        SelectedTrack = null;
         Tracks.Clear();
         foreach (var track in _midiData.Tracks)
         {

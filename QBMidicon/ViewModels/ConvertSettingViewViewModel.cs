@@ -6,7 +6,7 @@ using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
 
-[DIPage<ConvertSettingPage>]
+[DIPage<ConvertSettingPage>(CacheMode = PageCacheMode.Enabled)]
 public partial class ConvertSettingPageViewModel : ViewModelBase
 {
     [ObservableProperty]

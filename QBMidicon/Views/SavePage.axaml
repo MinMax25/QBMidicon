@@ -9,48 +9,77 @@
     Title="{Binding Title}"
     Icon="/Resources/QB.ico"
     WindowStartupLocation="CenterOwner"
+    ShowInTaskbar="False"
+    CanMinimize="False"
+    CanMaximize="False"
     CanResize="False"
-    Width="760"
-    Height="340"
+    Width="720"
+    Height="440"
     Background="{DynamicResource QBWorkspaceBackground}">
-    <StackPanel Margin="12" Spacing="8">
-        <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Save_Folder}">
+    <Grid Margin="16" RowDefinitions="*,Auto" RowSpacing="12">
+        <ScrollViewer
+            Grid.Row="0"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Disabled">
             <StackPanel Spacing="4">
-                <TextBlock Text="{loc:Loc Key=QBMidicon.Resources.Save_FolderPath}" />
-                <Grid ColumnDefinitions="*,Auto">
-                    <TextBox Grid.Column="0" Text="{Binding Param.FolderPath, Mode=TwoWay}" />
-                    <Button
-                        Grid.Column="1"
-                        Margin="6,0,0,0"
-                        Content="..."
-                        ToolTip.Tip="{loc:Loc Key=QBMidicon.Resources.Save_SelectFolder}"
-                        Command="{Binding SelectFolderCommand}" />
-                </Grid>
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Save_Folder}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{loc:Loc Key=QBMidicon.Resources.Save_FolderPath}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" Text="{Binding Param.FolderPath, Mode=TwoWay}" />
+                            <Button
+                                Grid.Column="1"
+                                Margin="6,0,0,0"
+                                Content="..."
+                                ToolTip.Tip="{loc:Loc Key=QBMidicon.Resources.Save_SelectFolder}"
+                                Command="{Binding SelectFolderCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Save_Files}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{loc:Loc Key=QBMidicon.Resources.Save_FileNamePrefix}" />
+                            <TextBox Text="{Binding Param.FileName, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <WrapPanel Orientation="Horizontal">
+                            <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_RawData}" IsChecked="{Binding Param.IsRawData, Mode=TwoWay}" />
+                            <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_FilteredData}" IsChecked="{Binding Param.IsFilteredData, Mode=TwoWay}" />
+                            <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_LyricTrackData}" IsChecked="{Binding Param.IsLyricTrackData, Mode=TwoWay}" />
+                            <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_LyricTextData}" IsChecked="{Binding Param.IsLyricTextData, Mode=TwoWay}" />
+                            <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_LyricSrtData}" IsChecked="{Binding Param.IsLyricSRTData, Mode=TwoWay}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </HeaderedContentControl>
             </StackPanel>
-        </HeaderedContentControl>
+        </ScrollViewer>
 
-        <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Save_Files}">
-            <StackPanel Spacing="8">
-                <StackPanel Spacing="4">
-                    <TextBlock Text="{loc:Loc Key=QBMidicon.Resources.Save_FileNamePrefix}" />
-                    <TextBox Text="{Binding Param.FileName, Mode=TwoWay}" />
-                </StackPanel>
-
-                <WrapPanel Orientation="Horizontal">
-                    <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_RawData}" IsChecked="{Binding Param.IsRawData, Mode=TwoWay}" />
-                    <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_FilteredData}" IsChecked="{Binding Param.IsFilteredData, Mode=TwoWay}" />
-                    <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_LyricTrackData}" IsChecked="{Binding Param.IsLyricTrackData, Mode=TwoWay}" />
-                    <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_LyricTextData}" IsChecked="{Binding Param.IsLyricTextData, Mode=TwoWay}" />
-                    <CheckBox Margin="4" MinWidth="135" Content="{loc:Loc Key=QBMidicon.Resources.Save_LyricSrtData}" IsChecked="{Binding Param.IsLyricSRTData, Mode=TwoWay}" />
-                </WrapPanel>
-            </StackPanel>
-        </HeaderedContentControl>
-
-        <Button
-            HorizontalAlignment="Stretch"
-            HorizontalContentAlignment="Center"
-            Margin="4"
-            Content="{loc:Loc Key=QBMidicon.Resources.Common_Save}"
-            Command="{Binding SaveCommand}" />
-    </StackPanel>
+        <StackPanel
+            Grid.Row="1"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button
+                x:Name="SaveButton"
+                Classes="Primary"
+                MinWidth="110"
+                MinHeight="34"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                IsDefault="True"
+                Content="{loc:Loc Key=QBMidicon.Resources.Common_Save}"
+                Command="{Binding SaveCommand}" />
+            <Button
+                x:Name="CancelButton"
+                MinWidth="110"
+                MinHeight="34"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                IsCancel="True"
+                Content="{loc:Loc Key=QBMidicon.Resources.Button_Cancel}"
+                Command="{Binding CancelCommand}" />
+        </StackPanel>
+    </Grid>
 </Window>

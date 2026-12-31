@@ -13,6 +13,12 @@ public partial class SavePage : Window
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
         KeyDown += OnWindowKeyDown;
+        Opened += OnWindowOpened;
+    }
+
+    private void OnWindowOpened(object sender, EventArgs e)
+    {
+        Activate();
     }
 
     private void OnDataContextChanged(object sender, EventArgs e)

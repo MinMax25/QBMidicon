@@ -57,6 +57,13 @@ public partial class SaveViewModel : ViewModelBase, IParameterReceiver, IResultP
         CloseRequested?.Invoke(this, EventArgs.Empty);
     }
 
+    [RelayCommand]
+    private void Cancel()
+    {
+        Result = null;
+        CloseRequested?.Invoke(this, EventArgs.Empty);
+    }
+
     public void ReceiveParameter(object parameter)
     {
         if (parameter is not SaveParameter p)

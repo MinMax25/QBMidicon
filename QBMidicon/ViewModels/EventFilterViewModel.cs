@@ -8,7 +8,7 @@ using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
 
-[DIPage<EventFilterPage>]
+[DIPage<EventFilterPage>(CacheMode = PageCacheMode.Enabled)]
 public partial class EventFilterViewModel : ViewModelBase
 {
     [ObservableProperty]

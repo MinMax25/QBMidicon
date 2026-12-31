@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
@@ -6,7 +7,15 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
 using libMidi.SMF;
+using libQBAvalonia.Attributes;
+using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
+using libQBAvalonia.Settings;
+using libQBAvalonia.UndoRedo;
+using libQBAvalonia.WindowServices;
+using Microsoft.Extensions.DependencyInjection;
+using QBMidicon.Contracts.Services;
+using QBMidicon.Models;
 using QBMidicon.Services;
 using QBMidicon.ViewModels;
 using QBMidicon.Views;
@@ -271,6 +280,299 @@ public sealed class Phase4UiAndLocalizationTests
             }
 
             await Task.CompletedTask;
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task R09_R10_TabControlFontSizeAndTrackDetailMeasureColumnWidthAreAdjusted()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            SettingService.ApplyLanguage("en-US");
+
+            var app = Application.Current;
+            Assert.NotNull(app);
+
+            // R09: TabItem 見出しサイズがページタイトル(24)より控えめ(15)に設定されていること
+            Assert.True(app.TryGetResource("LargeFontSize", null, out var pageTitleSizeObj));
+            Assert.True(app.TryGetResource("TabItemHeaderFontSize", null, out var tabSizeObj));
+            var pageTitleSize = Assert.IsType<double>(pageTitleSizeObj);
+            var tabHeaderSize = Assert.IsType<double>(tabSizeObj);
+            Assert.True(tabHeaderSize < pageTitleSize, $"TabItemHeaderFontSize ({tabHeaderSize}) should be smaller than LargeFontSize ({pageTitleSize}).");
+            Assert.Equal(15d, tabHeaderSize);
+
+            var midiData = new MidiData();
+            var tempSettingPath = Path.Combine(Path.GetTempPath(), $"QBMidicon_R09_{Guid.NewGuid():N}.toml");
+            var settingService = new SettingService(new TomlSettingStore<AppSettings>(tempSettingPath), new ThemeSelectorService());
+            var sourceVm = new SourceDataViewModel(midiData, settingService, new FakeDialogService(), new WindowService(new ServiceCollection().BuildServiceProvider()));
+            var sourcePage = new SourceDataPage { DataContext = sourceVm };
+            var host = new Window { Width = 1000, Height = 640, Content = sourcePage };
+
+            try
+            {
+                host.Show();
+                host.UpdateLayout();
+
+                var tabItems = sourcePage.GetVisualDescendants().OfType<TabItem>().ToList();
+                Assert.Equal(5, tabItems.Count);
+                Assert.All(tabItems, ti => Assert.Equal(15d, ti.FontSize));
+            }
+            finally
+            {
+                host.Close();
+                sourceVm.Dispose();
+                if (File.Exists(tempSettingPath))
+                {
+                    File.Delete(tempSettingPath);
+                }
+            }
+
+            // R10: TrackDetailWindow の小節列が 00001:01:000 を省略せず表示できる初期幅であること
+            var detailVm = new TrackDetailViewModel();
+            var detail = new TrackDetailWindow { DataContext = detailVm };
+            try
+            {
+                detail.Show();
+                detail.UpdateLayout();
+
+                var grid = detail.GetVisualDescendants().OfType<DataGrid>().Single();
+                var measureCol = grid.Columns[1];
+                Assert.True(measureCol.Width.Value >= 156, $"Measure column Width ({measureCol.Width.Value}) is too narrow.");
+                Assert.True(measureCol.MinWidth >= 136, $"Measure column MinWidth ({measureCol.MinWidth}) is too narrow.");
+            }
+            finally
+            {
+                detail.Close();
+                detailVm.Dispose();
+            }
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task R11_MainFivePagesAreCachedReusedUpdatedAndDisposedProperly()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            SettingService.ApplyLanguage("en-US");
+
+            // メイン5ページがすべて PageCacheMode.Enabled で登録されていること
+            Type[] mainPageVmTypes =
+            [
+                typeof(SourceDataViewModel),
+                typeof(ConvertedDataViewModel),
+                typeof(EventFilterViewModel),
+                typeof(ConvertSettingPageViewModel),
+                typeof(SettingViewModel),
+            ];
+
+            foreach (var vmType in mainPageVmTypes)
+            {
+                var attr = vmType.GetCustomAttribute<DIPageAttribute>();
+                Assert.NotNull(attr);
+                Assert.Equal(PageCacheMode.Enabled, attr.CacheMode);
+            }
+
+            var tempSettingPath = Path.Combine(Path.GetTempPath(), $"QBMidicon_R11_{Guid.NewGuid():N}.toml");
+            var services = new ServiceCollection();
+            services.AddSingleton<IPageService, PageService>();
+            services.AddSingleton<INavigationService, NavigationService>();
+            services.AddSingleton<ISettingStore<AppSettings>>(new TomlSettingStore<AppSettings>(tempSettingPath));
+            services.AddSingleton<IDialogService, FakeDialogService>();
+            services.AddSingleton<IUndoManager, UndoManager>();
+            services.AddSingleton<IWindowService, WindowService>();
+            services.AddSingleton<MidiData>();
+            DIAttributeRegistrar.Register(services, typeof(App).Assembly);
+
+            var provider = services.BuildServiceProvider();
+            var enabledHost = new Panel();
+            var disabledHost = new ContentControl();
+            var hostWindow = new Window
+            {
+                Width = 1000,
+                Height = 640,
+                Content = new Grid { Children = { enabledHost, disabledHost } }
+            };
+
+            try
+            {
+                hostWindow.Show();
+                var nav = provider.GetRequiredService<INavigationService>();
+                var pageService = provider.GetRequiredService<IPageService>();
+                var midiData = provider.GetRequiredService<MidiData>();
+                nav.Initialize(enabledHost, disabledHost);
+
+                // 初回生成のインスタンスを記録
+                var firstViews = new Dictionary<Type, Control>();
+                var firstVms = new Dictionary<Type, object?>();
+                foreach (var vmType in mainPageVmTypes)
+                {
+                    Assert.True(nav.NavigateTo(vmType.FullName!));
+                    var visible = Assert.Single(enabledHost.Children, c => c.IsVisible);
+                    firstViews[vmType] = visible;
+                    firstVms[vmType] = visible.DataContext;
+                }
+
+                // Source ページのタブ選択状態を変更してから他ページへ往復
+                Assert.True(nav.NavigateTo(typeof(SourceDataViewModel).FullName!));
+                hostWindow.UpdateLayout();
+                var sourcePage = Assert.IsType<SourceDataPage>(firstViews[typeof(SourceDataViewModel)]);
+                var sourceTab = sourcePage.GetVisualDescendants().OfType<TabControl>().Single();
+                sourceTab.SelectedIndex = 2;
+
+                // 2周目遷移：同一の View / ViewModel が再利用されること
+                foreach (var vmType in mainPageVmTypes.Skip(1).Concat([typeof(SourceDataViewModel)]))
+                {
+                    Assert.True(nav.NavigateTo(vmType.FullName!));
+                    var visible = Assert.Single(enabledHost.Children, c => c.IsVisible);
+                    Assert.Same(firstViews[vmType], visible);
+                    Assert.Same(firstVms[vmType], visible.DataContext);
+                }
+
+                // タブ状態が維持されていること
+                Assert.Equal(2, sourceTab.SelectedIndex);
+
+                // データ更新時に無効な選択がクリアされ、イベント購読が重複しないこと
+                var sourceVm = Assert.IsType<SourceDataViewModel>(firstVms[typeof(SourceDataViewModel)]);
+                var convertedVm = Assert.IsType<ConvertedDataViewModel>(firstVms[typeof(ConvertedDataViewModel)]);
+                var dummyTrack = new TrackItemViewModel(new libMidi.SMF.Track(midiData));
+                convertedVm.SelectedTrack = dummyTrack;
+                int tracksNotifyCount = 0;
+                sourceVm.PropertyChanged += (_, e) =>
+                {
+                    if (e.PropertyName == nameof(SourceDataViewModel.Tracks))
+                    {
+                        tracksNotifyCount++;
+                    }
+                };
+
+                midiData.Converted?.Invoke(midiData, EventArgs.Empty);
+                Assert.Null(convertedVm.SelectedTrack);
+                Assert.Equal(1, tracksNotifyCount);
+
+                // 終了時解放：PageService.Dispose() でキャッシュ済み ViewModel の購読が解除されること
+                nav.UnsubscribeNavigation();
+                ((IDisposable)pageService).Dispose();
+
+                midiData.Converted?.Invoke(midiData, EventArgs.Empty);
+                Assert.Equal(1, tracksNotifyCount);
+            }
+            finally
+            {
+                hostWindow.Close();
+                provider.Dispose();
+                if (File.Exists(tempSettingPath))
+                {
+                    File.Delete(tempSettingPath);
+                }
+            }
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task R12_SaveDialogFitsAllControlsAndButtonsInFixedSizeAndExecutesCommands()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+
+            var app = Application.Current;
+            Assert.NotNull(app);
+            var originalTheme = app.RequestedThemeVariant;
+
+            try
+            {
+                foreach (var lang in new[] { "en-US", "ja-JP" })
+                {
+                    foreach (var theme in new[] { ThemeVariant.Dark, ThemeVariant.Light })
+                    {
+                        SettingService.ApplyLanguage(lang);
+                        app.RequestedThemeVariant = theme;
+
+                        var vm = new SaveViewModel(new FakeDialogService());
+                        vm.ReceiveParameter(new SaveParameter
+                        {
+                            FolderPath = @"C:\Temp\Out",
+                            FileName = "sample_song",
+                            IsRawData = true,
+                            IsFilteredData = true,
+                            IsLyricTrackData = true,
+                            IsLyricTextData = false,
+                            IsLyricSRTData = true,
+                        });
+
+                        var window = new SavePage { DataContext = vm };
+                        try
+                        {
+                            window.Show();
+                            window.UpdateLayout();
+
+                            Assert.False(window.CanResize);
+                            Assert.False(window.ShowInTaskbar);
+                            Assert.False(window.CanMinimize);
+                            Assert.False(window.CanMaximize);
+
+                            var checkBoxes = window.GetVisualDescendants().OfType<CheckBox>().ToList();
+                            Assert.Equal(5, checkBoxes.Count);
+
+                            var saveButton = window.FindControl<Button>("SaveButton");
+                            var cancelButton = window.FindControl<Button>("CancelButton");
+                            Assert.NotNull(saveButton);
+                            Assert.NotNull(cancelButton);
+                            Assert.True(saveButton.IsVisible);
+                            Assert.True(cancelButton.IsVisible);
+                            Assert.True(saveButton.Bounds.Width >= 100 && saveButton.Bounds.Height >= 30);
+                            Assert.True(cancelButton.Bounds.Width >= 100 && cancelButton.Bounds.Height >= 30);
+
+                            // 固定ウィンドウのクライアント領域内に全5チェックボックスと保存/キャンセルボタンが収まること
+                            var clientBounds = new Rect(0, 0, window.Bounds.Width, window.Bounds.Height);
+                            foreach (var ctrl in checkBoxes.Cast<Control>().Concat([saveButton, cancelButton]))
+                            {
+                                var topLeft = ctrl.TranslatePoint(new Point(0, 0), window);
+                                var bottomRight = ctrl.TranslatePoint(new Point(ctrl.Bounds.Width, ctrl.Bounds.Height), window);
+                                Assert.NotNull(topLeft);
+                                Assert.NotNull(bottomRight);
+                                Assert.True(topLeft.Value.Y >= 0 && bottomRight.Value.Y <= clientBounds.Height + 0.5,
+                                    $"Control '{ctrl.Name ?? ctrl.GetType().Name}' clipped vertically in {lang}/{theme}: [{topLeft.Value.Y}..{bottomRight.Value.Y}] vs {clientBounds.Height}");
+                                Assert.True(topLeft.Value.X >= 0 && bottomRight.Value.X <= clientBounds.Width + 0.5,
+                                    $"Control '{ctrl.Name ?? ctrl.GetType().Name}' clipped horizontally in {lang}/{theme}: [{topLeft.Value.X}..{bottomRight.Value.X}] vs {clientBounds.Width}");
+                            }
+                        }
+                        finally
+                        {
+                            window.Close();
+                        }
+                    }
+                }
+
+                // コマンド動作検証：Save / Cancel
+                SettingService.ApplyLanguage("en-US");
+                var saveVm = new SaveViewModel(new FakeDialogService());
+                saveVm.ReceiveParameter(new SaveParameter { FolderPath = @"C:\Out", FileName = "test" });
+                bool saveClosed = false;
+                saveVm.CloseRequested += (_, _) => saveClosed = true;
+                saveVm.SaveCommand.Execute(null);
+                Assert.True(saveClosed);
+                var savedResult = Assert.IsType<SaveParameter>(saveVm.GetResult());
+                Assert.Equal(@"C:\Out", savedResult.FolderPath);
+                Assert.Equal("test", savedResult.FileName);
+
+                var cancelVm = new SaveViewModel(new FakeDialogService());
+                bool cancelClosed = false;
+                cancelVm.CloseRequested += (_, _) => cancelClosed = true;
+                cancelVm.CancelCommand.Execute(null);
+                Assert.True(cancelClosed);
+                Assert.Null(cancelVm.GetResult());
+            }
+            finally
+            {
+                app.RequestedThemeVariant = originalTheme;
+                SettingService.ApplyLanguage("en-US");
+            }
         }, TestContext.Current.CancellationToken);
     }
 }

@@ -8,6 +8,8 @@
         <ResourceDictionary>
             <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, Meiryo UI</FontFamily>
             <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+            <x:Double x:Key="TabItemHeaderFontSize">15</x:Double>
+            <x:Double x:Key="TabItemMinHeight">36</x:Double>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="QBWorkspaceBackground" Color="#1B1E24" />

@@ -8,7 +8,7 @@ using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
 
-[DIPage<SettingPage>]
+[DIPage<SettingPage>(CacheMode = PageCacheMode.Enabled)]
 public partial class SettingViewModel : ViewModelBase
 {
     private readonly ISettingService _settingService;

@@ -18,7 +18,7 @@ using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
 
-[DIPage<SourceDataPage>]
+[DIPage<SourceDataPage>(CacheMode = PageCacheMode.Enabled)]
 public partial class SourceDataViewModel : ViewModelBase
 {
     private readonly MidiData _midiData;
@@ -92,6 +92,7 @@ public partial class SourceDataViewModel : ViewModelBase
 
     private void OnMidiDataConverted(object sender, EventArgs e)
     {
+        SelectedTrack = null;
         OnPropertyChanged(nameof(Tracks));
         OnPropertyChanged(nameof(FilePath));
         OnPropertyChanged(nameof(Format));
@@ -103,6 +104,12 @@ public partial class SourceDataViewModel : ViewModelBase
 
         SetDetail();
         CanReload = !string.IsNullOrWhiteSpace(FilePath);
+    }
+
+    public override void OnNavigatedTo(object parameter)
+    {
+        // Convert Settings の SRTOffset / SRTRemoveComment 変更をキャッシュ済み画面へ反映する
+        OnPropertyChanged(nameof(SRT));
     }
 
     [RelayCommand]
