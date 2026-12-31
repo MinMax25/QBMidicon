@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.VisualTree;
 using libQBAvalonia.Attributes;
 using QBMidicon.Contracts.Services;
 using QBMidicon.Contracts.ViewModels;
@@ -124,13 +126,29 @@ public class NavigationService : INavigationService
 
         foreach (var child in _enabledHost.Children)
         {
-            child.IsVisible = page != null && mode == PageCacheMode.Enabled && ReferenceEquals(child, page);
+            var show = page != null && mode == PageCacheMode.Enabled && ReferenceEquals(child, page);
+            var reappearing = show && !child.IsVisible;
+            child.IsVisible = show;
+
+            if (reappearing)
+            {
+                RemeasureDescendants(child);
+            }
         }
 
         var disabledContent = page != null && mode == PageCacheMode.Disabled ? page : null;
         if (!ReferenceEquals(_disabledHost.Content, disabledContent))
         {
             _disabledHost.Content = disabledContent;
+        }
+    }
+
+    // 非表示中に言語が変わると、以前の文字幅のまま表示される（タブ見出しの欠け）ため測り直す
+    private static void RemeasureDescendants(Control page)
+    {
+        foreach (var element in page.GetVisualDescendants().OfType<Layoutable>())
+        {
+            element.InvalidateMeasure();
         }
     }
 

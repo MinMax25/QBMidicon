@@ -146,6 +146,23 @@ public sealed class Phase4UiAndLocalizationTests
     }
 
     [Fact]
+    public async Task SourceMeasureColumnsAreWideEnoughForFullPosition()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(async () =>
+        {
+            var page = new SourceDataPage();
+            var widths = page.GetLogicalDescendants().OfType<DataGrid>()
+                .SelectMany(g => g.Columns.OfType<DataGridTextColumn>().Take(1))
+                .Select(c => c.Width.Value)
+                .ToList();
+
+            // Tempo と Key の先頭列。日本語表示の実機で 120 は末尾が省略されたため Track Detail と同じ幅にする
+            Assert.Equal(2, widths.Count(w => w == 156));
+            await Task.CompletedTask;
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
     public async Task R07_AllAddedLocalizationKeysResolveInEnglishAndJapanese()
     {
         await HeadlessTestSession.Instance.Value.Dispatch(async () =>

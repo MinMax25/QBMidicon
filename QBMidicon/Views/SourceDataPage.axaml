@@ -105,7 +105,7 @@
                         IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn
-                                Width="120"
+                                Width="156"
                                 MinWidth="90"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}"
                                 Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
@@ -137,7 +137,7 @@
                         IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn
-                                Width="120"
+                                Width="156"
                                 MinWidth="90"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}"
                                 Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
