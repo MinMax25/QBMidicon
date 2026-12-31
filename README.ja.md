@@ -2,6 +2,7 @@
 
 [English](README.md) | **日本語**
 
+[![Version](https://img.shields.io/badge/Version-3.0.0-brightgreen)](https://github.com/MinMax25/QBMidicon/releases)
 [![MIT License](https://img.shields.io/badge/License-MIT-blue)](QBMidicon/LICENSE.txt)
 [![.NET 10.0](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 [![Avalonia UI 12.2.2](https://img.shields.io/badge/Avalonia%20UI-12.2.2-purple)](https://www.nuget.org/packages/Avalonia/12.2.2)
@@ -12,8 +13,6 @@
 <img src="QBMidicon/Resources/Document/Manual/image/logo.png" alt="QBMidiconのアプリアイコン" width="64" height="64">
 
 QBMidiconは、SMF（Standard MIDI File）を読み込み、DAWで使いやすい形式にフィルタリング・変換するWindowsアプリです。3.0系は、従来のWPF版を引き継ぐAvalonia版です。
-
-> **3.0.0はまだ公開していません。** 現在[GitHub Releases](https://github.com/MinMax25/QBMidicon/releases)にあるのは、旧WPF版（2.0.1以前）です。
 
 ![コンバート済の画面。サンプル曲のトラックごとに、チャンネル、イベント数、歌詞の一致率、音域を表示。](QBMidicon/Resources/Document/Manual/image/ConvertedData.png)
 
@@ -51,7 +50,7 @@ QBMidiconは、SMF（Standard MIDI File）を読み込み、DAWで使いやす�
 
 ## 配布と動作環境
 
-3.0.0は、Windows x64向けのフレームワーク依存形式のZIP `QBMidicon-v3.0.0-win-x64.zip` で配布する予定です。アプリ、実行時依存ファイル、日本語・英語の操作ガイドを含みます。
+3.0.0は、Windows x64向けのフレームワーク依存形式のZIP `QBMidicon-v3.0.0-win-x64.zip` で配布しています。アプリ、実行時依存ファイル、日本語・英語の操作ガイドを含みます。
 
 **必要なもの**：Windows（x64）と、.NET 10 ランタイム（x64）。配布物にランタイムは含みません（.NET デスクトップ ランタイム 10（x64）を導入済みなら追加は不要です）。開発と動作確認はWindows 11（x64）で行っています。ほかの版のWindowsでは動作を確認していません。
 

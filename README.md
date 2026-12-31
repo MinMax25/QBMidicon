@@ -2,6 +2,7 @@
 
 **English** | [日本語](README.ja.md)
 
+[![Version](https://img.shields.io/badge/Version-3.0.0-brightgreen)](https://github.com/MinMax25/QBMidicon/releases)
 [![MIT License](https://img.shields.io/badge/License-MIT-blue)](QBMidicon/LICENSE.txt)
 [![.NET 10.0](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 [![Avalonia UI 12.2.2](https://img.shields.io/badge/Avalonia%20UI-12.2.2-purple)](https://www.nuget.org/packages/Avalonia/12.2.2)
@@ -12,8 +13,6 @@
 <img src="QBMidicon/Resources/Document/Manual/image/logo.png" alt="QBMidicon application icon" width="64" height="64">
 
 QBMidicon is a Windows tool that loads Standard MIDI Files (SMF) and filters and converts them into a form that is easier to use in a DAW. The 3.0 series continues the original WPF application with an Avalonia interface.
-
-> **Version 3.0.0 has not been released yet.** The builds currently on [GitHub Releases](https://github.com/MinMax25/QBMidicon/releases) are the earlier WPF versions (2.0.1 and older).
 
 ![The Converted page listing the tracks of a sample song with their channels, event counts, lyric match rates, and note ranges.](QBMidicon/Resources/Document/Manual/image/ConvertedData.png)
 
@@ -51,7 +50,7 @@ The lyric text and SRT files are written only when the source file contains XF k
 
 ## Downloads and requirements
 
-Version 3.0.0 will be distributed as a framework-dependent Windows x64 ZIP file, `QBMidicon-v3.0.0-win-x64.zip`. It contains the application, its runtime dependencies, and the Japanese and English user guides.
+Version 3.0.0 is distributed as a framework-dependent Windows x64 ZIP file, `QBMidicon-v3.0.0-win-x64.zip`. It contains the application, its runtime dependencies, and the Japanese and English user guides.
 
 **Requirements:** Windows (x64) and the .NET 10 Runtime (x64). The runtime is not included in the download; the .NET Desktop Runtime 10 (x64) also contains it. Development and testing are done on Windows 11 (x64); other Windows versions have not been tested.
 
