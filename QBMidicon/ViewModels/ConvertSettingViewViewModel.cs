@@ -126,25 +126,15 @@ public partial class ConvertSettingPageViewModel : ViewModelBase
 
         var trimmed = (value ?? string.Empty).Trim();
 
-        // 空欄や符号のみの編集途中状態は許容し、直前の妥当な設定値を維持する
+        // 入力中は文字列の検証とエラー表示のみ行い、確定前の設定値は変更しない
         if (trimmed.Length == 0 || trimmed == "-" || trimmed == "+")
         {
             SetSrtOffsetError(SrtOffsetErrorKind.None);
             return;
         }
 
-        if (TryParseSrtOffset(trimmed, out var parsed, out var errorKind))
+        if (TryParseSrtOffset(trimmed, out _, out var errorKind))
         {
-            _isSyncingSrtOffsetText = true;
-            try
-            {
-                SRTOffset = parsed;
-            }
-            finally
-            {
-                _isSyncingSrtOffsetText = false;
-            }
-
             SetSrtOffsetError(SrtOffsetErrorKind.None);
             return;
         }
@@ -157,11 +147,19 @@ public partial class ConvertSettingPageViewModel : ViewModelBase
         var trimmed = (SRTOffsetText ?? string.Empty).Trim();
         if (TryParseSrtOffset(trimmed, out var parsed, out _))
         {
+            var normalized = parsed.ToString(CultureInfo.InvariantCulture);
             _isSyncingSrtOffsetText = true;
             try
             {
-                SRTOffset = parsed;
-                SRTOffsetText = parsed.ToString(CultureInfo.InvariantCulture);
+                if (SRTOffset != parsed)
+                {
+                    SRTOffset = parsed;
+                }
+
+                if (!string.Equals(SRTOffsetText, normalized, StringComparison.Ordinal))
+                {
+                    SRTOffsetText = normalized;
+                }
             }
             finally
             {
@@ -172,7 +170,7 @@ public partial class ConvertSettingPageViewModel : ViewModelBase
             return;
         }
 
-        // 不正値・空欄・符号のみで確定された場合は設定値を破壊せず直前の妥当値へ復元する
+        // 不正値・空欄・符号のみで確定された場合は設定値を破壊せず編集前の確定値へ復元する
         CancelSRTOffsetEdit();
     }
 

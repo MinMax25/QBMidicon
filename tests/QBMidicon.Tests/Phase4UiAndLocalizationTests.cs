@@ -2,6 +2,8 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
@@ -587,11 +589,16 @@ public sealed class Phase4UiAndLocalizationTests
             SettingService.ApplyLanguage("en-US");
 
             var originalOffset = SMFConverter.Def.Setting.SRTOffset;
-            SMFConverter.Def.Setting.SRTOffset = 100;
+            SMFConverter.Def.Setting.SRTOffset = -250;
 
             var vm = new ConvertSettingPageViewModel();
             var page = new ConvertSettingPage(vm);
             var host = new Window { Width = 1000, Height = 700, Content = page };
+
+            var tempSettingPath = Path.Combine(Path.GetTempPath(), $"QBMidicon_R13_{Guid.NewGuid():N}.toml");
+            var midiData = new MidiData();
+            var settingService = new SettingService(new TomlSettingStore<AppSettings>(tempSettingPath), new ThemeSelectorService());
+            var sourceVm = new SourceDataViewModel(midiData, settingService, new FakeDialogService(), new WindowService(new ServiceCollection().BuildServiceProvider()));
 
             try
             {
@@ -602,72 +609,146 @@ public sealed class Phase4UiAndLocalizationTests
                 var errorText = page.FindControl<TextBlock>("SrtOffsetErrorText");
                 Assert.NotNull(textBox);
                 Assert.NotNull(errorText);
-                Assert.Equal("100", vm.SRTOffsetText);
+                Assert.Equal("-250", textBox.Text);
                 Assert.False(vm.HasSRTOffsetError);
                 Assert.False(DataValidationErrors.GetHasErrors(textBox));
 
-                // 編集途中の空欄・負号のみは許容し、直前の妥当値を破壊しない
-                vm.SRTOffsetText = string.Empty;
-                Assert.Equal(100, vm.SRTOffset);
-                Assert.Equal(100, SMFConverter.Def.Setting.SRTOffset);
-                Assert.False(vm.HasSRTOffsetError);
-                Assert.False(DataValidationErrors.GetHasErrors(textBox));
+                static void RaiseKey(TextBox tb, Key key)
+                {
+                    tb.RaiseEvent(new KeyEventArgs
+                    {
+                        RoutedEvent = InputElement.KeyDownEvent,
+                        Key = key,
+                        Source = tb
+                    });
+                }
 
-                vm.SRTOffsetText = "-";
-                Assert.Equal(100, vm.SRTOffset);
-                Assert.Equal(100, SMFConverter.Def.Setting.SRTOffset);
-                Assert.False(vm.HasSRTOffsetError);
+                static void RaiseLostFocus(TextBox tb)
+                {
+                    tb.RaiseEvent(new RoutedEventArgs(InputElement.LostFocusEvent, tb));
+                }
 
-                // 負値の妥当な整数は即時反映
-                vm.SRTOffsetText = "-250";
+                // 1. -250 から全削除し、"9999999999999" を 1 文字ずつ逐次入力しても途中値(999999999等)で設定が上書きされないこと
+                textBox.Text = string.Empty;
                 Assert.Equal(-250, vm.SRTOffset);
                 Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
                 Assert.False(vm.HasSRTOffsetError);
+                Assert.False(DataValidationErrors.GetHasErrors(textBox));
 
-                // 不正文字：設定を破壊せず、生の例外ではなくローカライズ済み短文エラーを表示
-                vm.SRTOffsetText = "abc";
+                const string overflowInput = "9999999999999";
+                var progressive = string.Empty;
+                foreach (var ch in overflowInput)
+                {
+                    progressive += ch;
+                    textBox.Text = progressive;
+                    Assert.Equal(-250, vm.SRTOffset);
+                    Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
+                    Assert.False(DataValidationErrors.GetHasErrors(textBox));
+                }
+
+                Assert.True(vm.HasSRTOffsetError);
+                Assert.Equal("Value is out of range.", vm.SRTOffsetError);
+
+                // Enter で編集前の確定値 -250 へ復元されること（999999999 にならない）
+                RaiseKey(textBox, Key.Enter);
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
+                Assert.Equal("-250", textBox.Text);
+                Assert.False(vm.HasSRTOffsetError);
+
+                // 2. 不正文字の逐次入力：設定を破壊せず日英エラー表示・即時言語切替
+                textBox.Text = "a";
+                textBox.Text = "ab";
+                textBox.Text = "abc";
                 Assert.Equal(-250, vm.SRTOffset);
                 Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
                 Assert.True(vm.HasSRTOffsetError);
                 Assert.Equal("Enter a valid integer.", vm.SRTOffsetError);
                 Assert.DoesNotContain("Exception", vm.SRTOffsetError, StringComparison.OrdinalIgnoreCase);
 
-                // 日本語切替時にエラー文言も即時更新
                 SettingService.ApplyLanguage("ja-JP");
                 Assert.Equal("整数を入力してください。", vm.SRTOffsetError);
 
-                // 範囲外値：設定を破壊せず範囲外エラーを表示
-                vm.SRTOffsetText = "9999999999999";
+                // フォーカス移動（LostFocus）で編集前の確定値 -250 へ復元
+                RaiseLostFocus(textBox);
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal("-250", textBox.Text);
+                Assert.False(vm.HasSRTOffsetError);
+
+                // 3. 妥当な未確定値（1234）を入力中に Esc を押すと未確定値が破棄され -250 へ復元
+                textBox.Text = "1";
+                textBox.Text = "12";
+                textBox.Text = "123";
+                textBox.Text = "1234";
                 Assert.Equal(-250, vm.SRTOffset);
                 Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
-                Assert.True(vm.HasSRTOffsetError);
-                Assert.Equal("入力値が範囲外です。", vm.SRTOffsetError);
-
-                // 不正状態のまま確定（フォーカス移動相当）しても直前の妥当値へ復元し設定を保護
-                vm.CommitSRTOffset();
-                Assert.Equal(-250, vm.SRTOffset);
-                Assert.Equal("-250", vm.SRTOffsetText);
                 Assert.False(vm.HasSRTOffsetError);
 
-                // 空欄で取消（Escape相当）しても直前の妥当値へ復元
-                vm.SRTOffsetText = string.Empty;
-                vm.CancelSRTOffsetEdit();
+                RaiseKey(textBox, Key.Escape);
                 Assert.Equal(-250, vm.SRTOffset);
-                Assert.Equal("-250", vm.SRTOffsetText);
-                Assert.False(vm.HasSRTOffsetError);
+                Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
+                Assert.Equal("-250", textBox.Text);
 
-                // 符号付き正数の確定で正規化・即時反映
-                vm.SRTOffsetText = " +500 ";
-                vm.CommitSRTOffset();
+                // 4. 妥当値の Enter 確定と、後続 LostFocus での二重更新防止
+                int offsetChangeCount = 0;
+                vm.PropertyChanged += (_, e) =>
+                {
+                    if (e.PropertyName == nameof(ConvertSettingPageViewModel.SRTOffset))
+                    {
+                        offsetChangeCount++;
+                    }
+                };
+
+                textBox.Text = " +500 ";
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal(0, offsetChangeCount);
+
+                RaiseKey(textBox, Key.Enter);
                 Assert.Equal(500, vm.SRTOffset);
-                Assert.Equal("500", vm.SRTOffsetText);
                 Assert.Equal(500, SMFConverter.Def.Setting.SRTOffset);
+                Assert.Equal("500", textBox.Text);
+                Assert.Equal(1, offsetChangeCount);
+
+                // Enter 後の LostFocus で二重更新されないこと
+                RaiseLostFocus(textBox);
+                Assert.Equal(500, vm.SRTOffset);
+                Assert.Equal(1, offsetChangeCount);
+
+                // 5. LostFocus での負値確定と、Reload なしでの Source ページ SRT 更新通知
+                textBox.Text = "-";
+                Assert.Equal(500, vm.SRTOffset);
                 Assert.False(vm.HasSRTOffsetError);
+
+                textBox.Text = "-120";
+                Assert.Equal(500, vm.SRTOffset);
+
+                RaiseLostFocus(textBox);
+                Assert.Equal(-120, vm.SRTOffset);
+                Assert.Equal(-120, SMFConverter.Def.Setting.SRTOffset);
+                Assert.Equal("-120", textBox.Text);
+                Assert.Equal(2, offsetChangeCount);
+
+                int srtNotifyCount = 0;
+                sourceVm.PropertyChanged += (_, e) =>
+                {
+                    if (e.PropertyName == nameof(SourceDataViewModel.SRT))
+                    {
+                        srtNotifyCount++;
+                    }
+                };
+                sourceVm.OnNavigatedTo(null);
+                Assert.Equal(1, srtNotifyCount);
             }
             finally
             {
                 host.Close();
                 vm.Dispose();
+                sourceVm.Dispose();
+                if (File.Exists(tempSettingPath))
+                {
+                    File.Delete(tempSettingPath);
+                }
+
                 SMFConverter.Def.Setting.SRTOffset = originalOffset;
                 SettingService.ApplyLanguage("en-US");
             }
