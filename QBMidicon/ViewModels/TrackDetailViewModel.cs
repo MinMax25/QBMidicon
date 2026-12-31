@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using libMidi.SMF;
 using libMidi.SMF.interfaces;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.Localization;
 using libQBAvalonia.WindowServices;
 using QBMidicon.Views;
 
@@ -57,6 +58,15 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
         PopulateFilters(SMFConverter.Def.InitChannelVoice, _filterChannelVoice);
         PopulateFilters(SMFConverter.Def.InitSysEx, _filterSysEx);
         PopulateFilters(SMFConverter.Def.InitControlChange, _filterControlChange);
+        LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
+    }
+
+    private void OnLocalizationChanged(object sender, PropertyChangedEventArgs e)
+    {
+        foreach (var item in AllFilters)
+        {
+            item.RefreshDisplayName();
+        }
     }
 
     private void PopulateFilters<T>(Dictionary<string, T> source, ObservableCollection<FilterItem> target)
@@ -249,6 +259,7 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
     {
         if (disposing)
         {
+            LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
             foreach (var item in AllFilters)
             {
                 item.PropertyChanged -= OnFilterPropertyChanged;

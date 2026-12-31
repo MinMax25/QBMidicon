@@ -74,7 +74,7 @@
                         <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterMeta}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                    <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -87,7 +87,7 @@
                         <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterChannelVoice}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                    <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -100,7 +100,7 @@
                         <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterSysEx}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                    <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -113,7 +113,7 @@
                         <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterControlChange}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                    <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

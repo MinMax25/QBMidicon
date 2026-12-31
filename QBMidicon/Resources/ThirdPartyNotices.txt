@@ -30,17 +30,17 @@ Package / version / license / copyright / text sections
 - Avalonia.Angle.Windows.Natives 2.1.27548.20260419 | BSD-style (see text) | Copyright 2013-2026 © The AvaloniaUI Project | 5
 - Avalonia.Controls.ColorPicker 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
 - Avalonia.Controls.DataGrid 12.1.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 2, 3, 4
-- Avalonia.Desktop 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.FreeDesktop.AtSpi 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.FreeDesktop 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.HarfBuzz 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.Native 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.Remote.Protocol 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.Skia 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.Themes.Fluent 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.Win32 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia.X11 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
-- Avalonia 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.Desktop 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.FreeDesktop.AtSpi 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.FreeDesktop 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.HarfBuzz 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.Native 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.Remote.Protocol 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.Skia 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.Themes.Fluent 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.Win32 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia.X11 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
+- Avalonia 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | 1, 2
 - CommunityToolkit.Mvvm 8.4.2 | MIT | (c) .NET Foundation and Contributors. All rights reserved. | 10, 11
 - HarfBuzzSharp.NativeAssets.Win32 8.3.1.3 | MIT | © Microsoft Corporation. All rights reserved. | 18, 19
 - HarfBuzzSharp 8.3.1.3 | MIT | © Microsoft Corporation. All rights reserved. | 18
@@ -96,8 +96,8 @@ Package / version / license / copyright / text sections
 ==============================================================================
 1. Avalonia - MIT License
 ==============================================================================
-Applies to: Avalonia.Controls.ColorPicker 12.2.1, Avalonia.Desktop 12.2.1, Avalonia.FreeDesktop.AtSpi 12.2.1, Avalonia.FreeDesktop 12.2.1, Avalonia.HarfBuzz 12.2.1, Avalonia.Native 12.2.1, Avalonia.Remote.Protocol 12.2.1, Avalonia.Skia 12.2.1, Avalonia.Themes.Fluent 12.2.1, Avalonia.Win32 12.2.1, Avalonia.X11 12.2.1, Avalonia 12.2.1
-Source: https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/licence.md
+Applies to: Avalonia.Controls.ColorPicker 12.2.1, Avalonia.Desktop 12.2.2, Avalonia.FreeDesktop.AtSpi 12.2.2, Avalonia.FreeDesktop 12.2.2, Avalonia.HarfBuzz 12.2.2, Avalonia.Native 12.2.2, Avalonia.Remote.Protocol 12.2.2, Avalonia.Skia 12.2.2, Avalonia.Themes.Fluent 12.2.2, Avalonia.Win32 12.2.2, Avalonia.X11 12.2.2, Avalonia 12.2.2
+Source: https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/licence.md
 
 The MIT License (MIT)
 
@@ -125,8 +125,8 @@ SOFTWARE.
 ==============================================================================
 2. Avalonia - NOTICE
 ==============================================================================
-Applies to: Avalonia.Controls.ColorPicker 12.2.1, Avalonia.Desktop 12.2.1, Avalonia.FreeDesktop.AtSpi 12.2.1, Avalonia.FreeDesktop 12.2.1, Avalonia.HarfBuzz 12.2.1, Avalonia.Native 12.2.1, Avalonia.Remote.Protocol 12.2.1, Avalonia.Skia 12.2.1, Avalonia.Themes.Fluent 12.2.1, Avalonia.Win32 12.2.1, Avalonia.X11 12.2.1, Avalonia 12.2.1, Avalonia.Controls.DataGrid 12.1.2
-Source: https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/NOTICE.md
+Applies to: Avalonia.Controls.ColorPicker 12.2.1, Avalonia.Desktop 12.2.2, Avalonia.FreeDesktop.AtSpi 12.2.2, Avalonia.FreeDesktop 12.2.2, Avalonia.HarfBuzz 12.2.2, Avalonia.Native 12.2.2, Avalonia.Remote.Protocol 12.2.2, Avalonia.Skia 12.2.2, Avalonia.Themes.Fluent 12.2.2, Avalonia.Win32 12.2.2, Avalonia.X11 12.2.2, Avalonia 12.2.2, Avalonia.Controls.DataGrid 12.1.2
+Source: https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/NOTICE.md
 
 # WPF
 

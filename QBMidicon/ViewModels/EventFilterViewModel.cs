@@ -3,6 +3,7 @@ using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using libMidi.SMF;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.Localization;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -28,6 +29,15 @@ public partial class EventFilterViewModel : ViewModelBase
         PopulateFilters(SMFConverter.Def.InitChannelVoice, FilterChannelVoice);
         PopulateFilters(SMFConverter.Def.InitSysEx, FilterSysEx);
         PopulateFilters(SMFConverter.Def.InitControlChange, FilterControlChange);
+        LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
+    }
+
+    private void OnLocalizationChanged(object sender, PropertyChangedEventArgs e)
+    {
+        foreach (var item in AllFilters())
+        {
+            item.RefreshDisplayName();
+        }
     }
 
     private void PopulateFilters<T>(Dictionary<string, T> source, ObservableCollection<FilterItem> target)
@@ -70,6 +80,7 @@ public partial class EventFilterViewModel : ViewModelBase
     {
         if (disposing)
         {
+            LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
             foreach (var item in AllFilters())
             {
                 item.PropertyChanged -= OnFilterPropertyChanged;

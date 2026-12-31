@@ -329,4 +329,79 @@
   <data name="Setting_Error_BackupFailed" xml:space="preserve"><value>Failed to back up the settings file:&#x0A;{0}</value></data>
   <data name="Setting_Error_ReadFailed" xml:space="preserve"><value>Failed to read the settings file:&#x0A;{0}</value></data>
   <data name="Setting_Error_SaveFailed" xml:space="preserve"><value>Failed to save the settings file:&#x0A;{0}</value></data>
+  <data name="Filter_Meta_ChannelPrefix" xml:space="preserve"><value>MIDI Channel Prefix</value></data>
+  <data name="Filter_Meta_CopyrightNotice" xml:space="preserve"><value>Copyright Notice</value></data>
+  <data name="Filter_Meta_CuePoint" xml:space="preserve"><value>Cue Point</value></data>
+  <data name="Filter_Meta_DeviceName" xml:space="preserve"><value>Device Name</value></data>
+  <data name="Filter_Meta_InstrumentName" xml:space="preserve"><value>Instrument Name</value></data>
+  <data name="Filter_Meta_KeySignature" xml:space="preserve"><value>Key Signature</value></data>
+  <data name="Filter_Meta_Lyric" xml:space="preserve"><value>Lyric</value></data>
+  <data name="Filter_Meta_Marker" xml:space="preserve"><value>Marker</value></data>
+  <data name="Filter_Meta_MetaText" xml:space="preserve"><value>Text</value></data>
+  <data name="Filter_Meta_PortPrefix" xml:space="preserve"><value>MIDI Port</value></data>
+  <data name="Filter_Meta_ProgramName" xml:space="preserve"><value>Program Name</value></data>
+  <data name="Filter_Meta_SequenceNumber" xml:space="preserve"><value>Sequence Number</value></data>
+  <data name="Filter_Meta_SequencerSpecific" xml:space="preserve"><value>Sequencer Specific</value></data>
+  <data name="Filter_Meta_SequenceTrackName" xml:space="preserve"><value>Sequence / Track Name</value></data>
+  <data name="Filter_Meta_SmpteOffset" xml:space="preserve"><value>SMPTE Offset</value></data>
+  <data name="Filter_Meta_Tempo" xml:space="preserve"><value>Tempo</value></data>
+  <data name="Filter_Meta_TimeSignature" xml:space="preserve"><value>Time Signature</value></data>
+  <data name="Filter_Meta_XFStyleCode" xml:space="preserve"><value>XF Style Chord Name</value></data>
+  <data name="Filter_Meta_XFStyleGuideTrackFlag" xml:space="preserve"><value>XF Style Guide Track Flag</value></data>
+  <data name="Filter_Meta_XFStyleRehearsalMark" xml:space="preserve"><value>XF Style Rehearsal Mark</value></data>
+  <data name="Filter_ChannelVoice_AfterTouch" xml:space="preserve"><value>Aftertouch</value></data>
+  <data name="Filter_ChannelVoice_NoteOff" xml:space="preserve"><value>Note Off</value></data>
+  <data name="Filter_ChannelVoice_NoteOn" xml:space="preserve"><value>Note On</value></data>
+  <data name="Filter_ChannelVoice_PitchBend" xml:space="preserve"><value>Pitch Bend</value></data>
+  <data name="Filter_ChannelVoice_PolyphonicKeyPressure" xml:space="preserve"><value>Polyphonic Key Pressure</value></data>
+  <data name="Filter_ChannelVoice_ProgramChange" xml:space="preserve"><value>Program Change</value></data>
+  <data name="Filter_SysEx_Undefined" xml:space="preserve"><value>General</value></data>
+  <data name="Filter_SysEx_GMSystemOff" xml:space="preserve"><value>GM System Off</value></data>
+  <data name="Filter_SysEx_GMSystemOn" xml:space="preserve"><value>GM System On</value></data>
+  <data name="Filter_SysEx_GM2SystemOn" xml:space="preserve"><value>GM2 System On</value></data>
+  <data name="Filter_SysEx_GSReset" xml:space="preserve"><value>GS Reset</value></data>
+  <data name="Filter_SysEx_GSUseForRhythmPart" xml:space="preserve"><value>GS Rhythm Part</value></data>
+  <data name="Filter_SysEx_XGSystemOn" xml:space="preserve"><value>XG System On</value></data>
+  <data name="Filter_CC_BankMSB" xml:space="preserve"><value>Bank Select MSB</value></data>
+  <data name="Filter_CC_Modulation" xml:space="preserve"><value>Modulation</value></data>
+  <data name="Filter_CC_Breath" xml:space="preserve"><value>Breath Controller</value></data>
+  <data name="Filter_CC_FootController" xml:space="preserve"><value>Foot Controller</value></data>
+  <data name="Filter_CC_PortamentoTime" xml:space="preserve"><value>Portamento Time</value></data>
+  <data name="Filter_CC_DataEntryMSB" xml:space="preserve"><value>Data Entry MSB</value></data>
+  <data name="Filter_CC_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Filter_CC_Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Filter_CC_Pan" xml:space="preserve"><value>Pan</value></data>
+  <data name="Filter_CC_Expression" xml:space="preserve"><value>Expression</value></data>
+  <data name="Filter_CC_BankLSB" xml:space="preserve"><value>Bank Select LSB</value></data>
+  <data name="Filter_CC_DataEntryLSB" xml:space="preserve"><value>Data Entry LSB</value></data>
+  <data name="Filter_CC_Hold1" xml:space="preserve"><value>Hold 1 (Damper)</value></data>
+  <data name="Filter_CC_Portamento" xml:space="preserve"><value>Portamento</value></data>
+  <data name="Filter_CC_Sostenuto" xml:space="preserve"><value>Sostenuto</value></data>
+  <data name="Filter_CC_SoftPedal" xml:space="preserve"><value>Soft Pedal</value></data>
+  <data name="Filter_CC_Hold2" xml:space="preserve"><value>Hold 2</value></data>
+  <data name="Filter_CC_HarmonicContent" xml:space="preserve"><value>Harmonic Content</value></data>
+  <data name="Filter_CC_Release" xml:space="preserve"><value>Release Time</value></data>
+  <data name="Filter_CC_Attack" xml:space="preserve"><value>Attack Time</value></data>
+  <data name="Filter_CC_Brightness" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Filter_CC_Decay" xml:space="preserve"><value>Decay Time</value></data>
+  <data name="Filter_CC_VibrateRate" xml:space="preserve"><value>Vibrato Rate</value></data>
+  <data name="Filter_CC_VibrateDepth" xml:space="preserve"><value>Vibrato Depth</value></data>
+  <data name="Filter_CC_VibrateDelay" xml:space="preserve"><value>Vibrato Delay</value></data>
+  <data name="Filter_CC_PortamentoControl" xml:space="preserve"><value>Portamento Control</value></data>
+  <data name="Filter_CC_Reverb" xml:space="preserve"><value>Reverb</value></data>
+  <data name="Filter_CC_Chorus" xml:space="preserve"><value>Chorus</value></data>
+  <data name="Filter_CC_VariationEffect" xml:space="preserve"><value>Variation Effect</value></data>
+  <data name="Filter_CC_RPNInc" xml:space="preserve"><value>Data Increment (RPN)</value></data>
+  <data name="Filter_CC_RPNDec" xml:space="preserve"><value>Data Decrement (RPN)</value></data>
+  <data name="Filter_CC_NRPN_LSB" xml:space="preserve"><value>NRPN LSB</value></data>
+  <data name="Filter_CC_NRPN_MSB" xml:space="preserve"><value>NRPN MSB</value></data>
+  <data name="Filter_CC_RPN_LSB" xml:space="preserve"><value>RPN LSB</value></data>
+  <data name="Filter_CC_RPN_MSB" xml:space="preserve"><value>RPN MSB</value></data>
+  <data name="Filter_CC_AllSoundOff" xml:space="preserve"><value>All Sound Off</value></data>
+  <data name="Filter_CC_ResetAllControllers" xml:space="preserve"><value>Reset All Controllers</value></data>
+  <data name="Filter_CC_AllNotesOff" xml:space="preserve"><value>All Notes Off</value></data>
+  <data name="Filter_CC_OmniOff" xml:space="preserve"><value>Omni Off</value></data>
+  <data name="Filter_CC_OmniOn" xml:space="preserve"><value>Omni On</value></data>
+  <data name="Filter_CC_Mono" xml:space="preserve"><value>Mono Mode</value></data>
+  <data name="Filter_CC_Poly" xml:space="preserve"><value>Poly Mode</value></data>
 </root>

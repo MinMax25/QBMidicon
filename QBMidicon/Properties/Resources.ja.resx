@@ -329,4 +329,79 @@
   <data name="Setting_Error_BackupFailed" xml:space="preserve"><value>設定ファイルのバックアップに失敗しました:&#x0A;{0}</value></data>
   <data name="Setting_Error_ReadFailed" xml:space="preserve"><value>設定ファイルの読み込みに失敗しました:&#x0A;{0}</value></data>
   <data name="Setting_Error_SaveFailed" xml:space="preserve"><value>設定ファイルの保存に失敗しました:&#x0A;{0}</value></data>
+  <data name="Filter_Meta_ChannelPrefix" xml:space="preserve"><value>MIDIチャンネルプリフィックス</value></data>
+  <data name="Filter_Meta_CopyrightNotice" xml:space="preserve"><value>著作権表示</value></data>
+  <data name="Filter_Meta_CuePoint" xml:space="preserve"><value>キューポイント</value></data>
+  <data name="Filter_Meta_DeviceName" xml:space="preserve"><value>デバイス名</value></data>
+  <data name="Filter_Meta_InstrumentName" xml:space="preserve"><value>インストゥルメント名</value></data>
+  <data name="Filter_Meta_KeySignature" xml:space="preserve"><value>調の設定</value></data>
+  <data name="Filter_Meta_Lyric" xml:space="preserve"><value>歌詞</value></data>
+  <data name="Filter_Meta_Marker" xml:space="preserve"><value>マーカー</value></data>
+  <data name="Filter_Meta_MetaText" xml:space="preserve"><value>テキスト</value></data>
+  <data name="Filter_Meta_PortPrefix" xml:space="preserve"><value>ポート指定</value></data>
+  <data name="Filter_Meta_ProgramName" xml:space="preserve"><value>プログラム名</value></data>
+  <data name="Filter_Meta_SequenceNumber" xml:space="preserve"><value>シーケンス番号</value></data>
+  <data name="Filter_Meta_SequencerSpecific" xml:space="preserve"><value>シーケンサ特定メタイベント</value></data>
+  <data name="Filter_Meta_SequenceTrackName" xml:space="preserve"><value>シーケンス名 (曲タイトル) /トラック名</value></data>
+  <data name="Filter_Meta_SmpteOffset" xml:space="preserve"><value>SMPTEオフセット</value></data>
+  <data name="Filter_Meta_Tempo" xml:space="preserve"><value>テンポ</value></data>
+  <data name="Filter_Meta_TimeSignature" xml:space="preserve"><value>拍子の設定</value></data>
+  <data name="Filter_Meta_XFStyleCode" xml:space="preserve"><value>XF Style コード名</value></data>
+  <data name="Filter_Meta_XFStyleGuideTrackFlag" xml:space="preserve"><value>XF Style ガイドトラックフラグ</value></data>
+  <data name="Filter_Meta_XFStyleRehearsalMark" xml:space="preserve"><value>XF Style リハーサルマーク</value></data>
+  <data name="Filter_ChannelVoice_AfterTouch" xml:space="preserve"><value>アフタータッチ</value></data>
+  <data name="Filter_ChannelVoice_NoteOff" xml:space="preserve"><value>ノート・オフ</value></data>
+  <data name="Filter_ChannelVoice_NoteOn" xml:space="preserve"><value>ノート・オン</value></data>
+  <data name="Filter_ChannelVoice_PitchBend" xml:space="preserve"><value>ピッチベンド</value></data>
+  <data name="Filter_ChannelVoice_PolyphonicKeyPressure" xml:space="preserve"><value>ポリフォニックキープレッシャー</value></data>
+  <data name="Filter_ChannelVoice_ProgramChange" xml:space="preserve"><value>プログラムチェンジ</value></data>
+  <data name="Filter_SysEx_Undefined" xml:space="preserve"><value>一般</value></data>
+  <data name="Filter_SysEx_GMSystemOff" xml:space="preserve"><value>GM システムオフ</value></data>
+  <data name="Filter_SysEx_GMSystemOn" xml:space="preserve"><value>GM システムオン</value></data>
+  <data name="Filter_SysEx_GM2SystemOn" xml:space="preserve"><value>GM2 システムオン</value></data>
+  <data name="Filter_SysEx_GSReset" xml:space="preserve"><value>GS リセット</value></data>
+  <data name="Filter_SysEx_GSUseForRhythmPart" xml:space="preserve"><value>GS リズムパート指定</value></data>
+  <data name="Filter_SysEx_XGSystemOn" xml:space="preserve"><value>XG システムオン</value></data>
+  <data name="Filter_CC_BankMSB" xml:space="preserve"><value>バンクセレクト MSB</value></data>
+  <data name="Filter_CC_Modulation" xml:space="preserve"><value>モジュレーション</value></data>
+  <data name="Filter_CC_Breath" xml:space="preserve"><value>ブレスコントローラー</value></data>
+  <data name="Filter_CC_FootController" xml:space="preserve"><value>フットコントローラー</value></data>
+  <data name="Filter_CC_PortamentoTime" xml:space="preserve"><value>ポルタメントタイム</value></data>
+  <data name="Filter_CC_DataEntryMSB" xml:space="preserve"><value>データエントリー MSB</value></data>
+  <data name="Filter_CC_Volume" xml:space="preserve"><value>ボリューム</value></data>
+  <data name="Filter_CC_Balance" xml:space="preserve"><value>バランス</value></data>
+  <data name="Filter_CC_Pan" xml:space="preserve"><value>パン</value></data>
+  <data name="Filter_CC_Expression" xml:space="preserve"><value>エクスプレッション</value></data>
+  <data name="Filter_CC_BankLSB" xml:space="preserve"><value>バンクセレクト LSB</value></data>
+  <data name="Filter_CC_DataEntryLSB" xml:space="preserve"><value>データエントリー LSB</value></data>
+  <data name="Filter_CC_Hold1" xml:space="preserve"><value>ホールド1 (ダンパー)</value></data>
+  <data name="Filter_CC_Portamento" xml:space="preserve"><value>ポルタメント</value></data>
+  <data name="Filter_CC_Sostenuto" xml:space="preserve"><value>ソステヌート</value></data>
+  <data name="Filter_CC_SoftPedal" xml:space="preserve"><value>ソフトペダル</value></data>
+  <data name="Filter_CC_Hold2" xml:space="preserve"><value>ホールド2</value></data>
+  <data name="Filter_CC_HarmonicContent" xml:space="preserve"><value>ハーモニックコンテント</value></data>
+  <data name="Filter_CC_Release" xml:space="preserve"><value>リリースタイム</value></data>
+  <data name="Filter_CC_Attack" xml:space="preserve"><value>アタックタイム</value></data>
+  <data name="Filter_CC_Brightness" xml:space="preserve"><value>ブライトネス</value></data>
+  <data name="Filter_CC_Decay" xml:space="preserve"><value>ディケイタイム</value></data>
+  <data name="Filter_CC_VibrateRate" xml:space="preserve"><value>ビブラートレート</value></data>
+  <data name="Filter_CC_VibrateDepth" xml:space="preserve"><value>ビブラートデプス</value></data>
+  <data name="Filter_CC_VibrateDelay" xml:space="preserve"><value>ビブラートディレイ</value></data>
+  <data name="Filter_CC_PortamentoControl" xml:space="preserve"><value>ポルタメントコントロール</value></data>
+  <data name="Filter_CC_Reverb" xml:space="preserve"><value>リバーブ</value></data>
+  <data name="Filter_CC_Chorus" xml:space="preserve"><value>コーラス</value></data>
+  <data name="Filter_CC_VariationEffect" xml:space="preserve"><value>バリエーションエフェクト</value></data>
+  <data name="Filter_CC_RPNInc" xml:space="preserve"><value>データインクリメント (RPN)</value></data>
+  <data name="Filter_CC_RPNDec" xml:space="preserve"><value>データデクリメント (RPN)</value></data>
+  <data name="Filter_CC_NRPN_LSB" xml:space="preserve"><value>NRPN LSB</value></data>
+  <data name="Filter_CC_NRPN_MSB" xml:space="preserve"><value>NRPN MSB</value></data>
+  <data name="Filter_CC_RPN_LSB" xml:space="preserve"><value>RPN LSB</value></data>
+  <data name="Filter_CC_RPN_MSB" xml:space="preserve"><value>RPN MSB</value></data>
+  <data name="Filter_CC_AllSoundOff" xml:space="preserve"><value>オールサウンドオフ</value></data>
+  <data name="Filter_CC_ResetAllControllers" xml:space="preserve"><value>リセットオールコントローラー</value></data>
+  <data name="Filter_CC_AllNotesOff" xml:space="preserve"><value>オールノートオフ</value></data>
+  <data name="Filter_CC_OmniOff" xml:space="preserve"><value>オムニオフ</value></data>
+  <data name="Filter_CC_OmniOn" xml:space="preserve"><value>オムニオン</value></data>
+  <data name="Filter_CC_Mono" xml:space="preserve"><value>モノモード</value></data>
+  <data name="Filter_CC_Poly" xml:space="preserve"><value>ポリモード</value></data>
 </root>

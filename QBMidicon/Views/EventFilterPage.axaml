@@ -30,7 +30,7 @@
                     <ListBox ItemsSource="{Binding FilterMeta}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
@@ -40,7 +40,7 @@
                     <ListBox ItemsSource="{Binding FilterChannelVoice}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
@@ -50,7 +50,7 @@
                     <ListBox ItemsSource="{Binding FilterSysEx}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
@@ -60,7 +60,7 @@
                     <ListBox ItemsSource="{Binding FilterControlChange}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
