@@ -1,60 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QBMidicon Operation Guide</title>
-<link href="style.css" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="../../../QBMidicon.ico">
 </head>
 <body>
-<!-- Top Title Bar -->
-<header>
-<img src="image/QB.png"/>
-        QBMidicon Operation Guide
-    </header>
-<!-- Center Area -->
+<header><img src="image/QB.png" alt=""> QBMidicon Operation Guide</header>
 <div class="main">
-<!-- Left Sidebar -->
-<div class="root" id="sidebar">
-<h1>Index</h1>
+<nav class="root" id="sidebar">
+<h1>Contents</h1>
 <ul>
-<!-- Introduction -->
-<li>
-<a href="intro.html" target="contents">Introduction</a>
-<ul>
-<li><a href="intro.html#system-requirements" target="contents">System Requirements</a></li>
-<li><a href="intro.html#purpose" target="contents">Overview</a></li>
-<li><a href="intro.html#disclaimer" target="contents">Disclaimer</a></li>
-</ul>
-</li>
-<!-- Installation -->
-<li><a href="install.html" target="contents">Installation, Uninstallation</a></li>
-<!-- Screen Configuration and How to Use -->
-<li>
-                    Screen Configuration and How to Use
-                    <ul>
-<li><a href="conversion.html" target="contents">MIDI data conversion procedure</a></li>
-<li><a href="source.html" target="contents">Source</a></li>
-<li><a href="converted.html" target="contents">Converted</a></li>
+<li><a href="intro.html" target="contents">Introduction</a><ul><li><a href="intro.html#purpose" target="contents">Overview</a></li><li><a href="intro.html#system-requirements" target="contents">System Requirements</a></li><li><a href="install.html" target="contents">Installation, Uninstallation</a></li><li><a href="intro.html#disclaimer" target="contents">License and Disclaimer</a></li></ul></li>
+<li><a href="conversion.html" target="contents">Conversion Procedure</a></li>
+<li><a href="source.html" target="contents">Source</a><ul><li><a href="source.html#tracks" target="contents">Tracks</a></li><li><a href="source.html#tempo" target="contents">Tempo</a></li><li><a href="source.html#key" target="contents">Key</a></li><li><a href="source.html#lyric" target="contents">Lyric</a></li><li><a href="source.html#srt" target="contents">SRT</a></li></ul></li>
+<li><a href="converted.html" target="contents">Converted</a><ul><li><a href="trackdetail.html" target="contents">Track Details</a></li></ul></li>
 <li><a href="eventfilter.html" target="contents">Event Filter</a></li>
 <li><a href="convertsetting.html" target="contents">Convert Setting</a></li>
-<li><a href="setting.html" target="contents">Setting</a></li>
 <li><a href="savesmf.html" target="contents">Save SMF File</a></li>
-<li><a href="trackdetail.html" target="contents">Display detailed track information</a></li>
+<li><a href="setting.html" target="contents">Setting</a></li>
 </ul>
-</li>
-</ul>
+</nav>
+<div class="contents"><iframe name="contents" title="Guide content" src="intro.html"></iframe></div>
+<button id="toggleSidebar" aria-label="Toggle contents">☰</button>
 </div>
-<!-- Right side content -->
-<div class="contents">
-<iframe name="contents" src="intro.html"></iframe>
-</div>
-<!-- Sidebar open/close button -->
-<button id="toggleSidebar">☰</button>
-</div>
-<!-- Footer -->
-<footer>
-<p><small>© 2025-2026 Min Max</small></p>
-</footer>
+<footer><p><small>Copyright (c) 2025-2026 Min Max</small></p></footer>
 <script src="layout.js"></script>
 </body>
 </html>

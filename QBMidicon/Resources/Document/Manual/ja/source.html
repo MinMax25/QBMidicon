@@ -2,20 +2,21 @@
 <html lang="ja">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Source</title>
     <link rel="stylesheet" href="content.css">
+<link rel="icon" type="image/x-icon" href="../../../QBMidicon.ico">
 </head>
 
 <body>
-    <div class="container">
+    <main class="container">
         <h1>ソース</h1>
         <p>読み込んだSMFファイルの情報とトラック一覧を表示します</p>
-        <div class="image-wrapper">
-            <div class="image-area">
-                <img src="image/Source.png" alt="QBMidiconの画面イメージ" />
-            </div>
-        </div>
+        <figure class="image-wrapper">
+            <img src="image/Source.png" alt="ソース画面">
+            <figcaption>ソース画面</figcaption>
+        </figure>
 
         <p>画面項目</p>
         <ul>
@@ -40,13 +41,12 @@
             </li>
         </ul>
 
-        <h2>トラック タブ</h2>
+        <h2 id="tracks">トラック タブ</h2>
         <p>読み込んだSMF内の各トラックを一覧表示します</p>
-        <div class="image-wrapper">
-            <div class="image-area">
-                <img src="image/SourceTracks.png" alt="QBMidiconの画面イメージ" />
-            </div>
-        </div>
+        <figure class="image-wrapper">
+            <img src="image/SourceTracks.png" alt="トラックタブ">
+            <figcaption>トラックタブ</figcaption>
+        </figure>
         <div class="table-area">
             <table>
                 <thead>
@@ -79,13 +79,12 @@
             行を選択して右クリックすると、そのトラックのイベントを詳細表示できます（詳しくは「トラック情報詳細表示」を参照）。
         </div>
 
-        <h2>テンポ タブ</h2>
+        <h2 id="tempo">テンポ タブ</h2>
         <p>ファイル内のテンポ変化イベントを一覧表示します</p>
-        <div class="image-wrapper">
-            <div class="image-area">
-                <img src="image/SourceTempo.png" alt="QBMidiconの画面イメージ" />
-            </div>
-        </div>
+        <figure class="image-wrapper">
+            <img src="image/SourceTempo.png" alt="テンポタブ">
+            <figcaption>テンポタブ</figcaption>
+        </figure>
         <div class="table-area">
             <table>
                 <thead>
@@ -111,13 +110,12 @@
             </table>
         </div>
 
-        <h2>キー タブ</h2>
+        <h2 id="key">キー タブ</h2>
         <p>ファイル内の調（キー）設定イベントを一覧表示します</p>
-        <div class="image-wrapper">
-            <div class="image-area">
-                <img src="image/SourceKey.png" alt="QBMidiconの画面イメージ" />
-            </div>
-        </div>
+        <figure class="image-wrapper">
+            <img src="image/SourceKey.png" alt="キータブ">
+            <figcaption>キータブ</figcaption>
+        </figure>
         <div class="table-area">
             <table>
                 <thead>
@@ -143,27 +141,25 @@
             </table>
         </div>
 
-        <h2>歌詞 タブ</h2>
+        <h2 id="lyric">歌詞 タブ</h2>
         <p>ファイル内の歌詞イベントをテキスト表示します</p>
-        <div class="image-wrapper">
-            <div class="image-area">
-                <img src="image/SourceLyric.png" alt="QBMidiconの画面イメージ" />
-            </div>
-        </div>
+        <figure class="image-wrapper">
+            <img src="image/SourceLyric.png" alt="歌詞タブ">
+            <figcaption>歌詞タブ</figcaption>
+        </figure>
 
-        <h2>SRT タブ</h2>
+        <h2 id="srt">SRT タブ</h2>
         <p>歌詞データを字幕（SRT）形式のタイムコード付きテキストとして表示します</p>
-        <div class="image-wrapper">
-            <div class="image-area">
-                <img src="image/SourceSRT.png" alt="QBMidiconの画面イメージ" />
-            </div>
-        </div>
+        <figure class="image-wrapper">
+            <img src="image/SourceSRT.png" alt="SRTタブ">
+            <figcaption>SRTタブ</figcaption>
+        </figure>
         <ul>
             <li>各ブロックの先頭の番号は字幕の通し番号です</li>
             <li>2行目は表示開始時刻 --&gt; 終了時刻（時:分:秒,ミリ秒）です</li>
             <li>3行目以降が実際に表示される歌詞テキストです</li>
         </ul>
-    </div>
+    </main>
 </body>
 
 </html>

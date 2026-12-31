@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Display detailed track information</title>
-<link href="content.css" rel="stylesheet"/>
+<link rel="stylesheet" href="content.css">
+<link rel="icon" type="image/x-icon" href="../../../QBMidicon.ico">
 </head>
 <body>
-<div class="container">
+<main class="container">
 <h1>Display detailed track information</h1>
 <p>
             This window displays a list of individual MIDI events in the<br/>
@@ -15,9 +17,10 @@
 <div class="note">
             Select the target track row on the Source or Converted screen and right-click → Show Detail.
         </div>
-<div class="image-wrapper">
-<img alt="QBMidiconの画面イメージ" src="image/TrackDetail.png"/>
-</div>
+<figure class="image-wrapper">
+    <img src="image/TrackDetail.png" alt="Track detail window">
+    <figcaption>Track detail window</figcaption>
+</figure>
 <p>Screen configuration</p>
 <div class="contextmenu-wrapper">
 <div class="table-area">
@@ -101,6 +104,6 @@
             Right-click the list on the right to run Uncheck All or Reset Default (match the Event Filter settings).<br />
             The filter settings in this window apply only to the opened track and do not change the Event Filter page. Change the overall settings on the Event Filter page.
         </div>
-</div>
+</main>
 </body>
 </html>

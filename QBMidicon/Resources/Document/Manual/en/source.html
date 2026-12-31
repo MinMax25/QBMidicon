@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Source</title>
-<link href="content.css" rel="stylesheet"/>
+<link rel="stylesheet" href="content.css">
+<link rel="icon" type="image/x-icon" href="../../../QBMidicon.ico">
 </head>
 <body>
-<div class="container">
+<main class="container">
 <h1>Source</h1>
 <p>Displays the information and track list of the loaded SMF file</p>
-<div class="image-wrapper">
-<div class="image-area">
-<img alt="QBMidiconの画面イメージ" src="image/Source.png"/>
-</div>
-</div>
+<figure class="image-wrapper">
+    <img src="image/Source.png" alt="Source page">
+    <figcaption>Source page</figcaption>
+</figure>
 <p>Screen item</p>
 <ul>
 <li>File Info: Basic information of the loaded file
@@ -36,13 +37,12 @@
 </ul>
 </li>
 </ul>
-<h2>Tracks tab</h2>
+<h2 id="tracks">Tracks tab</h2>
 <p>Displays a list of each track in the loaded SMF</p>
-<div class="image-wrapper">
-<div class="image-area">
-<img alt="QBMidiconの画面イメージ" src="image/SourceTracks.png"/>
-</div>
-</div>
+<figure class="image-wrapper">
+    <img src="image/SourceTracks.png" alt="Tracks tab">
+    <figcaption>Tracks tab</figcaption>
+</figure>
 <div class="table-area">
 <table>
 <thead>
@@ -74,13 +74,12 @@
 <div class="note">
             Select a row and right-click to display the details of the events for that track (see "Display track information details" for details).
         </div>
-<h2>Tempo tab</h2>
+<h2 id="tempo">Tempo tab</h2>
 <p>Lists tempo change events in the file</p>
-<div class="image-wrapper">
-<div class="image-area">
-<img alt="QBMidiconの画面イメージ" src="image/SourceTempo.png"/>
-</div>
-</div>
+<figure class="image-wrapper">
+    <img src="image/SourceTempo.png" alt="Tempo tab">
+    <figcaption>Tempo tab</figcaption>
+</figure>
 <div class="table-area">
 <table>
 <thead>
@@ -105,13 +104,12 @@
 </tbody>
 </table>
 </div>
-<h2>Key tab</h2>
+<h2 id="key">Key tab</h2>
 <p>Displays a list of key setting events in the file</p>
-<div class="image-wrapper">
-<div class="image-area">
-<img alt="QBMidiconの画面イメージ" src="image/SourceKey.png"/>
-</div>
-</div>
+<figure class="image-wrapper">
+    <img src="image/SourceKey.png" alt="Key tab">
+    <figcaption>Key tab</figcaption>
+</figure>
 <div class="table-area">
 <table>
 <thead>
@@ -136,25 +134,23 @@
 </tbody>
 </table>
 </div>
-<h2>Lyric tab</h2>
+<h2 id="lyric">Lyric tab</h2>
 <p>Displays lyric events in the file as text</p>
-<div class="image-wrapper">
-<div class="image-area">
-<img alt="QBMidiconの画面イメージ" src="image/SourceLyric.png"/>
-</div>
-</div>
-<h2>SRT tab</h2>
+<figure class="image-wrapper">
+    <img src="image/SourceLyric.png" alt="Lyric tab">
+    <figcaption>Lyric tab</figcaption>
+</figure>
+<h2 id="srt">SRT tab</h2>
 <p>Displays lyrics data as text with time code in subtitle (SRT) format</p>
-<div class="image-wrapper">
-<div class="image-area">
-<img alt="QBMidiconの画面イメージ" src="image/SourceSRT.png"/>
-</div>
-</div>
+<figure class="image-wrapper">
+    <img src="image/SourceSRT.png" alt="SRT tab">
+    <figcaption>SRT tab</figcaption>
+</figure>
 <ul>
 <li>The number at the beginning of each block is the serial number of the subtitle.</li>
 <li>The second line is the display start time --&gt; end time (hours: minutes: seconds, milliseconds)</li>
 <li>The third and subsequent lines are the lyrics text that will actually be displayed.</li>
 </ul>
-</div>
+</main>
 </body>
 </html>
