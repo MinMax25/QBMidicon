@@ -53,7 +53,7 @@ The lyric text and SRT files are written only when the source file contains XF k
 
 Version 3.0.0 will be distributed as a framework-dependent Windows x64 ZIP file, `QBMidicon-v3.0.0-win-x64.zip`. It contains the application, its runtime dependencies, and the Japanese and English user guides.
 
-**Requirements:** Windows (x64) and the .NET 10 Desktop Runtime (x64). The runtime is not included in the download. Development and testing are done on Windows 11 (x64); other Windows versions have not been tested.
+**Requirements:** Windows (x64) and the .NET 10 Runtime (x64). The runtime is not included in the download; the .NET Desktop Runtime 10 (x64) also contains it. Development and testing are done on Windows 11 (x64); other Windows versions have not been tested.
 
 [GitHub Releases](https://github.com/MinMax25/QBMidicon/releases) · [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 

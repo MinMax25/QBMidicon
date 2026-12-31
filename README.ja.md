@@ -53,7 +53,7 @@ QBMidiconは、SMF（Standard MIDI File）を読み込み、DAWで使いやす�
 
 3.0.0は、Windows x64向けのフレームワーク依存形式のZIP `QBMidicon-v3.0.0-win-x64.zip` で配布する予定です。アプリ、実行時依存ファイル、日本語・英語の操作ガイドを含みます。
 
-**必要なもの**：Windows（x64）と、.NET 10 デスクトップ ランタイム（x64）。配布物にランタイムは含みません。開発と動作確認はWindows 11（x64）で行っています。ほかの版のWindowsでは動作を確認していません。
+**必要なもの**：Windows（x64）と、.NET 10 ランタイム（x64）。配布物にランタイムは含みません（.NET デスクトップ ランタイム 10（x64）を導入済みなら追加は不要です）。開発と動作確認はWindows 11（x64）で行っています。ほかの版のWindowsでは動作を確認していません。
 
 [GitHub Releases](https://github.com/MinMax25/QBMidicon/releases) · [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
