@@ -1,11 +1,15 @@
-using System.Windows.Controls;
+using Avalonia.Controls;
+using libQBAvalonia.Attributes;
 
-namespace QBMidicon.Contracts.Services
+namespace QBMidicon.Contracts.Services;
+
+public interface IPageService
 {
-    public interface IPageService
-    {
-        Type GetPageType(string key);
+    Type GetPageType(string key);
 
-        Page GetPage(string key);
-    }
+    PageCacheMode GetCacheMode(string key);
+
+    Control GetPage(string key);
+
+    void Release(Control page);
 }

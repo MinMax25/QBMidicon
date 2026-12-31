@@ -1,21 +1,14 @@
-using System.Windows.Controls;
+using Avalonia.Controls;
 
-namespace QBMidicon.Contracts.Services
+namespace QBMidicon.Contracts.Services;
+
+public interface INavigationService
 {
-    public interface INavigationService
-    {
-        event EventHandler<string> Navigated;
+    event EventHandler<string> Navigated;
 
-        bool CanGoBack { get; }
+    void Initialize(Panel enabledHost, ContentControl disabledHost);
 
-        void Initialize(Frame shellFrame);
+    bool NavigateTo(string pageKey, object parameter = null);
 
-        bool NavigateTo(string pageKey, object parameter = null, bool clearNavigation = false);
-
-        void GoBack();
-
-        void UnsubscribeNavigation();
-
-        void CleanNavigation();
-    }
+    void UnsubscribeNavigation();
 }

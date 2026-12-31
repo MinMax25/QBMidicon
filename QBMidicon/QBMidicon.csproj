@@ -3,21 +3,53 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows7.0</TargetFramework>
-    <Version>2.0.1</Version>
-    <AssemblyVersion>2.0.1.0</AssemblyVersion>
-    <FileVersion>2.0.1.0</FileVersion>
-    <InformationalVersion>2.0.1</InformationalVersion>
+    <Version>3.0.0</Version>
+    <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <FileVersion>3.0.0.0</FileVersion>
+    <InformationalVersion>3.0.0</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <RootNamespace>QBMidicon</RootNamespace>
-    <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <LangVersion>latest</LangVersion>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationIcon>Resources\QB.ico</ApplicationIcon>
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
-  <!-- WPFの一時ビルドプロジェクト等による obj 配下の重複読み込みを防止 -->
   <ItemGroup>
     <Compile Remove="obj\**" />
+    <!-- Phase 1: 未移植の旧WPFソースは削除せずビルド対象から一時除外し、Phase 2で順次置換・整理する -->
+    <Compile Remove="App.xaml.cs" />
+    <Compile Remove="Class\LanguageGroupHeaderItem.cs" />
+    <Compile Remove="Class\MultiStartupUtil.cs" />
+    <Compile Remove="Class\ViewModelBase.cs" />
+    <Compile Remove="Class\ViewModelBaseHasContents.cs" />
+    <Compile Remove="Class\Extensions\PageHolder.cs" />
+    <Compile Remove="Class\Services\**" />
+    <Compile Remove="Class\ValueConverters\BoolToVisibilityConverter.cs" />
+    <Compile Remove="Class\ValueConverters\BreakedTimeConverter.cs" />
+    <Compile Remove="Class\ValueConverters\ChannelConverter.cs" />
+    <Compile Remove="Class\ValueConverters\FlagConverter.cs" />
+    <Compile Remove="Class\ValueConverters\MidiMessageConverter.cs" />
+    <Compile Remove="Class\ValueConverters\PanConverter.cs" />
+    <Compile Remove="Class\ValueConverters\PitchRangeConverter.cs" />
+    <Compile Remove="Class\ValueConverters\VolumeConverter.cs" />
+    <Compile Remove="Helpers\**" />
+    <Compile Remove="TemplateSelectors\**" />
+    <Compile Remove="Views\*.xaml.cs" />
+    <Compile Remove="ViewModels\AboutViewModel.cs" />
+    <Compile Remove="ViewModels\ConvertedDataViewModel.cs" />
+    <Compile Remove="ViewModels\ConvertSettingViewViewModel.cs" />
+    <Compile Remove="ViewModels\EventFilterViewModel.cs" />
+    <Compile Remove="ViewModels\FilterItem.cs" />
+    <Compile Remove="ViewModels\SaveParameter.cs" />
+    <Compile Remove="ViewModels\SaveViewModel.cs" />
+    <Compile Remove="ViewModels\SettingViewModel.cs" />
+    <Compile Remove="ViewModels\SourceDataViewModel.cs" />
+    <Compile Remove="ViewModels\TrackDetailViewModel.cs" />
+    <Compile Remove="ViewModels\TrackItemViewModel.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,16 +78,21 @@
     <Content Include="Resources\QB.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <AvaloniaResource Include="Resources\QB.ico" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="libQBAvalonia" Version="2.0.0" />
+    <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="libMidi" Version="2.0.0" />
-    <PackageReference Include="libQB" Version="2.0.0" />
-    <PackageReference Include="MahApps.Metro" Version="2.4.11" />
-    <PackageReference Include="MahApps.Metro.IconPacks.FontAwesome" Version="6.2.1" />
-    <PackageReference Include="MahApps.Metro.IconPacks.Material" Version="6.2.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
+    <PackageReference Include="libMidi" Version="2.1.0" />
+    <!-- Avalonia.Desktop経由で引き込まれるTmds.DBus.Protocol 0.21.2の脆弱性(GHSA-xrw6-gwf8-vvr9)を回避する -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -76,10 +113,6 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <CustomToolNamespace>QBMidicon</CustomToolNamespace>
     </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Helpers\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,392 @@
+{
+  "CapturedFrom": "QBMidicon WPF v2.0.1 (master c0fa889229977d532852d78280b5dada7e5b163b)",
+  "LibMidiVersion": "2.0.0.0",
+  "Cases": {
+    "Case1_Format1_MultiProgram": {
+      "Format": "Format1",
+      "NumberOfTracks": 3,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "",
+      "SRT": "",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Multi",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 9,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 1,
+          "Name": "Acoustic Grand Piano",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 2,
+          "Name": "String Ensembles 1",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 3,
+          "Name": "GM STANDARD",
+          "Channel": 10,
+          "IsDrum": true,
+          "EventCount": 5,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case1.mid",
+          "Size": 139,
+          "Sha256": "2b390bd7d2815e441f47598d1519bce06c586b613736b1ce5855ddc8f051df74"
+        },
+        {
+          "FileName": "Case1_NOPC.mid",
+          "Size": 177,
+          "Sha256": "57e1ded5b64a2c6d8cdc81c25fb9ced23196c93aedce2889f054656154873869"
+        },
+        {
+          "FileName": "Case1_Vocal.mid",
+          "Size": 61,
+          "Sha256": "8474cdf79c6a4f4d73b64e7aeb97899716288309f50b60eb85bf942f0fdd5dd2"
+        }
+      ]
+    },
+    "Case2_Format0_SingleTrack": {
+      "Format": "Format0",
+      "NumberOfTracks": 1,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "",
+      "SRT": "",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Tune",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 4,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 1,
+          "Name": "Electric Piano 2",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 2,
+          "Name": "Acoustic Bass",
+          "Channel": 2,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case2.mid",
+          "Size": 86,
+          "Sha256": "f93416e2261d7e39114b5d069b183da57279f77d4b8edb55e3cd87c7715e2e89"
+        },
+        {
+          "FileName": "Case2_NOPC.mid",
+          "Size": 117,
+          "Sha256": "0603910380bfa1ef946100d5386b20abe04be32a973f70dbf2f79c79970311d5"
+        },
+        {
+          "FileName": "Case2_Vocal.mid",
+          "Size": 45,
+          "Sha256": "87a564b35d440906dc0cb83be5a8836bd335be2f0a87bb708b1e340370437904"
+        }
+      ]
+    },
+    "Case3_LyricVocal_SJIS": {
+      "Format": "Format1",
+      "NumberOfTracks": 2,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "\u3042\u3044\u3046\u3048",
+      "SRT": "",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Vocal",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 9,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 1,
+          "Name": "Choir Aahs",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 9,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case3SJIS.mid",
+          "Size": 120,
+          "Sha256": "ff511b633d8565fd70f823cc0c4fae8783a2eb3d351b57dccd87b865b1dd1866"
+        },
+        {
+          "FileName": "Case3SJIS_NOPC.mid",
+          "Size": 131,
+          "Sha256": "4dc3d72941ac7a2dfbdb4295e81914f5f3ad287d713433649d068a9e74a9c269"
+        },
+        {
+          "FileName": "Case3SJIS_Vocal.mid",
+          "Size": 77,
+          "Sha256": "99ea60f423ef8ea35c8dc7dcd8208bb8c74999cf53234bdec5cf136b7e3fea93"
+        }
+      ]
+    },
+    "Case3_LyricVocal_UTF8": {
+      "Format": "Format1",
+      "NumberOfTracks": 2,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "\u3042\u3044\u3046\u3048",
+      "SRT": "",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Vocal",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 9,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 1,
+          "Name": "Choir Aahs",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 9,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case3UTF8.mid",
+          "Size": 124,
+          "Sha256": "2a8ac30679b33ed235e1e12aa417e811c11a7f73955a4be28cf24b8e02c089c1"
+        },
+        {
+          "FileName": "Case3UTF8_NOPC.mid",
+          "Size": 135,
+          "Sha256": "a88bb322da986300ea79b7c0597d5dcb690040631b52ec6a3c0022a9c0ff7b4c"
+        },
+        {
+          "FileName": "Case3UTF8_Vocal.mid",
+          "Size": 77,
+          "Sha256": "99ea60f423ef8ea35c8dc7dcd8208bb8c74999cf53234bdec5cf136b7e3fea93"
+        }
+      ]
+    },
+    "Case4_XFKaraoke_RemoveComment": {
+      "Format": "Format0",
+      "NumberOfTracks": 1,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "[Page]\r\nA[x]B C\t\r\nD\r\nE",
+      "SRT": "1\r\n00:00:01,000 --\u003E 00:00:02,000\r\nAB C\r\n\r\n2\r\n00:00:02,000 --\u003E 00:00:02,500\r\nD\r\n",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Track1",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case4Clean.mid",
+          "Size": 37,
+          "Sha256": "68e8087f888e8d242c7e58e4db8a75ae10668411cd2fc546c153dbb37256f040"
+        },
+        {
+          "FileName": "Case4Clean_Lyric.srt",
+          "Size": 79,
+          "Sha256": "a48219d9efa1d008e3eac8b506ebf2370fa8cf83ae24ddd90674b7cf7413e55d"
+        },
+        {
+          "FileName": "Case4Clean_Lyric.txt",
+          "Size": 22,
+          "Sha256": "f869f3c57dd0920a4adec8339d51dd2d74e98cc87dc2da605804a36a461357a5"
+        },
+        {
+          "FileName": "Case4Clean_NOPC.mid",
+          "Size": 47,
+          "Sha256": "b44d41e9bb15842e8ad30485392d04276300fecfcdcfc227761f084db243ef62"
+        },
+        {
+          "FileName": "Case4Clean_Vocal.mid",
+          "Size": 47,
+          "Sha256": "b44d41e9bb15842e8ad30485392d04276300fecfcdcfc227761f084db243ef62"
+        }
+      ]
+    },
+    "Case4_XFKaraoke_KeepComment": {
+      "Format": "Format0",
+      "NumberOfTracks": 1,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "[Page]\r\nA[x]B C\t\r\nD\r\nE",
+      "SRT": "1\r\n00:00:00,500 --\u003E 00:00:01,500\r\nA[x]B C\r\n\r\n2\r\n00:00:01,500 --\u003E 00:00:02,000\r\nD\r\n",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Track1",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case4Comments.mid",
+          "Size": 37,
+          "Sha256": "68e8087f888e8d242c7e58e4db8a75ae10668411cd2fc546c153dbb37256f040"
+        },
+        {
+          "FileName": "Case4Comments_Lyric.srt",
+          "Size": 82,
+          "Sha256": "a781c95db7065ec21f71c9f7d2e51cc60907cc763e7320276692fc84e867047f"
+        },
+        {
+          "FileName": "Case4Comments_Lyric.txt",
+          "Size": 22,
+          "Sha256": "f869f3c57dd0920a4adec8339d51dd2d74e98cc87dc2da605804a36a461357a5"
+        },
+        {
+          "FileName": "Case4Comments_NOPC.mid",
+          "Size": 47,
+          "Sha256": "b44d41e9bb15842e8ad30485392d04276300fecfcdcfc227761f084db243ef62"
+        },
+        {
+          "FileName": "Case4Comments_Vocal.mid",
+          "Size": 47,
+          "Sha256": "b44d41e9bb15842e8ad30485392d04276300fecfcdcfc227761f084db243ef62"
+        }
+      ]
+    },
+    "Case5_Transpose_Plus1": {
+      "Format": "Format1",
+      "NumberOfTracks": 3,
+      "Division": 480,
+      "MidiStd": "GM",
+      "ConvertType": "Instrument",
+      "Lyric": "",
+      "SRT": "",
+      "ConvertedTracks": [
+        {
+          "TrackNumber": 0,
+          "Name": "Multi",
+          "Channel": 0,
+          "IsDrum": false,
+          "EventCount": 9,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 1,
+          "Name": "Acoustic Grand Piano",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 1
+        },
+        {
+          "TrackNumber": 2,
+          "Name": "String Ensembles 1",
+          "Channel": 1,
+          "IsDrum": false,
+          "EventCount": 3,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        },
+        {
+          "TrackNumber": 3,
+          "Name": "GM STANDARD",
+          "Channel": 10,
+          "IsDrum": true,
+          "EventCount": 5,
+          "LyricMatchRatio": 0,
+          "LyricMatched": false,
+          "Transpose": 0
+        }
+      ],
+      "OutputFiles": [
+        {
+          "FileName": "Case5.mid",
+          "Size": 139,
+          "Sha256": "2b390bd7d2815e441f47598d1519bce06c586b613736b1ce5855ddc8f051df74"
+        },
+        {
+          "FileName": "Case5_NOPC.mid",
+          "Size": 177,
+          "Sha256": "87e0669bb5c7f979c5de86b7399eaad9a8ef0d3d00579d1d517dbfef04d63462"
+        },
+        {
+          "FileName": "Case5_Vocal.mid",
+          "Size": 61,
+          "Sha256": "8474cdf79c6a4f4d73b64e7aeb97899716288309f50b60eb85bf942f0fdd5dd2"
+        }
+      ]
+    }
+  }
+}

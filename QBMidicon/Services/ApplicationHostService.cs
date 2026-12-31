@@ -1,92 +1,66 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Microsoft.Extensions.Hosting;
-using QBMidicon.Class.Services;
 using QBMidicon.Contracts.Activation;
 using QBMidicon.Contracts.Services;
 using QBMidicon.Contracts.Views;
-using QBMidicon.ViewModels;
 
-namespace QBMidicon.Services
+namespace QBMidicon.Services;
+
+public class ApplicationHostService : IHostedService
 {
-    public class ApplicationHostService : IHostedService
+    private readonly IServiceProvider _serviceProvider;
+    private readonly INavigationService _navigationService;
+    private readonly IEnumerable<IActivationHandler> _activationHandlers;
+    private IShellWindow _shellWindow;
+
+    public ApplicationHostService(
+        IServiceProvider serviceProvider,
+        IEnumerable<IActivationHandler> activationHandlers,
+        INavigationService navigationService)
     {
-        private readonly IServiceProvider _serviceProvider;
-        private readonly INavigationService _navigationService;
-        private readonly IEnumerable<IActivationHandler> _activationHandlers;
-        private IShellWindow _shellWindow;
-        private bool _isInitialized;
+        _serviceProvider = serviceProvider;
+        _activationHandlers = activationHandlers;
+        _navigationService = navigationService;
+    }
 
-        private readonly ISettingService _settingService;
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
+        await HandleActivationAsync();
+    }
 
-        private readonly IPageService _pageService;
+    public Task StopAsync(CancellationToken cancellationToken)
+    {
+        return Task.CompletedTask;
+    }
 
-        public ApplicationHostService(
-            IServiceProvider serviceProvider,
-            IEnumerable<IActivationHandler> activationHandlers,
-            INavigationService navigationService,
-            IPageService pageService,
-            ISettingService settingService)
+    private async Task HandleActivationAsync()
+    {
+        var activationHandler = _activationHandlers.FirstOrDefault(h => h.CanHandle());
+
+        if (activationHandler != null)
         {
-            _serviceProvider = serviceProvider;
-            _activationHandlers = activationHandlers;
-            _navigationService = navigationService;
-            _pageService = pageService;
-
-            _settingService = settingService;
+            await activationHandler.HandleAsync();
         }
 
-        public async Task StartAsync(CancellationToken cancellationToken)
+        if (_shellWindow != null)
         {
-            // Initialize services that you need before app activation
-            await InitializeAsync();
-
-            await HandleActivationAsync();
-
-            // Tasks after activation
-            await StartupAsync();
-            _isInitialized = true;
+            return;
         }
 
-        public async Task StopAsync(CancellationToken cancellationToken)
+        _shellWindow = _serviceProvider.GetService(typeof(IShellWindow)) as IShellWindow;
+        if (_shellWindow == null)
         {
-            await Task.CompletedTask;
+            throw new InvalidOperationException("IShellWindow is not registered in DI.");
         }
 
-        private async Task InitializeAsync()
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            if (!_isInitialized)
-            {
-                await Task.CompletedTask;
-            }
+            desktop.MainWindow = (Window)_shellWindow;
         }
 
-        private async Task StartupAsync()
-        {
-            if (!_isInitialized)
-            {
-                await Task.CompletedTask;
-            }
-        }
-
-        private async Task HandleActivationAsync()
-        {
-            var activationHandler = _activationHandlers.FirstOrDefault(h => h.CanHandle());
-
-            if (activationHandler != null)
-            {
-                await activationHandler.HandleAsync();
-            }
-
-            await Task.CompletedTask;
-
-            if (System.Windows.Application.Current.Windows.OfType<IShellWindow>().Count() == 0)
-            {
-                // Default activation that navigates to the apps default page
-                _shellWindow = _serviceProvider.GetService(typeof(IShellWindow)) as IShellWindow;
-                _navigationService.Initialize(_shellWindow.GetNavigationFrame());
-                _shellWindow.ShowWindow();
-                _navigationService.NavigateTo(typeof(SourceDataViewModel).FullName);
-                await Task.CompletedTask;
-            }
-        }
+        _navigationService.Initialize(_shellWindow.GetEnabledPageHost(), _shellWindow.GetDisabledPageHost());
+        _shellWindow.ShowWindow();
     }
 }

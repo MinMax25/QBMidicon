@@ -1,13 +1,16 @@
-using System.Windows.Controls;
+using Avalonia.Controls;
 
-namespace QBMidicon.Contracts.Views
+namespace QBMidicon.Contracts.Views;
+
+public interface IShellWindow
 {
-    public interface IShellWindow
-    {
-        Frame GetNavigationFrame();
+    Panel GetEnabledPageHost();
 
-        void ShowWindow();
+    ContentControl GetDisabledPageHost();
 
-        void CloseWindow();
-    }
+    void ShowWindow();
+
+    void ActivateWindow();
+
+    void CloseWindow();
 }

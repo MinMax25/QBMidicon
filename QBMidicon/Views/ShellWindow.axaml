@@ -1,0 +1,62 @@
+<Window
+    x:Class="QBMidicon.Views.ShellWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    xmlns:vm="using:QBMidicon.ViewModels"
+    x:DataType="vm:ShellViewModel"
+    mc:Ignorable="d"
+    Title="{Binding Title}"
+    Icon="/Resources/QB.ico"
+    WindowStartupLocation="CenterScreen"
+    MinWidth="840"
+    MinHeight="600"
+    Width="1300"
+    Height="800">
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+        <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+    </Window.KeyBindings>
+
+    <Grid RowDefinitions="Auto,*" Background="{DynamicResource QBWorkspaceBackground}">
+        <Menu Grid.Row="0" Focusable="False" Background="{DynamicResource QBNavPaneBackground}">
+            <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_File}">
+                <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_File_Close}" Command="{Binding CloseCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <SplitView
+            Grid.Row="1"
+            DisplayMode="CompactInline"
+            CompactPaneLength="48"
+            OpenPaneLength="240"
+            PaneBackground="{DynamicResource QBNavPaneBackground}"
+            IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}">
+            <SplitView.Pane>
+                <Grid RowDefinitions="Auto,*">
+                    <Button
+                        Grid.Row="0"
+                        Width="48"
+                        Height="48"
+                        Padding="0"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Background="Transparent"
+                        Command="{Binding TogglePaneCommand}">
+                        <PathIcon
+                            Width="20"
+                            Height="20"
+                            Data="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
+                    </Button>
+                </Grid>
+            </SplitView.Pane>
+
+            <Grid Background="{DynamicResource QBWorkspaceBackground}">
+                <Panel x:Name="EnabledPageHost" Focusable="False" />
+                <ContentControl x:Name="DisabledPageHost" Focusable="False" />
+            </Grid>
+        </SplitView>
+    </Grid>
+</Window>

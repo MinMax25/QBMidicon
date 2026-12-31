@@ -1,0 +1,41 @@
+<Application
+    x:Class="QBMidicon.App"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, Meiryo UI</FontFamily>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="QBWorkspaceBackground" Color="#1B1E24" />
+                    <SolidColorBrush x:Key="QBPrimaryText" Color="#E6E8ED" />
+                    <SolidColorBrush x:Key="QBSecondaryText" Color="#AFB7C3" />
+                    <SolidColorBrush x:Key="QBPanelBackground" Color="#292D33" />
+                    <SolidColorBrush x:Key="QBNavPaneBackground" Color="#20242B" />
+                    <SolidColorBrush x:Key="QBSubtleBorder" Color="#3B414B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="QBWorkspaceBackground" Color="#F5F6F8" />
+                    <SolidColorBrush x:Key="QBPrimaryText" Color="#252C37" />
+                    <SolidColorBrush x:Key="QBSecondaryText" Color="#647285" />
+                    <SolidColorBrush x:Key="QBPanelBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="QBNavPaneBackground" Color="#EDF0F4" />
+                    <SolidColorBrush x:Key="QBSubtleBorder" Color="#DDE2E9" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Styles/_FontSizes.axaml" />
+                <ResourceInclude Source="/Styles/_Thickness.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <StyleInclude Source="/Styles/TextBlock.axaml" />
+        <StyleInclude Source="/Styles/Controls.axaml" />
+    </Application.Styles>
+</Application>
