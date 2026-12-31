@@ -1,0 +1,20 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:libQB="using:libQBAvalonia.ValueConverters"
+    xmlns:local="using:QBMidicon.Class.ValueConverters">
+
+    <libQB:InverseBoolConverter x:Key="InverseBool" />
+    <libQB:TrimConverter x:Key="TrimConverter" />
+    <libQB:BaseThemeConverter x:Key="BaseThemeConverter" />
+    <libQB:IncrementConverter x:Key="Increment" />
+    <local:FlagConverter x:Key="FlagConverter" />
+    <local:BreakedTimeConverter x:Key="BreakedTimeConverter" />
+    <local:ChannelConverter x:Key="ChannelConverter" />
+    <local:MidiMessageConverter x:Key="MidiMessageConverter" />
+    <local:VolumeConverter x:Key="VolumeConverter" />
+    <local:PanConverter x:Key="PanConverter" />
+    <local:PitchRangeConverter x:Key="PitchRangeConverter" />
+    <local:OctaveTransposeDisplayConverter x:Key="OctaveTransposeDisplayConverter" />
+
+</ResourceDictionary>

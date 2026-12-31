@@ -1,11 +1,12 @@
 using System.Collections.ObjectModel;
-using System.Windows;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libMidi.SMF;
-using libQB.Attributes;
-using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using libQBAvalonia.Attributes;
+using libQBAvalonia.WindowServices;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -13,83 +14,68 @@ namespace QBMidicon.ViewModels;
 [DIPage<ConvertedDataPage>]
 public partial class ConvertedDataViewModel : ViewModelBase
 {
-    #region Fields
-
-    private MidiData _midiData;
+    private readonly MidiData _midiData;
+    private readonly IWindowService _windowService;
 
     [ObservableProperty]
-    private ObservableCollection<TrackItemViewModel> _tracks = new ObservableCollection<TrackItemViewModel>();
+    private ObservableCollection<TrackItemViewModel> _tracks = new();
 
     [ObservableProperty]
     private TrackItemViewModel _selectedTrack;
 
-    #endregion
-
-    #region ctor
-
-    public ConvertedDataViewModel(IDIContainer dIContainer, MidiData midiData) : base(dIContainer)
+    public ConvertedDataViewModel(MidiData midiData, IWindowService windowService)
     {
         _midiData = midiData;
+        _windowService = windowService;
 
         SetDetail();
         _midiData.Converted += OnMidiDataConverted;
     }
-
-    #endregion
-
-    #region Methods
-
-    #region Property Change Handler
 
     private void OnMidiDataConverted(object sender, EventArgs e)
     {
         SetDetail();
     }
 
-    #endregion
-
-    #region Command
-
     [RelayCommand]
-    public void OnShowTrackDetail()
+    public async Task ShowTrackDetailAsync()
     {
         if (SelectedTrack == null)
         {
             return;
         }
 
-        WindowService.ShowWindowWithCallback<TrackDetailWindow, TrackDetailViewModel, object>
-        (
+        await _windowService.ShowWindowAsync<TrackDetailWindow, TrackDetailViewModel>(
             parameter: SelectedTrack,
-            owner: Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive)
-        );
+            owner: GetActiveWindow());
     }
-
-    #endregion
-
-    #region General
 
     private void SetDetail()
     {
         Tracks.Clear();
-
         foreach (var track in _midiData.Tracks)
         {
             Tracks.Add(new TrackItemViewModel(track));
         }
     }
 
+    private static Window GetActiveWindow()
+    {
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            return desktop.Windows.FirstOrDefault(w => w.IsActive) ?? desktop.MainWindow;
+        }
+
+        return null;
+    }
+
     protected override void Dispose(bool disposing)
     {
-        base.Dispose(disposing);
-
         if (disposing)
         {
             _midiData.Converted -= OnMidiDataConverted;
         }
+
+        base.Dispose(disposing);
     }
-
-    #endregion
-
-    #endregion
 }

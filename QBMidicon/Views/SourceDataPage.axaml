@@ -1,0 +1,154 @@
+<UserControl
+    x:Class="QBMidicon.Views.SourceDataPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:bh="using:Avalonia.Xaml.Interactivity"
+    xmlns:behaviors="using:libQBAvalonia.Behaviors"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="600"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <PathIcon Width="20" Height="20" Margin="8,2,0,0" Data="{StaticResource SourceDataPageIcon}" />
+            <TextBlock
+                Classes="PageTitle"
+                Text="{loc:Loc Key=QBMidicon.Resources.Title_SourceDataPage}" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="{StaticResource PageContentMargin}" RowDefinitions="Auto,*">
+            <HeaderedContentControl
+                Grid.Row="0"
+                Classes="GroupBox"
+                Header="{loc:Loc Key=QBMidicon.Resources.Source_FileInfo}">
+                <StackPanel Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Path}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding FilePath}" />
+                        <Button
+                            Margin="8,0,0,0"
+                            Content="{loc:Loc Key=QBMidicon.Resources.Source_Reload}"
+                            Command="{Binding ReloadCommand}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Format}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding Format}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_TrackCount}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding NumberOfTracks}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Division}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding Division}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_MidiType}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding MidiStd}" />
+                    </StackPanel>
+                </StackPanel>
+            </HeaderedContentControl>
+
+            <TabControl Grid.Row="1" Margin="4">
+                <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Source_Tracks}">
+                    <DataGrid
+                        AutoGenerateColumns="False"
+                        IsReadOnly="True"
+                        SelectionMode="Single"
+                        CanUserSortColumns="False"
+                        ItemsSource="{Binding Tracks}"
+                        SelectedItem="{Binding SelectedTrack, Mode=TwoWay}">
+                        <bh:Interaction.Behaviors>
+                            <behaviors:DataGridExtendBehavior SelectedRow="{Binding SelectedTrack, Mode=TwoWay}" />
+                        </bh:Interaction.Behaviors>
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem
+                                    Header="{loc:Loc Key=QBMidicon.Resources.Common_ShowDetail}"
+                                    Command="{Binding ShowTrackDetailCommand}" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="50"
+                                Header="No"
+                                Binding="{Binding TrackNumber, Converter={StaticResource Increment}}" />
+                            <DataGridTextColumn
+                                Width="300"
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_TrackName}"
+                                Binding="{Binding}" />
+                            <DataGridTextColumn
+                                Width="50"
+                                Header="CH"
+                                Binding="{Binding Channel}" />
+                            <DataGridTextColumn
+                                Width="80"
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Events}"
+                                Binding="{Binding Events.Count, StringFormat=N0}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
+                <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Common_Tempo}">
+                    <DataGrid
+                        AutoGenerateColumns="False"
+                        IsReadOnly="True"
+                        CanUserSortColumns="False"
+                        ItemsSource="{Binding Tempo}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}"
+                                Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
+                            <DataGridTextColumn
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}"
+                                Binding="{Binding AbsoluteTick}" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}"
+                                Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
+                <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Common_Key}">
+                    <DataGrid
+                        AutoGenerateColumns="False"
+                        IsReadOnly="True"
+                        CanUserSortColumns="False"
+                        ItemsSource="{Binding Key}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}"
+                                Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
+                            <DataGridTextColumn
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}"
+                                Binding="{Binding AbsoluteTick}" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}"
+                                Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
+                <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Common_Lyric}">
+                    <ScrollViewer>
+                        <TextBlock Margin="8" Text="{Binding Lyric}" TextWrapping="Wrap" />
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Common_SRT}">
+                    <ScrollViewer>
+                        <TextBlock Margin="8" Text="{Binding SRT}" TextWrapping="Wrap" />
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</UserControl>

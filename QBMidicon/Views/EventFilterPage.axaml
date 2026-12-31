@@ -1,0 +1,71 @@
+<UserControl
+    x:Class="QBMidicon.Views.EventFilterPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="600"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <PathIcon Width="20" Height="20" Margin="8,2,0,0" Data="{StaticResource EventFilterPageIcon}" />
+            <TextBlock
+                Classes="PageTitle"
+                Text="{loc:Loc Key=QBMidicon.Resources.Title_EventFilterPage}" />
+        </StackPanel>
+
+        <ScrollViewer
+            Grid.Row="1"
+            Margin="{StaticResource PageContentMargin}"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Disabled">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <HeaderedContentControl Width="240" Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_Meta}">
+                    <ListBox ItemsSource="{Binding FilterMeta}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Width="240" Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_ChannelVoice}">
+                    <ListBox ItemsSource="{Binding FilterChannelVoice}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Width="240" Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_SysEx}">
+                    <ListBox ItemsSource="{Binding FilterSysEx}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Width="240" Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_ControlChange}">
+                    <ListBox ItemsSource="{Binding FilterControlChange}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </HeaderedContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,11 +1,8 @@
-using System.ComponentModel;
-using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using libQB.Attributes;
-using libQB.WindowServices;
-using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using libQBAvalonia.Attributes;
+using libQBAvalonia.DialogServices;
+using libQBAvalonia.WindowServices;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -13,60 +10,35 @@ namespace QBMidicon.ViewModels;
 [DIWindow<SavePage>]
 public partial class SaveViewModel : ViewModelBase, IParameterReceiver, IResultProvider<object>
 {
-    #region Fields
+    private readonly IDialogService _dialog;
 
     [ObservableProperty]
     private string _title = "Save SMF File";
 
     [ObservableProperty]
-    private SaveParameter _param = new SaveParameter();
-
-    #endregion
-
-    #region Properties
+    private SaveParameter _param = new();
 
     private SaveParameter Result { get; set; }
 
-    #endregion
+    public event EventHandler CloseRequested;
 
-    #region ctor
-
-    public SaveViewModel(IDIContainer diContainer) : base(diContainer)
+    public SaveViewModel(IDialogService dialog)
     {
-        PropertyChanged += OnPropertyChanged;
+        _dialog = dialog;
     }
-
-    public SaveViewModel()
-    {
-    }
-
-    #endregion
-
-    #region Methods
-
-    #region Property Change Handler
-
-    private void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
-    {
-    }
-
-    #endregion
-
-    #region Command
 
     [RelayCommand]
-    private async Task OnSelectFolderAsync()
+    private async Task SelectFolderAsync()
     {
-        var path = await Dialog.ShowSelectFolderDialog("Select Folder", Param.FolderPath);
-
-        if (path is string selectedPath)
+        var path = await _dialog.ShowSelectFolderDialog("Select Folder", Param.FolderPath);
+        if (!string.IsNullOrWhiteSpace(path))
         {
-            Param.FolderPath = selectedPath;
+            Param.FolderPath = path;
         }
     }
 
     [RelayCommand]
-    private void OnSave(object sender)
+    private void Save()
     {
         Result = new SaveParameter
         {
@@ -79,15 +51,8 @@ public partial class SaveViewModel : ViewModelBase, IParameterReceiver, IResultP
             IsLyricSRTData = Param.IsLyricSRTData
         };
 
-        if (sender is Window window)
-        {
-            WindowService.CloseWindow(window);
-        }
+        CloseRequested?.Invoke(this, EventArgs.Empty);
     }
-
-    #endregion
-
-    #region General
 
     public void ReceiveParameter(object parameter)
     {
@@ -109,18 +74,4 @@ public partial class SaveViewModel : ViewModelBase, IParameterReceiver, IResultP
     {
         return Result;
     }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-        {
-            PropertyChanged -= OnPropertyChanged;
-        }
-    }
-
-    #endregion
-
-    #endregion
 }

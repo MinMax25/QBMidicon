@@ -1,9 +1,9 @@
-using System.Windows.Media;
-using ControlzEx.Theming;
-using libQB.Attributes;
-using libQB.Localization;
+using Avalonia.Media;
+using libQBAvalonia.Attributes;
+using libQBAvalonia.Localization;
 using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using QBMidicon.Contracts.Services;
+using QBMidicon.Services;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -11,17 +11,7 @@ namespace QBMidicon.ViewModels;
 [DIPage<SettingPage>]
 public partial class SettingViewModel : ViewModelBase
 {
-    #region Properties
-
-    public ISettingService Setting
-    {
-        get
-        {
-            return SettingService;
-        }
-    }
-
-    public Dictionary<string, Brush> AccentColors { get; set; }
+    private readonly ISettingService _settingService;
 
     private static readonly Dictionary<string, string> DisplayNameOverrides = new()
     {
@@ -34,40 +24,66 @@ public partial class SettingViewModel : ViewModelBase
         ["fr-FR"] = "Français",
     };
 
-    private static readonly string[] BuiltInOrder = { "ja-JP", "en-US" };
+    private static readonly string[] BuiltInOrder = ["ja-JP", "en-US"];
+
+    public ISettingService Setting => _settingService;
+
+    public Dictionary<string, Brush> AccentColors { get; }
+
+    public string SelectedAccentColor
+    {
+        get => Setting.ThemeColor;
+        set
+        {
+            // Avalonia ComboBox は画面離脱時に null を書き戻す場合があるためガードする
+            if (!string.IsNullOrEmpty(value))
+            {
+                Setting.ThemeColor = value;
+            }
+
+            OnPropertyChanged();
+        }
+    }
+
+    public string SelectedLanguageCode
+    {
+        get => Setting.Language;
+        set
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                Setting.Language = value;
+            }
+
+            OnPropertyChanged();
+        }
+    }
 
     public IReadOnlyList<object> AvailableLanguages
     {
         get
         {
             var languages = LocalizationManager.Instance.AvailableLanguages
-                .Select(l =>
-                {
-                    return DisplayNameOverrides.TryGetValue(l.Code, out var name)
-                        ? new LanguageInfo { Code = l.Code, DisplayName = name, IsBuiltIn = l.IsBuiltIn }
-                        : l;
-                })
+                .Select(l => DisplayNameOverrides.TryGetValue(l.Code, out var name)
+                    ? new LanguageInfo { Code = l.Code, DisplayName = name, IsBuiltIn = l.IsBuiltIn }
+                    : l)
                 .ToList();
 
             var builtIn = BuiltInOrder
-                .Select(code =>
-                {
-                    return languages.FirstOrDefault(l => l.Code == code);
-                })
+                .Select(code => languages.FirstOrDefault(l => l.Code == code))
                 .Where(l => l != null)
                 .ToList();
 
             var external = languages
-                .Where(l => l.IsBuiltIn == false)
+                .Where(l => !l.IsBuiltIn)
                 .OrderBy(l => l.DisplayName, StringComparer.Ordinal)
                 .ToList();
 
             var result = new List<object>();
-
             if (builtIn.Count > 0)
             {
                 result.Add(LanguageGroupHeaderItem.BuiltIn);
-                result.AddRange(builtIn!);
+                result.AddRange(builtIn);
             }
 
             if (external.Count > 0)
@@ -80,27 +96,11 @@ public partial class SettingViewModel : ViewModelBase
         }
     }
 
-    #endregion
-
-    #region ctor
-
-    public SettingViewModel(IDIContainer diContainer) : base(diContainer)
+    public SettingViewModel(ISettingService settingService)
     {
-        AccentColors =
-            ThemeManager.Current.Themes
-            .GroupBy(x => x.ColorScheme)
-            .OrderBy(a => a.Key)
-            .Select(a => new
-            {
-                Name = a.Key,
-                ColorBrush = a.First().ShowcaseBrush
-            })
-            .ToDictionary(x => x.Name, x => x.ColorBrush);
+        _settingService = settingService;
+        AccentColors = ThemeSelectorService.AccentColors
+            .OrderBy(x => x.Key, StringComparer.Ordinal)
+            .ToDictionary(x => x.Key, x => (Brush)new SolidColorBrush(x.Value));
     }
-
-    #endregion
-
-    #region Methods
-
-    #endregion
 }

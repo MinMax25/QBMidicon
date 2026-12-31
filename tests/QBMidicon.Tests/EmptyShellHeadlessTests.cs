@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using Avalonia.Controls;
+using libMidi.SMF;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.DialogServices;
 using libQBAvalonia.Enums;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
@@ -43,8 +45,10 @@ public sealed class EmptyShellHeadlessTests
                     services.AddSingleton<ISettingService, SettingService>();
                     services.AddSingleton<IPageService, PageService>();
                     services.AddSingleton<INavigationService, NavigationService>();
+                    services.AddSingleton<IDialogService, FakeDialogService>();
                     services.AddSingleton<IWindowService, WindowService>();
                     services.AddSingleton<IUndoManager, UndoManager>();
+                    services.AddSingleton<MidiData>();
                     services.AddTransient<ShellViewModel>();
                     services.AddTransient<DummyCachedViewModel>();
                     services.AddTransient<DummyCachedPage>();

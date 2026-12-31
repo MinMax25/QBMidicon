@@ -7,10 +7,8 @@ namespace QBMidicon.ViewModels;
 
 public partial class TrackItemViewModel : ObservableObject
 {
-    #region Fields
-
     [ObservableProperty]
-    private bool _filterEnabled = false;
+    private bool _filterEnabled;
 
     [ObservableProperty]
     private bool _lyricMatched;
@@ -24,87 +22,36 @@ public partial class TrackItemViewModel : ObservableObject
     [ObservableProperty]
     private OctaveTranspose _transpose = OctaveTranspose.Zero;
 
-    #endregion
-
-    #region Properties
+    public static IReadOnlyList<OctaveTranspose> TransposeChoices { get; } = Enum.GetValues<OctaveTranspose>();
 
     public ITrack Track { get; }
 
-    public int TrackNumber
-    {
-        get
-        {
-            return Track.TrackNumber;
-        }
-    }
+    public int TrackNumber => Track.TrackNumber;
 
-    public string TrackName
-    {
-        get
-        {
-            return Track.ToString();
-        }
-    }
+    public string TrackName => Track.ToString();
 
-    public byte Channel
-    {
-        get
-        {
-            return Track.Channel;
-        }
-    }
+    public byte Channel => Track.Channel;
 
-    public bool IsDrum
-    {
-        get
-        {
-            return Track.IsDrum;
-        }
-    }
+    public bool IsDrum => Track.IsDrum;
 
-    public bool CanTranspose
-    {
-        get
-        {
-            return !Track.IsDrum && (MinPitch != null || MaxPitch != null) && TrackName != "#Code Track#";
-        }
-    }
+    public bool CanTranspose => !Track.IsDrum && (MinPitch != null || MaxPitch != null) && TrackName != "#Code Track#";
 
-    public double LyricMatchRatio
-    {
-        get
-        {
-            return Track.LyricMatchRatio;
-        }
-    }
+    public double LyricMatchRatio => Track.LyricMatchRatio;
 
-    public int EventCount
-    {
-        get
-        {
-            return Track.Events.Count();
-        }
-    }
-
-    #endregion
-
-    #region ctor
+    public int EventCount => Track.Events.Count();
 
     public TrackItemViewModel(ITrack track)
     {
         Track = track;
         FilterEnabled = track.FilterEnabled;
         LyricMatched = track.LyricMatched;
-        Transpose = (OctaveTranspose)(track.Transpose / 12);
+        // libMidi の ITrack.Transpose はオクターブ単位（-1/0/+1）で保持するため、12 除算せず直接復元する
+        Transpose = Enum.IsDefined(typeof(OctaveTranspose), track.Transpose)
+            ? (OctaveTranspose)track.Transpose
+            : OctaveTranspose.Zero;
 
         CalculatePitchRange();
     }
-
-    #endregion
-
-    #region Methods
-
-    #region Property Change Handler
 
     partial void OnLyricMatchedChanged(bool value)
     {
@@ -121,16 +68,12 @@ public partial class TrackItemViewModel : ObservableObject
         Track.Transpose = (int)value;
     }
 
-    #endregion
-
-    #region General
-
     private void CalculatePitchRange()
     {
         var notes = Track.Events
-                         .Where(x => x.Message is NoteOn)
-                         .Select(x => ((NoteOn)x.Message).Pitch)
-                         .ToList();
+            .Where(x => x.Message is NoteOn)
+            .Select(x => ((NoteOn)x.Message).Pitch)
+            .ToList();
 
         if (notes.Count == 0)
         {
@@ -142,8 +85,4 @@ public partial class TrackItemViewModel : ObservableObject
         MinPitch = notes.Min();
         MaxPitch = notes.Max();
     }
-
-    #endregion
-
-    #endregion
 }

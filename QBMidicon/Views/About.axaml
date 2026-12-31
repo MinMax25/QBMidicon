@@ -1,0 +1,54 @@
+<Window
+    x:Class="QBMidicon.Views.About"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    Title="About QBMidicon"
+    Icon="/Resources/QB.ico"
+    WindowStartupLocation="CenterOwner"
+    CanResize="False"
+    Width="800"
+    Height="420"
+    Background="{DynamicResource QBWorkspaceBackground}">
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="Auto,*" Margin="12">
+        <StackPanel Grid.Row="0" Grid.Column="0" Margin="8" Spacing="6" VerticalAlignment="Top">
+            <Image Width="140" Height="140" Source="avares://QBMidicon/Resources/QB.ico" />
+            <TextBlock Text="{Binding Copyright}" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding ApplicationName}" FontWeight="SemiBold" HorizontalAlignment="Left" />
+            <TextBlock Text="{Binding Version}" HorizontalAlignment="Right" />
+        </StackPanel>
+
+        <Grid Grid.Row="0" Grid.Column="1" RowDefinitions="Auto,*" Margin="8">
+            <TextBlock Grid.Row="0" Margin="0,0,0,4" Text="{loc:Loc Key=QBMidicon.Resources.Common_License}" />
+            <Border Grid.Row="1" BorderThickness="1" BorderBrush="{DynamicResource QBSubtleBorder}" Background="White">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock
+                        Margin="6"
+                        Foreground="Black"
+                        Text="{Binding License}"
+                        TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="8" Spacing="4" HorizontalAlignment="Center">
+            <Button
+                Classes="Link"
+                Background="Transparent"
+                BorderThickness="0"
+                Content="GitHub https://github.com/MinMax25/QBMidicon"
+                Command="{Binding OpenUrlCommand}"
+                CommandParameter="https://github.com/MinMax25/QBMidicon" />
+            <Button
+                Classes="Link"
+                Background="Transparent"
+                BorderThickness="0"
+                Content="YouTube https://www.youtube.com/@minmax23"
+                Command="{Binding OpenUrlCommand}"
+                CommandParameter="https://www.youtube.com/@minmax23" />
+        </StackPanel>
+    </Grid>
+</Window>

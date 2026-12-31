@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="QBMidicon.Views.ConvertSettingPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="800"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <PathIcon Width="20" Height="20" Margin="8,2,0,0" Data="{StaticResource ConvertSettingPageIcon}" />
+            <TextBlock
+                Classes="PageTitle"
+                Text="{loc:Loc Key=QBMidicon.Resources.Title_ConvertSettingPage}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="{StaticResource PageContentMargin}">
+            <StackPanel Spacing="8">
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_Common}">
+                    <StackPanel HorizontalAlignment="Left" Spacing="4">
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_ChannelFix}" IsChecked="{Binding ChannelFix, Mode=TwoWay}" />
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_InsertTrackName}" IsChecked="{Binding InsertTrackName, Mode=TwoWay}" />
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_RemoveProgramChange}" IsChecked="{Binding RemoveProgramChange, Mode=TwoWay}" />
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_ReplaceNoteOn}" IsChecked="{Binding ReplaceNoteOn, Mode=TwoWay}" />
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_CreateCodeTrack}" IsChecked="{Binding CreateCodeTrack, Mode=TwoWay}" />
+                        <TextBlock Margin="0,4,0,0" Text="{loc:Loc Key=QBMidicon.Resources.Convert_TextEncoding}" />
+                        <ComboBox
+                            HorizontalAlignment="Left"
+                            Width="120"
+                            SelectedItem="{Binding Encode, Mode=TwoWay}"
+                            ItemsSource="{Binding EncodeChoices}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_Lyric}">
+                    <StackPanel HorizontalAlignment="Left" Spacing="4">
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_Adjustment}" IsChecked="{Binding LyricAdjustment, Mode=TwoWay}" />
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_PaddingPlus}" IsChecked="{Binding LyricPaddingPlus, Mode=TwoWay}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Common_SRT}">
+                    <StackPanel HorizontalAlignment="Left" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Convert_SRTOffset}" />
+                            <TextBox Width="80" Text="{Binding SRTOffset, Mode=TwoWay}" />
+                        </StackPanel>
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_RemoveComment}" IsChecked="{Binding SRTRemoveComment, Mode=TwoWay}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Convert_XFOption}">
+                    <StackPanel HorizontalAlignment="Left" Spacing="4">
+                        <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_XFStyleConvert}" IsChecked="{Binding XFStyleConvert, Mode=TwoWay}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

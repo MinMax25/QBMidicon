@@ -1,0 +1,127 @@
+<UserControl
+    x:Class="QBMidicon.Views.ConvertedDataPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:bh="using:Avalonia.Xaml.Interactivity"
+    xmlns:behaviors="using:libQBAvalonia.Behaviors"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    xmlns:vm="using:QBMidicon.ViewModels"
+    mc:Ignorable="d"
+    d:DesignHeight="600"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <PathIcon Width="20" Height="20" Margin="8,2,0,0" Data="{StaticResource ConvertedDataPageIcon}" />
+            <TextBlock
+                Classes="PageTitle"
+                Text="{loc:Loc Key=QBMidicon.Resources.Title_ConvertedDataPage}" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="{StaticResource PageContentMargin}">
+            <DataGrid
+                AutoGenerateColumns="False"
+                SelectionMode="Single"
+                CanUserSortColumns="False"
+                ItemsSource="{Binding Tracks}"
+                SelectedItem="{Binding SelectedTrack, Mode=TwoWay}">
+                <bh:Interaction.Behaviors>
+                    <behaviors:DataGridExtendBehavior SelectedRow="{Binding SelectedTrack, Mode=TwoWay}" />
+                </bh:Interaction.Behaviors>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem
+                            Header="{loc:Loc Key=QBMidicon.Resources.Common_ShowDetail}"
+                            Command="{Binding ShowTrackDetailCommand}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="50"
+                        Header="No"
+                        Binding="{Binding TrackNumber, Converter={StaticResource Increment}}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="300"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_TrackName}"
+                        Binding="{Binding TrackName}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="50"
+                        Header="CH"
+                        Binding="{Binding Channel}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="55"
+                        Header="Vol"
+                        Binding="{Binding Converter={StaticResource VolumeConverter}}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="55"
+                        Header="Pan"
+                        Binding="{Binding Converter={StaticResource PanConverter}}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="70"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_Events}"
+                        Binding="{Binding EventCount, StringFormat=N0}"
+                        IsReadOnly="True" />
+                    <DataGridCheckBoxColumn
+                        Width="65"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Converted_Drum}"
+                        Binding="{Binding IsDrum, Mode=OneWay}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="75"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Converted_LyricPercent}"
+                        Binding="{Binding LyricMatchRatio, StringFormat=0.0}"
+                        IsReadOnly="True" />
+                    <DataGridCheckBoxColumn
+                        Width="65"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_Lyric}"
+                        Binding="{Binding LyricMatched, Mode=OneWay}"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="95"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Converted_NoteRange}"
+                        Binding="{Binding Converter={StaticResource PitchRangeConverter}}"
+                        IsReadOnly="True" />
+                    <DataGridTemplateColumn
+                        Width="110"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Converted_Transpose}"
+                        IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    Margin="6,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding Transpose, Converter={StaticResource OctaveTransposeDisplayConverter}}"
+                                    IsVisible="{Binding CanTranspose}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <ComboBox
+                                    Width="96"
+                                    ItemsSource="{x:Static vm:TrackItemViewModel.TransposeChoices}"
+                                    SelectedItem="{Binding Transpose, Mode=TwoWay}"
+                                    IsVisible="{Binding CanTranspose}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource OctaveTransposeDisplayConverter}}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>

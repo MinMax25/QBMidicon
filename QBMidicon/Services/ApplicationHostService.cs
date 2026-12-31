@@ -5,6 +5,7 @@ using Microsoft.Extensions.Hosting;
 using QBMidicon.Contracts.Activation;
 using QBMidicon.Contracts.Services;
 using QBMidicon.Contracts.Views;
+using QBMidicon.ViewModels;
 
 namespace QBMidicon.Services;
 
@@ -62,5 +63,6 @@ public class ApplicationHostService : IHostedService
 
         _navigationService.Initialize(_shellWindow.GetEnabledPageHost(), _shellWindow.GetDisabledPageHost());
         _shellWindow.ShowWindow();
+        _navigationService.NavigateTo(typeof(SourceDataViewModel).FullName);
     }
 }

@@ -1,139 +1,83 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using libMidi.SMF;
 using libMidi.SMF.enums;
-using libQB.Attributes;
-using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using libQBAvalonia.Attributes;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
 
 [DIPage<ConvertSettingPage>]
-public partial class ConvertSettingPageViewModel
-    : ViewModelBase
+public partial class ConvertSettingPageViewModel : ViewModelBase
 {
-    #region Properties
+    [ObservableProperty]
+    private bool _channelFix;
 
     [ObservableProperty]
-    private bool channelFix;
+    private bool _insertTrackName;
 
     [ObservableProperty]
-    private bool insertTrackName;
+    private bool _removeProgramChange;
 
     [ObservableProperty]
-    private bool removeProgramChange;
+    private bool _replaceNoteOn;
 
     [ObservableProperty]
-    private bool replaceNoteOn;
+    private bool _createCodeTrack;
 
     [ObservableProperty]
-    private bool createCodeTrack;
+    private bool _lyricAdjustment;
 
     [ObservableProperty]
-    private bool lyricAdjustment;
+    private bool _lyricPaddingPlus;
 
     [ObservableProperty]
-    private bool lyricPaddingPlus;
+    private int _sRTOffset;
 
     [ObservableProperty]
-    private int sRTOffset;
+    private bool _sRTRemoveComment;
 
     [ObservableProperty]
-    private bool sRTRemoveComment;
+    private bool _xFStyleConvert;
 
     [ObservableProperty]
-    private bool xFStyleConvert;
+    private SMFEncode _encode;
 
-    [ObservableProperty]
-    private SMFEncode encode;
+    public IReadOnlyList<SMFEncode> EncodeChoices { get; } = Enum.GetValues<SMFEncode>();
 
-    #endregion
-
-    #region Fields
-
-    private readonly MidiData _midiData;
-
-    #endregion
-
-
-    #region ctor
-
-    public ConvertSettingPageViewModel(IDIContainer dIContainer, MidiData midiData)
-            : base(dIContainer)
+    public ConvertSettingPageViewModel()
     {
-        _midiData = midiData;
-
-        ChannelFix = SMFConverter.Def.Setting.ChannelFix;
-        InsertTrackName = SMFConverter.Def.Setting.InsertTrackName;
-        RemoveProgramChange = SMFConverter.Def.Setting.RemoveProgramChange;
-        ReplaceNoteOn = SMFConverter.Def.Setting.ReplaceNoteOn;
-        CreateCodeTrack = SMFConverter.Def.Setting.CreateCodeTrack;
-        LyricAdjustment = SMFConverter.Def.Setting.LyricAdjustment;
-        LyricPaddingPlus = SMFConverter.Def.Setting.LyricPaddingPlus;
-        SRTOffset = SMFConverter.Def.Setting.SRTOffset;
-        SRTRemoveComment = SMFConverter.Def.Setting.SRTRemoveComment;
-        XFStyleConvert = SMFConverter.Def.Setting.XFStyleConvert;
-        Encode = SMFConverter.Def.Setting.Encode;
+        _channelFix = SMFConverter.Def.Setting.ChannelFix;
+        _insertTrackName = SMFConverter.Def.Setting.InsertTrackName;
+        _removeProgramChange = SMFConverter.Def.Setting.RemoveProgramChange;
+        _replaceNoteOn = SMFConverter.Def.Setting.ReplaceNoteOn;
+        _createCodeTrack = SMFConverter.Def.Setting.CreateCodeTrack;
+        _lyricAdjustment = SMFConverter.Def.Setting.LyricAdjustment;
+        _lyricPaddingPlus = SMFConverter.Def.Setting.LyricPaddingPlus;
+        _sRTOffset = SMFConverter.Def.Setting.SRTOffset;
+        _sRTRemoveComment = SMFConverter.Def.Setting.SRTRemoveComment;
+        _xFStyleConvert = SMFConverter.Def.Setting.XFStyleConvert;
+        _encode = SMFConverter.Def.Setting.Encode;
     }
 
-    #endregion
+    partial void OnChannelFixChanged(bool value) => SMFConverter.Def.Setting.ChannelFix = value;
 
-    #region Methods
+    partial void OnInsertTrackNameChanged(bool value) => SMFConverter.Def.Setting.InsertTrackName = value;
 
-    partial void OnChannelFixChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.ChannelFix = newValue;
-    }
+    partial void OnRemoveProgramChangeChanged(bool value) => SMFConverter.Def.Setting.RemoveProgramChange = value;
 
-    partial void OnInsertTrackNameChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.InsertTrackName = newValue;
-    }
+    partial void OnReplaceNoteOnChanged(bool value) => SMFConverter.Def.Setting.ReplaceNoteOn = value;
 
-    partial void OnRemoveProgramChangeChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.RemoveProgramChange = newValue;
-    }
+    partial void OnCreateCodeTrackChanged(bool value) => SMFConverter.Def.Setting.CreateCodeTrack = value;
 
-    partial void OnReplaceNoteOnChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.ReplaceNoteOn = newValue;
-    }
+    partial void OnLyricAdjustmentChanged(bool value) => SMFConverter.Def.Setting.LyricAdjustment = value;
 
-    partial void OnCreateCodeTrackChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.CreateCodeTrack = newValue;
-    }
+    partial void OnLyricPaddingPlusChanged(bool value) => SMFConverter.Def.Setting.LyricPaddingPlus = value;
 
-    partial void OnLyricAdjustmentChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.LyricAdjustment = newValue;
-    }
+    partial void OnSRTOffsetChanged(int value) => SMFConverter.Def.Setting.SRTOffset = value;
 
-    partial void OnLyricPaddingPlusChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.LyricPaddingPlus = newValue;
-    }
+    partial void OnSRTRemoveCommentChanged(bool value) => SMFConverter.Def.Setting.SRTRemoveComment = value;
 
-    partial void OnSRTOffsetChanged(int oldValue, int newValue)
-    {
-        SMFConverter.Def.Setting.SRTOffset = newValue;
-    }
+    partial void OnXFStyleConvertChanged(bool value) => SMFConverter.Def.Setting.XFStyleConvert = value;
 
-    partial void OnSRTRemoveCommentChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.SRTRemoveComment = newValue;
-    }
-
-    partial void OnXFStyleConvertChanged(bool oldValue, bool newValue)
-    {
-        SMFConverter.Def.Setting.XFStyleConvert = newValue;
-    }
-
-    partial void OnEncodeChanged(SMFEncode oldValue, SMFEncode newValue)
-    {
-        SMFConverter.Def.Setting.Encode = newValue;
-    }
-
-    #endregion
+    partial void OnEncodeChanged(SMFEncode value) => SMFConverter.Def.Setting.Encode = value;
 }

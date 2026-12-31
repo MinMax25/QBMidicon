@@ -55,7 +55,7 @@ public partial class App : Application
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
         var appLocation = AppContext.BaseDirectory;
-        MidiEnvironmentInitializer.Initialize(UserDataDirectory);
+        var appName = Assembly.GetExecutingAssembly().GetName().Name;
 
         LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
         LocalizationManager.Instance.Initialize(Path.Combine(appLocation, "Languages"));
@@ -63,7 +63,15 @@ public partial class App : Application
         SettingService.ApplyLanguage(SettingService.DefaultLanguage);
         RegisterDialogTexts();
 
-        var appName = Assembly.GetExecutingAssembly().GetName().Name;
+        try
+        {
+            MidiEnvironmentInitializer.Initialize(UserDataDirectory);
+        }
+        catch (Exception ex)
+        {
+            ShowStartupFailure(desktop, appName, StartupNotice.HostFailure(ex));
+            return;
+        }
 
         IHost host;
         try

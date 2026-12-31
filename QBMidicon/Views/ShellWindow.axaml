@@ -23,7 +23,14 @@
     <Grid RowDefinitions="Auto,*" Background="{DynamicResource QBWorkspaceBackground}">
         <Menu Grid.Row="0" Focusable="False" Background="{DynamicResource QBNavPaneBackground}">
             <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_File}">
+                <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_File_Open}" Command="{Binding OpenFileCommand}" />
+                <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_File_Save}" Command="{Binding SaveFileCommand}" />
+                <Separator />
                 <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_File_Close}" Command="{Binding CloseCommand}" />
+            </MenuItem>
+            <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_Help}">
+                <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_Help_Document}" Command="{Binding ShowDocumentCommand}" />
+                <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Menu_Help_About}" Command="{Binding ShowAboutCommand}" />
             </MenuItem>
         </Menu>
 
@@ -35,7 +42,13 @@
             PaneBackground="{DynamicResource QBNavPaneBackground}"
             IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}">
             <SplitView.Pane>
-                <Grid RowDefinitions="Auto,*">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <Grid.Styles>
+                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="{DynamicResource QBNavSelectedBackground}" />
+                        </Style>
+                    </Grid.Styles>
+
                     <Button
                         Grid.Row="0"
                         Width="48"
@@ -45,11 +58,72 @@
                         VerticalContentAlignment="Center"
                         Background="Transparent"
                         Command="{Binding TogglePaneCommand}">
-                        <PathIcon
-                            Width="20"
-                            Height="20"
-                            Data="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
+                        <PathIcon Width="20" Height="20" Data="{StaticResource MenuIcon}" />
                     </Button>
+
+                    <ListBox
+                        Grid.Row="1"
+                        Background="Transparent"
+                        ItemsSource="{Binding MenuItems}"
+                        SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="44" ColumnDefinitions="48,*" ToolTip.Tip="{Binding Label}">
+                                    <PathIcon
+                                        Grid.Column="0"
+                                        Width="20"
+                                        Height="20"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Data="{Binding Icon}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        TextTrimming="CharacterEllipsis"
+                                        Text="{Binding Label}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <ListBox
+                        Grid.Row="2"
+                        Background="Transparent"
+                        ItemsSource="{Binding OptionMenuItems}"
+                        SelectedItem="{Binding SelectedOptionItem, Mode=TwoWay}">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="44" ColumnDefinitions="48,*" ToolTip.Tip="{Binding Label}">
+                                    <PathIcon
+                                        Grid.Column="0"
+                                        Width="20"
+                                        Height="20"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Data="{Binding Icon}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        TextTrimming="CharacterEllipsis"
+                                        Text="{Binding Label}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                 </Grid>
             </SplitView.Pane>
 

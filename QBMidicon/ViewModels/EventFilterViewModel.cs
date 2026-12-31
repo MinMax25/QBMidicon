@@ -1,9 +1,8 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using libMidi.SMF;
-using libQB.Attributes;
-using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using libQBAvalonia.Attributes;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -11,112 +10,72 @@ namespace QBMidicon.ViewModels;
 [DIPage<EventFilterPage>]
 public partial class EventFilterViewModel : ViewModelBase
 {
-    #region Fields
-
-    private MidiData _midiData;
+    [ObservableProperty]
+    private ObservableCollection<FilterItem> _filterMeta = new();
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterMeta = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterChannelVoice = new();
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterChannelVoice = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterSysEx = new();
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterSysEx = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterControlChange = new();
 
-    [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterControlChange = new ObservableCollection<FilterItem>();
-
-    #endregion
-
-    #region ctor
-
-    public EventFilterViewModel(IDIContainer dIContainer, MidiData midiData) : base(dIContainer)
+    public EventFilterViewModel()
     {
-        _midiData = midiData;
+        PopulateFilters(SMFConverter.Def.InitMeta, FilterMeta);
+        PopulateFilters(SMFConverter.Def.InitChannelVoice, FilterChannelVoice);
+        PopulateFilters(SMFConverter.Def.InitSysEx, FilterSysEx);
+        PopulateFilters(SMFConverter.Def.InitControlChange, FilterControlChange);
+    }
 
-        foreach (var item in SMFConverter.Def.InitMeta)
+    private void PopulateFilters<T>(Dictionary<string, T> source, ObservableCollection<FilterItem> target)
+    {
+        foreach (var item in source)
         {
             var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            FilterMeta.Add(filter);
-        }
-
-        foreach (var item in SMFConverter.Def.InitChannelVoice)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            FilterChannelVoice.Add(filter);
-        }
-
-        foreach (var item in SMFConverter.Def.InitSysEx)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            FilterSysEx.Add(filter);
-        }
-
-        foreach (var item in SMFConverter.Def.InitControlChange)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            FilterControlChange.Add(filter);
+            filter.PropertyChanged += OnFilterPropertyChanged;
+            target.Add(filter);
         }
     }
 
-    #endregion
-
-    #region Methods
-
-    #region Property Change Handler
-
-    private void Filter_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    private void OnFilterPropertyChanged(object sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName != nameof(FilterItem.IsChecked))
+        {
+            return;
+        }
+
         SMFConverter.Def.Filter.Clear();
 
-        var allFilters =
-            FilterMeta
-            .Union(FilterChannelVoice)
-            .Union(FilterSysEx)
-            .Union(FilterControlChange);
-
-        foreach (var item in allFilters)
+        foreach (var item in AllFilters())
         {
             if (item.IsChecked)
             {
-                SMFConverter.Def.Filter.Add(item.Key, item.Value);
+                SMFConverter.Def.Filter[item.Key] = item.Value;
             }
         }
     }
 
-    #endregion
-
-    #region General
+    private IEnumerable<FilterItem> AllFilters()
+    {
+        return FilterMeta
+            .Concat(FilterChannelVoice)
+            .Concat(FilterSysEx)
+            .Concat(FilterControlChange);
+    }
 
     protected override void Dispose(bool disposing)
     {
-        base.Dispose(disposing);
-
         if (disposing)
         {
-            var allFilters =
-                FilterMeta
-                .Union(FilterChannelVoice)
-                .Union(FilterSysEx)
-                .Union(FilterControlChange);
-
-            foreach (var item in allFilters)
+            foreach (var item in AllFilters())
             {
-                item.PropertyChanged -= Filter_PropertyChanged;
+                item.PropertyChanged -= OnFilterPropertyChanged;
             }
         }
+
+        base.Dispose(disposing);
     }
-
-    #endregion
-
-    #endregion
 }

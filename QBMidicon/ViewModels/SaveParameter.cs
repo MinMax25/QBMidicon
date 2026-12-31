@@ -1,53 +1,37 @@
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace QBMidicon.ViewModels
+namespace QBMidicon.ViewModels;
+
+public partial class SaveParameter : ObservableObject
 {
-    public partial class SaveParameter
-        : ObservableObject
+    [ObservableProperty]
+    private string _folderPath = string.Empty;
+
+    [ObservableProperty]
+    private string _fileName = string.Empty;
+
+    [ObservableProperty]
+    private bool _isRawData = true;
+
+    [ObservableProperty]
+    private bool _isFilteredData = true;
+
+    [ObservableProperty]
+    private bool _isLyricTrackData = true;
+
+    [ObservableProperty]
+    private bool _isLyricTextData = true;
+
+    [ObservableProperty]
+    private bool _isLyricSRTData = true;
+
+    public SaveParameter()
     {
-        #region Properties
+    }
 
-        [ObservableProperty]
-        private string folderPath = string.Empty;
-
-        [ObservableProperty]
-        private string fileName = string.Empty;
-
-        [ObservableProperty]
-        private bool isRawData = true;
-
-        [ObservableProperty]
-        private bool isFilteredData = true;
-
-        [ObservableProperty]
-        private bool isLyricTrackData = true;
-
-        [ObservableProperty]
-        private bool isLyricTextData = true;
-
-        [ObservableProperty]
-        private bool isLyricSRTData = true;
-
-        #endregion
-
-        #region ctor
-
-        public SaveParameter()
-        {
-
-        }
-
-        #endregion
-
-        #region Methods
-
-        public SaveParameter(string filename, string name)
-        {
-            FolderPath = Path.GetDirectoryName(filename);
-            FileName = name;
-        }
-
-        #endregion
+    public SaveParameter(string folderOrFilePath, string name)
+    {
+        FolderPath = Path.GetDirectoryName(folderOrFilePath) ?? folderOrFilePath ?? string.Empty;
+        FileName = name ?? string.Empty;
     }
 }

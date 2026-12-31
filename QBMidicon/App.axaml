@@ -28,6 +28,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Styles/_FontSizes.axaml" />
                 <ResourceInclude Source="/Styles/_Thickness.axaml" />
+                <ResourceInclude Source="/Styles/Converter.axaml" />
+                <ResourceInclude Source="/Styles/QBMidiconIcons.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

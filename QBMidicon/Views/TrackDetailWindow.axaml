@@ -1,0 +1,100 @@
+<Window
+    x:Class="QBMidicon.Views.TrackDetailWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    Title="{loc:Loc Key=QBMidicon.Resources.AppDisplayName}"
+    Icon="/Resources/QB.ico"
+    WindowStartupLocation="CenterOwner"
+    Width="1100"
+    Height="700"
+    Background="{DynamicResource QBWorkspaceBackground}">
+    <Grid ColumnDefinitions="*,260" Margin="8">
+        <Grid Grid.Column="0" RowDefinitions="Auto,*" Margin="0,0,8,0">
+            <HeaderedContentControl Grid.Row="0" Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Track_Filter}">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <RadioButton GroupName="FilterMode" Content="{loc:Loc Key=QBMidicon.Resources.Track_FilterOff}" IsChecked="{Binding FilterOff, Mode=TwoWay}" />
+                    <RadioButton GroupName="FilterMode" Content="{loc:Loc Key=QBMidicon.Resources.Track_FilterOn}" IsChecked="{Binding FilterOn, Mode=TwoWay}" />
+                    <RadioButton
+                        GroupName="FilterMode"
+                        Content="{loc:Loc Key=QBMidicon.Resources.Common_Lyric}"
+                        IsChecked="{Binding LyricMatched, Mode=TwoWay}"
+                        IsVisible="{Binding IsNotSourceTrack}" />
+                </StackPanel>
+            </HeaderedContentControl>
+
+            <DataGrid
+                Grid.Row="1"
+                Margin="4"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                CanUserSortColumns="False"
+                ItemsSource="{Binding Events}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Width="60" Header="No." Binding="{Binding Seqnum}" />
+                    <DataGridTextColumn Width="110" Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}" Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
+                    <DataGridTextColumn Width="90" Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}" Binding="{Binding AbsoluteTick}" />
+                    <DataGridTextColumn Width="50" Header="CH" Binding="{Binding Converter={StaticResource ChannelConverter}}" />
+                    <DataGridTextColumn Width="*" Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}" Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,*">
+            <TextBlock Grid.Row="0" Margin="4" FontWeight="SemiBold" Text="{loc:Loc Key=QBMidicon.Resources.Track_Filter}" />
+            <ScrollViewer Grid.Row="1">
+                <ScrollViewer.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Track_UncheckAll}" Command="{Binding UncheckAllFiltersCommand}" />
+                        <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Track_ResetDefault}" Command="{Binding ResetDefaultFiltersCommand}" />
+                    </ContextMenu>
+                </ScrollViewer.ContextMenu>
+
+                <StackPanel Spacing="4">
+                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_Meta}">
+                        <ListBox ItemsSource="{Binding FilterMeta}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Expander>
+
+                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_ChannelVoice}">
+                        <ListBox ItemsSource="{Binding FilterChannelVoice}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Expander>
+
+                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_SysEx}">
+                        <ListBox ItemsSource="{Binding FilterSysEx}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Expander>
+
+                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_ControlChange}">
+                        <ListBox ItemsSource="{Binding FilterControlChange}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Expander>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

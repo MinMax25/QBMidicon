@@ -1,12 +1,11 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libMidi.SMF;
 using libMidi.SMF.interfaces;
-using libQB.Attributes;
-using libQB.WindowServices;
-using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using libQBAvalonia.Attributes;
+using libQBAvalonia.WindowServices;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -14,108 +13,65 @@ namespace QBMidicon.ViewModels;
 [DIWindow<TrackDetailWindow>]
 public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
 {
-    #region Fields
-
     private TrackItemViewModel _trackVM;
+    private bool _isInitializing;
 
     [ObservableProperty]
-    private ObservableCollection<MidiEvent> _events = new ObservableCollection<MidiEvent>();
+    private ObservableCollection<MidiEvent> _events = new();
 
     [ObservableProperty]
-    private bool _filterOn = false;
+    private bool _filterOn;
 
     [ObservableProperty]
-    private bool _filterOff = false;
+    private bool _filterOff;
 
     [ObservableProperty]
     private bool _lyricMatched;
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterMeta = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterMeta = new();
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterChannelVoice = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterChannelVoice = new();
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterSysEx = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterSysEx = new();
 
     [ObservableProperty]
-    private ObservableCollection<FilterItem> _filterControlChange = new ObservableCollection<FilterItem>();
+    private ObservableCollection<FilterItem> _filterControlChange = new();
 
     [ObservableProperty]
     private bool _isNotSourceTrack = true;
 
-    #endregion
+    private ITrack Track => _trackVM?.Track;
 
-    #region Properties
+    private IEnumerable<FilterItem> AllFilters =>
+        FilterMeta
+            .Concat(FilterChannelVoice)
+            .Concat(FilterSysEx)
+            .Concat(FilterControlChange);
 
-    private ITrack Track
+    public TrackDetailViewModel()
     {
-        get
-        {
-            return _trackVM.Track;
-        }
+        PopulateFilters(SMFConverter.Def.InitMeta, _filterMeta);
+        PopulateFilters(SMFConverter.Def.InitChannelVoice, _filterChannelVoice);
+        PopulateFilters(SMFConverter.Def.InitSysEx, _filterSysEx);
+        PopulateFilters(SMFConverter.Def.InitControlChange, _filterControlChange);
     }
 
-    private IEnumerable<FilterItem> AllFilters
+    private void PopulateFilters<T>(Dictionary<string, T> source, ObservableCollection<FilterItem> target)
     {
-        get
+        foreach (var item in source)
         {
-            return FilterMeta
-                .Union(FilterChannelVoice)
-                .Union(FilterSysEx)
-                .Union(FilterControlChange);
+            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
+            filter.PropertyChanged += OnFilterPropertyChanged;
+            target.Add(filter);
         }
     }
-
-    #endregion
-
-    #region ctor
-
-    public TrackDetailViewModel(IDIContainer dIContainer) : base(dIContainer)
-    {
-        foreach (var item in SMFConverter.Def.InitMeta)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            _filterMeta.Add(filter);
-        }
-
-        foreach (var item in SMFConverter.Def.InitChannelVoice)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            _filterChannelVoice.Add(filter);
-        }
-
-        foreach (var item in SMFConverter.Def.InitSysEx)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            _filterSysEx.Add(filter);
-        }
-
-        foreach (var item in SMFConverter.Def.InitControlChange)
-        {
-            var filter = new FilterItem(item.Key, item.Value, SMFConverter.Def.Filter.ContainsKey(item.Key));
-            filter.PropertyChanged -= Filter_PropertyChanged;
-            filter.PropertyChanged += Filter_PropertyChanged;
-            _filterControlChange.Add(filter);
-        }
-    }
-
-    #endregion
-
-    #region Methods
-
-    #region Property Change Handler
 
     partial void OnFilterOnChanged(bool value)
     {
-        if (value == false)
+        if (!value || Track == null)
         {
             return;
         }
@@ -128,7 +84,7 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
 
     partial void OnFilterOffChanged(bool value)
     {
-        if (value == false)
+        if (!value || Track == null)
         {
             return;
         }
@@ -141,7 +97,7 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
 
     partial void OnLyricMatchedChanged(bool value)
     {
-        if (value == false)
+        if (!value || Track == null)
         {
             return;
         }
@@ -152,8 +108,13 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
         UpdateTrackVMFlags();
     }
 
-    private void Filter_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    private void OnFilterPropertyChanged(object sender, PropertyChangedEventArgs e)
     {
+        if (_isInitializing || Track == null || e.PropertyName != nameof(FilterItem.IsChecked))
+        {
+            return;
+        }
+
         if (sender is not FilterItem filterItem)
         {
             return;
@@ -161,17 +122,11 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
 
         if (filterItem.IsChecked)
         {
-            if (Track.Filter.ContainsKey(filterItem.Key) == false)
-            {
-                Track.Filter.Add(filterItem.Key, filterItem.Value);
-            }
+            Track.Filter[filterItem.Key] = filterItem.Value;
         }
         else
         {
-            if (Track.Filter.ContainsKey(filterItem.Key) == true)
-            {
-                Track.Filter.Remove(filterItem.Key);
-            }
+            Track.Filter.Remove(filterItem.Key);
         }
 
         if (FilterOn)
@@ -180,12 +135,8 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
         }
     }
 
-    #endregion
-
-    #region Command
-
     [RelayCommand]
-    private void OnUncheckAllFilters()
+    private void UncheckAllFilters()
     {
         foreach (var item in AllFilters)
         {
@@ -199,7 +150,7 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
     }
 
     [RelayCommand]
-    private void OnResetDefaultFilters()
+    private void ResetDefaultFilters()
     {
         foreach (var item in AllFilters)
         {
@@ -211,10 +162,6 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
             ShowEvents();
         }
     }
-
-    #endregion
-
-    #region General
 
     public void ReceiveParameter(object parameter)
     {
@@ -236,13 +183,31 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
             return;
         }
 
+        // トラック個別のフィルタ状態をUI側チェックボックスへ同期する
+        _isInitializing = true;
+        try
+        {
+            foreach (var item in AllFilters)
+            {
+                item.IsChecked = Track.Filter.ContainsKey(item.Key);
+            }
+        }
+        finally
+        {
+            _isInitializing = false;
+        }
+
+        // 既存の FilterEnabled 状態を上書きせず、現在のトラック状態に合わせてラジオボタンを初期化する
         if (Track.LyricMatched)
         {
             LyricMatched = true;
         }
+        else if (Track.FilterEnabled)
+        {
+            FilterOn = true;
+        }
         else
         {
-            Track.FilterEnabled = false;
             FilterOff = true;
         }
 
@@ -269,26 +234,27 @@ public partial class TrackDetailViewModel : ViewModelBase, IParameterReceiver
         }
     }
 
-    protected void UpdateTrackVMFlags()
+    private void UpdateTrackVMFlags()
     {
+        if (_trackVM == null)
+        {
+            return;
+        }
+
         _trackVM.FilterEnabled = Track.FilterEnabled;
         _trackVM.LyricMatched = Track.LyricMatched;
     }
 
     protected override void Dispose(bool disposing)
     {
-        base.Dispose(disposing);
-
         if (disposing)
         {
             foreach (var item in AllFilters)
             {
-                item.PropertyChanged -= Filter_PropertyChanged;
+                item.PropertyChanged -= OnFilterPropertyChanged;
             }
         }
+
+        base.Dispose(disposing);
     }
-
-    #endregion
-
-    #endregion
 }

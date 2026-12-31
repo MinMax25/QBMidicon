@@ -1,9 +1,8 @@
-using System.IO;
+using System.Diagnostics;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
-using libQB.Attributes;
-using QBMidicon.Class;
-using QBMidicon.Class.Services;
+using CommunityToolkit.Mvvm.Input;
+using libQBAvalonia.Attributes;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -11,59 +10,61 @@ namespace QBMidicon.ViewModels;
 [DIWindow<About>]
 public partial class AboutViewModel : ViewModelBase
 {
-    #region Fields
+    [ObservableProperty]
+    private string _license = string.Empty;
 
     [ObservableProperty]
-    private string _license;
+    private string _applicationName = string.Empty;
 
     [ObservableProperty]
-    private string _applicationName;
+    private string _version = string.Empty;
 
     [ObservableProperty]
-    private string _version;
-
-    [ObservableProperty]
-    private string _copyright = "© 2025 Min Max";
-
-    #endregion
-
-    #region ctor
-
-    public AboutViewModel(IDIContainer diContainer) : base(diContainer)
-    {
-        InitializeData();
-    }
+    private string _copyright = "© 2025-2026 Min Max";
 
     public AboutViewModel()
     {
         InitializeData();
     }
 
-    #endregion
+    [RelayCommand]
+    private void OpenUrl(string url)
+    {
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return;
+        }
 
-    #region Methods
-
-    #region General
+        try
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError($"Failed to open URL '{url}': {ex}");
+        }
+    }
 
     private void InitializeData()
     {
-        ApplicationName = typeof(App).Assembly.GetName().Name;
+        var assembly = typeof(App).Assembly;
+        ApplicationName = assembly.GetName().Name ?? "QBMidicon";
 
-        var fullName = typeof(App).Assembly.Location;
-        var info = System.Diagnostics.FileVersionInfo.GetVersionInfo(fullName);
+        var infoVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        if (!string.IsNullOrWhiteSpace(infoVersion))
+        {
+            Version = $"Version {infoVersion}";
+        }
+        else
+        {
+            var asmVersion = assembly.GetName().Version;
+            Version = asmVersion != null ? $"Version {asmVersion}" : "Version 3.0.0";
+        }
 
-        Version = $"Version {info.FileVersion}";
-
-        var baseDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        var path = Path.Combine(baseDirectory, @"Resources\license.txt");
-
+        var path = Path.Combine(AppContext.BaseDirectory, "Resources", "LICENSE.txt");
         if (File.Exists(path))
         {
             License = File.ReadAllText(path);
         }
     }
-
-    #endregion
-
-    #endregion
 }

@@ -1,24 +1,22 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using QBMidicon.Class;
 
 namespace QBMidicon.ViewModels;
 
-public partial class FilterItem
-    : ViewModelBase
+public partial class FilterItem : ViewModelBase
 {
+    [ObservableProperty]
+    private string _key;
+
+    [ObservableProperty]
+    private object _value;
+
+    [ObservableProperty]
+    private bool _isChecked;
+
     public FilterItem(string key, object value, bool isChecked)
     {
-        Key = key;
-        Value = value;
-        IsChecked = isChecked;
+        _key = key;
+        _value = value;
+        _isChecked = isChecked;
     }
-
-    [ObservableProperty]
-    private string key;
-
-    [ObservableProperty]
-    private object value;
-
-    [ObservableProperty]
-    private bool isChecked;
 }
