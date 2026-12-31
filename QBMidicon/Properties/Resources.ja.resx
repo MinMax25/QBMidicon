@@ -406,4 +406,34 @@
   <data name="Filter_CC_Poly" xml:space="preserve"><value>ポリモード</value></data>
   <data name="Convert_Error_SRTOffsetInvalid" xml:space="preserve"><value>整数を入力してください。</value></data>
   <data name="Convert_Error_SRTOffsetOutOfRange" xml:space="preserve"><value>入力値が範囲外です。</value></data>
+  <data name="Key_A_Flat_Minor" xml:space="preserve"><value>変イ短調</value></data>
+  <data name="Key_E_Flat_Minor" xml:space="preserve"><value>変ホ短調</value></data>
+  <data name="Key_B_Flat_Minor" xml:space="preserve"><value>変ロ短調</value></data>
+  <data name="Key_F_Minor" xml:space="preserve"><value>ヘ短調</value></data>
+  <data name="Key_C_Minor" xml:space="preserve"><value>ハ短調</value></data>
+  <data name="Key_G_Minor" xml:space="preserve"><value>ト短調</value></data>
+  <data name="Key_D_Minor" xml:space="preserve"><value>ニ短調</value></data>
+  <data name="Key_A_Minor" xml:space="preserve"><value>イ短調</value></data>
+  <data name="Key_E_Minor" xml:space="preserve"><value>ホ短調</value></data>
+  <data name="Key_B_Minor" xml:space="preserve"><value>ロ短調</value></data>
+  <data name="Key_F_Sharp_Minor" xml:space="preserve"><value>嬰ヘ短調</value></data>
+  <data name="Key_C_Sharp_Minor" xml:space="preserve"><value>嬰ハ短調</value></data>
+  <data name="Key_G_Sharp_Minor" xml:space="preserve"><value>嬰ト短調</value></data>
+  <data name="Key_D_Sharp_Minor" xml:space="preserve"><value>嬰ニ短調</value></data>
+  <data name="Key_A_Sharp_Minor" xml:space="preserve"><value>嬰イ短調</value></data>
+  <data name="Key_C_Flat_Major" xml:space="preserve"><value>変ハ長調</value></data>
+  <data name="Key_G_Flat_Major" xml:space="preserve"><value>変ト長調</value></data>
+  <data name="Key_D_Flat_Major" xml:space="preserve"><value>変ニ長調</value></data>
+  <data name="Key_A_Flat_Major" xml:space="preserve"><value>変イ長調</value></data>
+  <data name="Key_E_Flat_Major" xml:space="preserve"><value>変ホ長調</value></data>
+  <data name="Key_B_Flat_Major" xml:space="preserve"><value>変ロ長調</value></data>
+  <data name="Key_F_Major" xml:space="preserve"><value>ヘ長調</value></data>
+  <data name="Key_C_Major" xml:space="preserve"><value>ハ長調</value></data>
+  <data name="Key_G_Major" xml:space="preserve"><value>ト長調</value></data>
+  <data name="Key_D_Major" xml:space="preserve"><value>ニ長調</value></data>
+  <data name="Key_A_Major" xml:space="preserve"><value>イ長調</value></data>
+  <data name="Key_E_Major" xml:space="preserve"><value>ホ長調</value></data>
+  <data name="Key_B_Major" xml:space="preserve"><value>ロ長調</value></data>
+  <data name="Key_F_Sharp_Major" xml:space="preserve"><value>嬰ヘ長調</value></data>
+  <data name="Key_C_Sharp_Major" xml:space="preserve"><value>嬰ハ長調</value></data>
 </root>

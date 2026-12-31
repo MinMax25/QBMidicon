@@ -117,8 +117,15 @@
                             <DataGridTextColumn
                                 Width="*"
                                 MinWidth="180"
-                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}"
-                                Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}">
+                                <DataGridTextColumn.Binding>
+                                    <!-- 言語切替で行が作り直されないため、表示文言の変更も監視する -->
+                                    <MultiBinding Converter="{StaticResource MidiMessageConverter}">
+                                        <Binding />
+                                        <loc:Loc Key="QBMidicon.Resources.Common_Message" />
+                                    </MultiBinding>
+                                </DataGridTextColumn.Binding>
+                            </DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </TabItem>
@@ -142,8 +149,15 @@
                             <DataGridTextColumn
                                 Width="*"
                                 MinWidth="180"
-                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}"
-                                Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
+                                Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}">
+                                <DataGridTextColumn.Binding>
+                                    <!-- 言語切替で行が作り直されないため、表示文言の変更も監視する -->
+                                    <MultiBinding Converter="{StaticResource MidiMessageConverter}">
+                                        <Binding />
+                                        <loc:Loc Key="QBMidicon.Resources.Common_Message" />
+                                    </MultiBinding>
+                                </DataGridTextColumn.Binding>
+                            </DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </TabItem>

@@ -96,10 +96,7 @@
     <Content Include="Resources\Flags\*.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Resources\Document\Manual\ja\**\*">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Document\Manual\en\**\*">
+    <Content Include="Resources\Document\Manual\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="LanguagePacks\**\*" />

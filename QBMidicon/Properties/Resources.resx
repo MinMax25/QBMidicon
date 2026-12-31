@@ -406,4 +406,34 @@
   <data name="Filter_CC_Poly" xml:space="preserve"><value>Poly Mode</value></data>
   <data name="Convert_Error_SRTOffsetInvalid" xml:space="preserve"><value>Enter a valid integer.</value></data>
   <data name="Convert_Error_SRTOffsetOutOfRange" xml:space="preserve"><value>Value is out of range.</value></data>
+  <data name="Key_A_Flat_Minor" xml:space="preserve"><value>A♭ minor</value></data>
+  <data name="Key_E_Flat_Minor" xml:space="preserve"><value>E♭ minor</value></data>
+  <data name="Key_B_Flat_Minor" xml:space="preserve"><value>B♭ minor</value></data>
+  <data name="Key_F_Minor" xml:space="preserve"><value>F minor</value></data>
+  <data name="Key_C_Minor" xml:space="preserve"><value>C minor</value></data>
+  <data name="Key_G_Minor" xml:space="preserve"><value>G minor</value></data>
+  <data name="Key_D_Minor" xml:space="preserve"><value>D minor</value></data>
+  <data name="Key_A_Minor" xml:space="preserve"><value>A minor</value></data>
+  <data name="Key_E_Minor" xml:space="preserve"><value>E minor</value></data>
+  <data name="Key_B_Minor" xml:space="preserve"><value>B minor</value></data>
+  <data name="Key_F_Sharp_Minor" xml:space="preserve"><value>F♯ minor</value></data>
+  <data name="Key_C_Sharp_Minor" xml:space="preserve"><value>C♯ minor</value></data>
+  <data name="Key_G_Sharp_Minor" xml:space="preserve"><value>G♯ minor</value></data>
+  <data name="Key_D_Sharp_Minor" xml:space="preserve"><value>D♯ minor</value></data>
+  <data name="Key_A_Sharp_Minor" xml:space="preserve"><value>A♯ minor</value></data>
+  <data name="Key_C_Flat_Major" xml:space="preserve"><value>C♭ major</value></data>
+  <data name="Key_G_Flat_Major" xml:space="preserve"><value>G♭ major</value></data>
+  <data name="Key_D_Flat_Major" xml:space="preserve"><value>D♭ major</value></data>
+  <data name="Key_A_Flat_Major" xml:space="preserve"><value>A♭ major</value></data>
+  <data name="Key_E_Flat_Major" xml:space="preserve"><value>E♭ major</value></data>
+  <data name="Key_B_Flat_Major" xml:space="preserve"><value>B♭ major</value></data>
+  <data name="Key_F_Major" xml:space="preserve"><value>F major</value></data>
+  <data name="Key_C_Major" xml:space="preserve"><value>C major</value></data>
+  <data name="Key_G_Major" xml:space="preserve"><value>G major</value></data>
+  <data name="Key_D_Major" xml:space="preserve"><value>D major</value></data>
+  <data name="Key_A_Major" xml:space="preserve"><value>A major</value></data>
+  <data name="Key_E_Major" xml:space="preserve"><value>E major</value></data>
+  <data name="Key_B_Major" xml:space="preserve"><value>B major</value></data>
+  <data name="Key_F_Sharp_Major" xml:space="preserve"><value>F♯ major</value></data>
+  <data name="Key_C_Sharp_Major" xml:space="preserve"><value>C♯ major</value></data>
 </root>

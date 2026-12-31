@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.VisualTree;
@@ -88,6 +89,59 @@ public sealed class Phase4UiAndLocalizationTests
 
             detail.Close();
             detailVm.Dispose();
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task KeySignatureNamesFollowUiLanguageWithoutChangingData()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(async () =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            var converter = new QBMidicon.Class.ValueConverters.MidiMessageConverter();
+
+            foreach (var key in Enum.GetValues<libMidi.Messages.enums.Key>())
+            {
+                var message = new libMidi.Messages.KeySignature(key);
+                var midiEvent = new MidiEvent(null!) { AbsoluteTick = 0, Message = message };
+                var original = message.ToString();
+                var bytes = message.GetByte();
+
+                SettingService.ApplyLanguage("ja-JP");
+                Assert.Equal(original, converter.Convert(midiEvent, typeof(string), null, System.Globalization.CultureInfo.InvariantCulture));
+
+                SettingService.ApplyLanguage("en-US");
+                var english = Assert.IsType<string>(converter.Convert(midiEvent, typeof(string), null, System.Globalization.CultureInfo.InvariantCulture));
+                Assert.Matches("^KeySignature [A-G][♭♯]? (major|minor)$", english);
+                Assert.Equal(bytes, message.GetByte());
+                Assert.Equal(original, message.ToString());
+            }
+
+            await Task.CompletedTask;
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task MessageColumnsObserveLanguageChanges()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(async () =>
+        {
+            // 実機で行が作り直されず旧言語が残ったため、言語の監視を含むバインディングであることを固定する
+            var source = new SourceDataPage();
+            var detail = new TrackDetailWindow();
+            var grids = source.GetLogicalDescendants().OfType<DataGrid>()
+                .Concat(detail.GetLogicalDescendants().OfType<DataGrid>());
+            var messageBindings = grids
+                .SelectMany(g => g.Columns.OfType<DataGridTextColumn>())
+                .Select(c => c.Binding)
+                .OfType<Avalonia.Data.MultiBinding>()
+                .Where(b => b.Converter is QBMidicon.Class.ValueConverters.MidiMessageConverter)
+                .ToList();
+
+            Assert.Equal(3, messageBindings.Count);
+            Assert.All(messageBindings, b => Assert.Equal(2, b.Bindings.Count));
+            await Task.CompletedTask;
         }, TestContext.Current.CancellationToken);
     }
 
