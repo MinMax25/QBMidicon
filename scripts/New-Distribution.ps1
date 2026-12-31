@@ -316,9 +316,9 @@ foreach ($relative in Get-RelativeFiles $extractedMain) {
     )
     foreach ($needle in $needles) {
         $utf8 = $latin1.GetString([Text.Encoding]::UTF8.GetBytes($needle))
-        if ($views[0].Contains($utf8, [StringComparison.OrdinalIgnoreCase]) -or
-            $views[1].Contains($needle, [StringComparison.OrdinalIgnoreCase]) -or
-            $views[2].Contains($needle, [StringComparison.OrdinalIgnoreCase])) {
+        if ($views[0].Contains($utf8, [StringComparison]::OrdinalIgnoreCase) -or
+            $views[1].Contains($needle, [StringComparison]::OrdinalIgnoreCase) -or
+            $views[2].Contains($needle, [StringComparison]::OrdinalIgnoreCase)) {
             $findings.Add("$relative : $needle")
         }
     }
