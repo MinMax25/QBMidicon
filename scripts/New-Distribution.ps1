@@ -197,7 +197,7 @@ $mainFiles = Get-RelativeFiles $extractedMain
 
 $required = @(
     'QBMidicon.exe', 'QBMidicon.dll', 'QBMidicon.deps.json', 'QBMidicon.runtimeconfig.json',
-    'LICENSE.txt', 'Resources/LICENSE.txt', 'Resources/ThirdPartyNotices.txt', 'Resources/QB.ico',
+    'LICENSE.txt', 'Resources/LICENSE.txt', 'Resources/ThirdPartyNotices.txt', 'Resources/QB.ico', 'Resources/QBMidicon.ico',
     'Resources/Flags/jp.png', 'Resources/Flags/us.png',
     'Config/Instrument/GM.json', 'Config/Instrument/GS.json', 'Config/Instrument/XG.json',
     'Languages/README.md',

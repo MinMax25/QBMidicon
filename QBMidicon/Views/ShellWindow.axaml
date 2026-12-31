@@ -9,7 +9,7 @@
     x:DataType="vm:ShellViewModel"
     mc:Ignorable="d"
     Title="{Binding Title}"
-    Icon="/Resources/QB.ico"
+    Icon="/Resources/QBMidicon.ico"
     WindowStartupLocation="CenterScreen"
     MinWidth="840"
     MinHeight="600"

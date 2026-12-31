@@ -979,4 +979,87 @@ public sealed class Phase4UiAndLocalizationTests
             }
         }, TestContext.Current.CancellationToken);
     }
+
+    [Fact]
+    public async Task R04_AppIconHasAllSevenSizesPreserves16pxQbLogoAndLoadsInAbout()
+    {
+        var appIcoPath = Path.Combine(AppContext.BaseDirectory, "Resources", "QBMidicon.ico");
+        var qbIcoPath = Path.Combine(AppContext.BaseDirectory, "Resources", "QB.ico");
+        Assert.True(File.Exists(appIcoPath), $"Missing QBMidicon.ico: {appIcoPath}");
+        Assert.True(File.Exists(qbIcoPath), $"Missing QB.ico: {qbIcoPath}");
+
+        static Dictionary<int, byte[]> ReadIcoFrames(string path)
+        {
+            var bytes = File.ReadAllBytes(path);
+            var count = BitConverter.ToUInt16(bytes, 4);
+            var frames = new Dictionary<int, byte[]>();
+            for (int i = 0; i < count; i++)
+            {
+                int entry = 6 + (i * 16);
+                int width = bytes[entry] == 0 ? 256 : bytes[entry];
+                int size = (int)BitConverter.ToUInt32(bytes, entry + 8);
+                int offset = (int)BitConverter.ToUInt32(bytes, entry + 12);
+                var data = new byte[size];
+                Buffer.BlockCopy(bytes, offset, data, 0, size);
+                frames[width] = data;
+            }
+
+            return frames;
+        }
+
+        var appFrames = ReadIcoFrames(appIcoPath);
+        var qbFrames = ReadIcoFrames(qbIcoPath);
+
+        int[] expectedSizes = [16, 24, 32, 48, 64, 128, 256];
+        Assert.Equal(expectedSizes, appFrames.Keys.OrderBy(x => x).ToArray());
+
+        // 16x16 フレームは既存 QB.ico と完全一致（タイトルバー用共通 qb ロゴ維持）
+        Assert.Equal(qbFrames[16], appFrames[16]);
+
+        // 24..256px は PNG 形式かつ新デザイン
+        foreach (var s in expectedSizes.Where(x => x >= 24))
+        {
+            var data = appFrames[s];
+            Assert.True(data.Length > 8);
+            Assert.Equal(0x89, data[0]);
+            Assert.Equal(0x50, data[1]);
+            Assert.Equal(0x4E, data[2]);
+            Assert.Equal(0x47, data[3]);
+        }
+
+        Assert.NotEqual(qbFrames[256], appFrames[256]);
+
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            SettingService.ApplyLanguage("en-US");
+
+            var about = new About { DataContext = new AboutViewModel() };
+            var save = new SavePage { DataContext = new SaveViewModel(new FakeDialogService()) };
+            var detailVm = new TrackDetailViewModel();
+            var detail = new TrackDetailWindow { DataContext = detailVm };
+            try
+            {
+                about.Show();
+                about.UpdateLayout();
+                Assert.NotNull(about.Icon);
+                var aboutImage = about.GetVisualDescendants().OfType<Image>().Single();
+                Assert.NotNull(aboutImage.Source);
+
+                save.Show();
+                Assert.NotNull(save.Icon);
+
+                detail.Show();
+                Assert.NotNull(detail.Icon);
+            }
+            finally
+            {
+                detail.Close();
+                detailVm.Dispose();
+                save.Close();
+                about.Close();
+            }
+        }, TestContext.Current.CancellationToken);
+    }
 }

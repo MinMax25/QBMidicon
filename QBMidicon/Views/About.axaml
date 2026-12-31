@@ -6,7 +6,7 @@
     xmlns:vm="using:QBMidicon.ViewModels"
     x:DataType="vm:AboutViewModel"
     Title="{Binding Title}"
-    Icon="/Resources/QB.ico"
+    Icon="/Resources/QBMidicon.ico"
     WindowStartupLocation="CenterOwner"
     ShowInTaskbar="False"
     CanMinimize="False"
@@ -18,7 +18,7 @@
     Background="{DynamicResource QBWorkspaceBackground}">
     <Grid Margin="24" RowDefinitions="Auto,*,Auto" RowSpacing="16">
         <Grid ColumnDefinitions="72,*" ColumnSpacing="16">
-            <Image Width="64" Height="64" Source="avares://QBMidicon/Resources/QB.ico" />
+            <Image Width="64" Height="64" Source="avares://QBMidicon/Resources/QBMidicon.ico" />
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                 <TextBlock Text="{Binding ApplicationName}" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 <TextBlock Text="{Binding Version}" Foreground="{DynamicResource QBSecondaryText}" TextTrimming="CharacterEllipsis" />

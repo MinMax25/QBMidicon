@@ -14,7 +14,7 @@
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <LangVersion>latest</LangVersion>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-    <ApplicationIcon>Resources\QB.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\QBMidicon.ico</ApplicationIcon>
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
@@ -51,7 +51,11 @@
     <Content Include="Resources\QB.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\QBMidicon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <AvaloniaResource Include="Resources\QB.ico" />
+    <AvaloniaResource Include="Resources\QBMidicon.ico" />
   </ItemGroup>
 
   <ItemGroup>
