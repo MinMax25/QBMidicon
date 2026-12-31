@@ -25,9 +25,8 @@
 
         <Grid Grid.Row="1" Margin="{StaticResource PageContentMargin}">
             <DataGrid
-                AutoGenerateColumns="False"
+                Classes="Standard"
                 SelectionMode="Single"
-                CanUserSortColumns="False"
                 ItemsSource="{Binding Tracks}"
                 SelectedItem="{Binding SelectedTrack, Mode=TwoWay}">
                 <bh:Interaction.Behaviors>
@@ -42,63 +41,74 @@
                 </DataGrid.ContextMenu>
                 <DataGrid.Columns>
                     <DataGridTextColumn
-                        Width="50"
+                        Width="56"
+                        MinWidth="48"
                         Header="No"
                         Binding="{Binding TrackNumber, Converter={StaticResource Increment}}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="300"
+                        Width="280"
+                        MinWidth="160"
                         Header="{loc:Loc Key=QBMidicon.Resources.Common_TrackName}"
                         Binding="{Binding TrackName}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="50"
+                        Width="56"
+                        MinWidth="48"
                         Header="CH"
                         Binding="{Binding Channel}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="55"
+                        Width="60"
+                        MinWidth="52"
                         Header="Vol"
                         Binding="{Binding Converter={StaticResource VolumeConverter}}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="55"
+                        Width="60"
+                        MinWidth="52"
                         Header="Pan"
                         Binding="{Binding Converter={StaticResource PanConverter}}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="70"
+                        Width="96"
+                        MinWidth="76"
                         Header="{loc:Loc Key=QBMidicon.Resources.Common_Events}"
                         Binding="{Binding EventCount, StringFormat=N0}"
                         IsReadOnly="True" />
                     <DataGridCheckBoxColumn
-                        Width="65"
+                        Width="76"
+                        MinWidth="68"
                         Header="{loc:Loc Key=QBMidicon.Resources.Converted_Drum}"
                         Binding="{Binding IsDrum, Mode=OneWay}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="75"
+                        Width="92"
+                        MinWidth="76"
                         Header="{loc:Loc Key=QBMidicon.Resources.Converted_LyricPercent}"
                         Binding="{Binding LyricMatchRatio, StringFormat=0.0}"
                         IsReadOnly="True" />
                     <DataGridCheckBoxColumn
-                        Width="65"
+                        Width="76"
+                        MinWidth="64"
                         Header="{loc:Loc Key=QBMidicon.Resources.Common_Lyric}"
                         Binding="{Binding LyricMatched, Mode=OneWay}"
                         IsReadOnly="True" />
                     <DataGridTextColumn
-                        Width="95"
+                        Width="110"
+                        MinWidth="92"
                         Header="{loc:Loc Key=QBMidicon.Resources.Converted_NoteRange}"
                         Binding="{Binding Converter={StaticResource PitchRangeConverter}}"
                         IsReadOnly="True" />
                     <DataGridTemplateColumn
-                        Width="110"
+                        Width="124"
+                        MinWidth="104"
                         Header="{loc:Loc Key=QBMidicon.Resources.Converted_Transpose}"
                         IsReadOnly="False">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock
-                                    Margin="6,0"
+                                    Margin="8,0"
                                     VerticalAlignment="Center"
                                     Text="{Binding Transpose, Converter={StaticResource OctaveTransposeDisplayConverter}}"
                                     IsVisible="{Binding CanTranspose}" />
@@ -107,7 +117,7 @@
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <ComboBox
-                                    Width="96"
+                                    Width="104"
                                     ItemsSource="{x:Static vm:TrackItemViewModel.TransposeChoices}"
                                     SelectedItem="{Binding Transpose, Mode=TwoWay}"
                                     IsVisible="{Binding CanTranspose}">

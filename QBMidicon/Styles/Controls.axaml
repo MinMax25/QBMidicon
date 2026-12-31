@@ -1,36 +1,96 @@
 <Styles
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <CornerRadius x:Key="PanelCornerRadius">8</CornerRadius>
+    </Styles.Resources>
+
+    <!-- GroupBox (QBDrumMap 準拠) -->
     <Style Selector="HeaderedContentControl.GroupBox">
-        <Setter Property="Margin" Value="4" />
-        <Setter Property="BorderBrush" Value="{DynamicResource QBSubtleBorder}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="Background" Value="{DynamicResource QBPanelBackground}" />
+        <Setter Property="Margin" Value="4,4,4,12" />
+        <Setter Property="Padding" Value="12,4,12,12" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border
-                    Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{TemplateBinding CornerRadius}">
-                    <Grid RowDefinitions="Auto,*">
-                        <Border
-                            Grid.Row="0"
-                            Padding="8,4"
-                            Background="{DynamicResource QBNavPaneBackground}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="0,0,0,1"
-                            CornerRadius="4,4,0,0">
-                            <ContentPresenter Content="{TemplateBinding Header}" />
-                        </Border>
+                    Background="{DynamicResource QBPanelBackground}"
+                    BorderBrush="{DynamicResource QBSubtleBorder}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource PanelCornerRadius}">
+                    <DockPanel>
                         <ContentPresenter
-                            Grid.Row="1"
-                            Margin="8"
-                            Content="{TemplateBinding Content}" />
-                    </Grid>
+                            x:Name="PART_HeaderPresenter"
+                            DockPanel.Dock="Top"
+                            Margin="16,12,16,4"
+                            Content="{TemplateBinding Header}"
+                            FontSize="14"
+                            FontWeight="SemiBold" />
+                        <ContentPresenter
+                            Padding="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
                 </Border>
             </ControlTemplate>
         </Setter>
     </Style>
+
+    <!-- DataGrid (R01: Light/Dark 視認性改善, R02: ヘッダー見切れ防止) -->
+    <Style Selector="DataGrid.Standard">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource QBSubtleBorder}" />
+        <Setter Property="HeadersVisibility" Value="All" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="RowHeaderWidth" Value="24" />
+        <Setter Property="CanUserResizeColumns" Value="True" />
+        <Setter Property="CanUserSortColumns" Value="False" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+    </Style>
+
+    <Style Selector="DataGrid.Standard DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource DataGridColumnHeaderBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource QBPrimaryText}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="8,0,8,0" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="SeparatorBrush" Value="{DynamicResource QBSubtleBorder}" />
+    </Style>
+
+    <Style Selector="DataGrid.Standard DataGridColumnHeader TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style Selector="DataGrid.Standard DataGridCell TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Expander (R06: 幅・高さ・余白・テーマ配色統一) -->
+    <Style Selector="Expander">
+        <Setter Property="CornerRadius" Value="{StaticResource PanelCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="{DynamicResource ExpanderContentBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ExpanderContentBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,6" />
+    </Style>
+
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader">
+        <Setter Property="MinHeight" Value="38" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:disabled /template/ Border#ToggleButtonBackground">
+        <Setter Property="Background" Value="{DynamicResource ExpanderHeaderBackground}" />
+    </Style>
+
+    <Style Selector="Button">
+        <Setter Property="CornerRadius" Value="5" />
+    </Style>
+
 </Styles>

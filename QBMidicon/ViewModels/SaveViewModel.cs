@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.DialogServices;
+using libQBAvalonia.Localization;
 using libQBAvalonia.WindowServices;
 using QBMidicon.Views;
 
@@ -13,7 +14,7 @@ public partial class SaveViewModel : ViewModelBase, IParameterReceiver, IResultP
     private readonly IDialogService _dialog;
 
     [ObservableProperty]
-    private string _title = "Save SMF File";
+    private string _title;
 
     [ObservableProperty]
     private SaveParameter _param = new();
@@ -25,12 +26,14 @@ public partial class SaveViewModel : ViewModelBase, IParameterReceiver, IResultP
     public SaveViewModel(IDialogService dialog)
     {
         _dialog = dialog;
+        _title = LocalizationManager.Instance["QBMidicon.Resources.Save_Title"] ?? "Save SMF File";
     }
 
     [RelayCommand]
     private async Task SelectFolderAsync()
     {
-        var path = await _dialog.ShowSelectFolderDialog("Select Folder", Param.FolderPath);
+        var dialogTitle = LocalizationManager.Instance["QBMidicon.Resources.Save_SelectFolder"] ?? "Select Folder";
+        var path = await _dialog.ShowSelectFolderDialog(dialogTitle, Param.FolderPath);
         if (!string.IsNullOrWhiteSpace(path))
         {
             Param.FolderPath = path;

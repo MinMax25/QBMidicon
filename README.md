@@ -1,14 +1,14 @@
 # QBMidicon
 
-[![Version](https://img.shields.io/badge/Version-2.0.1-brightgreen)](https://github.com/MinMax25/QBMidicon/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](QBMidicon/Resources/LICENSE.txt)
+[![Version](https://img.shields.io/badge/Version-3.0.0-brightgreen)](https://github.com/MinMax25/QBMidicon/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](QBMidicon/LICENSE.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
-[![MahApps.Metro](https://img.shields.io/badge/MahApps.Metro-2.4%2B-green)](https://github.com/MahApps/MahApps.Metro)
+[![Avalonia](https://img.shields.io/badge/Avalonia-12.2-green)](https://avaloniaui.net/)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4%2B-orange)](https://github.com/CommunityToolkit/dotnet)
-[![libMidi](https://img.shields.io/badge/libMidi-2.0.0-aqua)](https://github.com/MinMax25/libMidi)
-[![libQB](https://img.shields.io/badge/libQB-2.0.0-lavender)](https://github.com/MinMax25/libQB)
+[![libMidi](https://img.shields.io/badge/libMidi-2.1.0-aqua)](https://github.com/MinMax25/libMidi)
+[![libQBAvalonia](https://img.shields.io/badge/libQBAvalonia-2.0.0-lavender)](https://github.com/MinMax25/libQBAvalonia)
 
-SMF（Standard MIDI File）を読み込み、DAWで使いやすい形式にフィルタリング・変換するWindows用ツールです。  
+SMF（Standard MIDI File）を読み込み、DAWで使いやすい形式にフィルタリング・変換するWindows用ツールです。
 
 A Windows tool that loads Standard MIDI Files (SMF) and filters/converts them into a format that's easier to use in a DAW.
 
@@ -48,30 +48,23 @@ QBMidicon loads SMF files and lets you inspect their tracks and events, remove u
 
 ---
 
-## Version 2.0.1の主な変更 | Version 2.0.1 Highlights
+## Version 3.0.0の主な変更 | Version 3.0.0 Highlights
 
-- ファイルを保存すると、SourceページのPathが開いたファイルではなく出力ファイル名に変わる不具合を修正しました。
-- Fixed an issue where the Path on the Source page changed to an output file name instead of the opened file after saving.
-
----
-
-## Version 2.0.0の主な変更 | Version 2.0.0 Highlights
-
-- 設定の保存形式をJSONからTOMLへ変更しました。以前のJSON設定は自動移行されないため、アップデート後に設定をやり直してください。
-- 標準対応言語は日本語・英語です。このリリースでは追加言語パックを配布していません。
-- 英語版の操作マニュアルを追加しました。
-- libQBとlibMidiを2.0.0へ更新しました。
-- Settings are now stored in TOML instead of JSON. Existing JSON settings are not migrated automatically; configure your preferences again after updating.
-- Japanese and English are the built-in languages. No additional language packs are distributed with this release.
-- Added the English operation manual.
-- Updated libQB and libMidi to 2.0.0.
+- UIフレームワークを WPF から Avalonia（12.2）へ移行しました（`libQBAvalonia` 2.0.0、`libMidi` 2.1.0 採用）。
+- ユーザー設定ファイル（`Setting.toml` および `Config/Config.json`）の保存先を `%APPDATA%\QBMidicon\` へ変更しました。旧版（v2.x）の設定は自動移行されないため、必要に応じて手動でコピーまたは再設定してください（旧版のファイルは変更・削除されません）。
+- 配布音色定義（`Config/Instrument/GM.json`, `GS.json`, `XG.json`）は引き続きアプリケーション配置先に維持されます。
+- 第三者コンポーネントのライセンス通知（`Resources/ThirdPartyNotices.txt`）を整備しました。
+- Migrated the UI framework from WPF to Avalonia (12.2), adopting `libQBAvalonia` 2.0.0 and `libMidi` 2.1.0.
+- Moved user settings (`Setting.toml` and `Config/Config.json`) to `%APPDATA%\QBMidicon\`. Existing v2.x settings are not migrated automatically; copy them manually or reconfigure after updating (v2.x files are not modified or deleted).
+- Bundled instrument definitions (`Config/Instrument/GM.json`, `GS.json`, `XG.json`) remain in the application directory.
+- Added third-party component license notices (`Resources/ThirdPartyNotices.txt`).
 
 ---
 
 ## 動作環境 / Requirements
 
-- **日本語**：Windows OSのみ対応
-- **English**：Windows only
+- **日本語**：Windows x64、.NET 10 Desktop Runtime（フレームワーク依存配布）
+- **English**：Windows x64, .NET 10 Desktop Runtime (framework-dependent distribution)
 
 ---
 
@@ -81,28 +74,21 @@ QBMidicon loads SMF files and lets you inspect their tracks and events, remove u
 1. [Releases](https://github.com/MinMax25/QBMidicon/releases) から最新のZIPファイルをダウンロードします
 2. 任意の場所に展開し、`QBMidicon.exe` を実行します
 
+アンインストールする場合は展開フォルダを削除してください（レジストリは使用していません）。設定データも削除する場合は `%APPDATA%\QBMidicon` を削除してください。
+
 **English**
 1. Download the latest ZIP from the [Releases](https://github.com/MinMax25/QBMidicon/releases) page
 2. Extract it to any folder and run `QBMidicon.exe`
 
-アンインストールする場合はフォルダごと削除してください（レジストリは使用していません）。
-To uninstall, simply delete the extracted folder (the app does not use the Windows registry).
-
----
-
-## 免責事項 / Disclaimer
-
-**日本語**
-本ソフトウェアは「フリーソフト」であり、個人での利用に限り無償で使用可能とします。本ソフトウェアは、その不具合、または、本ソフトウェアを利用することによって生じたあらゆる損害について、作者または提供者は一切の責任を負いません。ソフトウェアの入手および利用は、利用者の自己の責任と費用により行ってください。本ソフトウェアは、予告なく提供を中止することがあります。
-
-**English**
-This software is freeware, free to use for personal purposes only. The author/provider assumes no responsibility for any defects or damages arising from the use of this software. Use of this software is at the user's own risk and expense. This software may be discontinued without prior notice.
+To uninstall, delete the extracted folder (the app does not use the Windows registry). To remove user settings as well, delete `%APPDATA%\QBMidicon`.
 
 ---
 
 ## ライセンス / License
 
-MIT License.
+QBMidicon のソースコードは MIT License の下で公開されています（[LICENSE.txt](QBMidicon/LICENSE.txt)）。同梱される第三者コンポーネントにはそれぞれのライセンスが適用されます（`Resources/ThirdPartyNotices.txt` を参照）。
+
+QBMidicon's own source code is licensed under the MIT License ([LICENSE.txt](QBMidicon/LICENSE.txt)). Bundled third-party components remain subject to their own terms (see `Resources/ThirdPartyNotices.txt`).
 
 ---
 

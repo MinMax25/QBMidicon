@@ -23,13 +23,14 @@
 <li>
                         Place QBMidicon.exe in the extracted folder to any location
                     </li>
-<li>In v2.0.0, the settings format changes from JSON to TOML. Existing JSON settings are not migrated automatically, so configure your theme, language, and other preferences again after updating.</li>
+<li>v3.0.0 requires Windows x64 and the .NET 10 Desktop Runtime.</li>
+<li>In v3.0.0, user settings (<code>Setting.toml</code> and <code>Config\Config.json</code>) are stored under <code>%APPDATA%\QBMidicon\</code>. Existing v2.x settings are not migrated automatically; copy them manually if needed or reconfigure after updating (existing v2.x files are not modified or deleted).</li>
 </ol>
 </li>
 <li>
                 Uninstall
                 <ul>
-<li>If it is no longer needed, delete the entire folder (the registry is not used)</li>
+<li>If it is no longer needed, delete the extracted folder (the registry is not used). To remove user settings as well, delete <code>%APPDATA%\QBMidicon</code>.</li>
 </ul>
 </li>
 </ul>

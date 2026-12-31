@@ -12,7 +12,7 @@
     Width="1100"
     Height="700"
     Background="{DynamicResource QBWorkspaceBackground}">
-    <Grid ColumnDefinitions="*,260" Margin="8">
+    <Grid ColumnDefinitions="*,280" Margin="8">
         <Grid Grid.Column="0" RowDefinitions="Auto,*" Margin="0,0,8,0">
             <HeaderedContentControl Grid.Row="0" Classes="GroupBox" Header="{loc:Loc Key=QBMidicon.Resources.Track_Filter}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -28,24 +28,30 @@
 
             <DataGrid
                 Grid.Row="1"
-                Margin="4"
-                AutoGenerateColumns="False"
+                Classes="Standard"
                 IsReadOnly="True"
-                CanUserSortColumns="False"
                 ItemsSource="{Binding Events}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Width="60" Header="No." Binding="{Binding Seqnum}" />
-                    <DataGridTextColumn Width="110" Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}" Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
-                    <DataGridTextColumn Width="90" Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}" Binding="{Binding AbsoluteTick}" />
-                    <DataGridTextColumn Width="50" Header="CH" Binding="{Binding Converter={StaticResource ChannelConverter}}" />
-                    <DataGridTextColumn Width="*" Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}" Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
+                    <DataGridTextColumn Width="64" MinWidth="52" Header="No." Binding="{Binding Seqnum}" />
+                    <DataGridTextColumn Width="120" MinWidth="90" Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}" Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
+                    <DataGridTextColumn Width="96" MinWidth="76" Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}" Binding="{Binding AbsoluteTick}" />
+                    <DataGridTextColumn Width="56" MinWidth="48" Header="CH" Binding="{Binding Converter={StaticResource ChannelConverter}}" />
+                    <DataGridTextColumn Width="*" MinWidth="180" Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}" Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
 
         <Grid Grid.Column="1" RowDefinitions="Auto,*">
-            <TextBlock Grid.Row="0" Margin="4" FontWeight="SemiBold" Text="{loc:Loc Key=QBMidicon.Resources.Track_Filter}" />
-            <ScrollViewer Grid.Row="1">
+            <TextBlock
+                Grid.Row="0"
+                Margin="4,6,4,6"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Text="{loc:Loc Key=QBMidicon.Resources.Track_Filter}" />
+            <ScrollViewer
+                Grid.Row="1"
+                VerticalScrollBarVisibility="Auto"
+                HorizontalScrollBarVisibility="Disabled">
                 <ScrollViewer.ContextMenu>
                     <ContextMenu>
                         <MenuItem Header="{loc:Loc Key=QBMidicon.Resources.Track_UncheckAll}" Command="{Binding UncheckAllFiltersCommand}" />
@@ -53,45 +59,64 @@
                     </ContextMenu>
                 </ScrollViewer.ContextMenu>
 
-                <StackPanel Spacing="4">
-                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_Meta}">
-                        <ListBox ItemsSource="{Binding FilterMeta}">
-                            <ListBox.ItemTemplate>
+                <StackPanel Margin="0,0,4,4" Spacing="6">
+                    <StackPanel.Styles>
+                        <Style Selector="ItemsControl.FilterCheckList CheckBox">
+                            <Setter Property="Margin" Value="2,2" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                        </Style>
+                    </StackPanel.Styles>
+
+                    <Expander
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_Meta}">
+                        <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterMeta}">
+                            <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </Expander>
 
-                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_ChannelVoice}">
-                        <ListBox ItemsSource="{Binding FilterChannelVoice}">
-                            <ListBox.ItemTemplate>
+                    <Expander
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_ChannelVoice}">
+                        <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterChannelVoice}">
+                            <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </Expander>
 
-                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_SysEx}">
-                        <ListBox ItemsSource="{Binding FilterSysEx}">
-                            <ListBox.ItemTemplate>
+                    <Expander
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_SysEx}">
+                        <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterSysEx}">
+                            <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </Expander>
 
-                    <Expander Header="{loc:Loc Key=QBMidicon.Resources.Common_ControlChange}">
-                        <ListBox ItemsSource="{Binding FilterControlChange}">
-                            <ListBox.ItemTemplate>
+                    <Expander
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Header="{loc:Loc Key=QBMidicon.Resources.Common_ControlChange}">
+                        <ItemsControl Classes="FilterCheckList" ItemsSource="{Binding FilterControlChange}">
+                            <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <CheckBox Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
                                 </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </Expander>
                 </StackPanel>
             </ScrollViewer>

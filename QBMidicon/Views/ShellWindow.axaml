@@ -57,6 +57,7 @@
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
                         Background="Transparent"
+                        ToolTip.Tip="{loc:Loc Key=QBMidicon.Resources.ShellHamburgerButtonName}"
                         Command="{Binding TogglePaneCommand}">
                         <PathIcon Width="20" Height="20" Data="{StaticResource MenuIcon}" />
                     </Button>

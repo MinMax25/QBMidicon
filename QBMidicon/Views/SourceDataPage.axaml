@@ -29,7 +29,7 @@
                 Header="{loc:Loc Key=QBMidicon.Resources.Source_FileInfo}">
                 <StackPanel Spacing="4">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Path}" />
+                        <TextBlock Width="100" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Path}" />
                         <TextBlock VerticalAlignment="Center" Text="{Binding FilePath}" />
                         <Button
                             Margin="8,0,0,0"
@@ -37,19 +37,19 @@
                             Command="{Binding ReloadCommand}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Format}" />
+                        <TextBlock Width="100" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Format}" />
                         <TextBlock VerticalAlignment="Center" Text="{Binding Format}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_TrackCount}" />
+                        <TextBlock Width="100" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_TrackCount}" />
                         <TextBlock VerticalAlignment="Center" Text="{Binding NumberOfTracks}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Division}" />
+                        <TextBlock Width="100" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_Division}" />
                         <TextBlock VerticalAlignment="Center" Text="{Binding Division}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_MidiType}" />
+                        <TextBlock Width="100" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Source_MidiType}" />
                         <TextBlock VerticalAlignment="Center" Text="{Binding MidiStd}" />
                     </StackPanel>
                 </StackPanel>
@@ -58,10 +58,9 @@
             <TabControl Grid.Row="1" Margin="4">
                 <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Source_Tracks}">
                     <DataGrid
-                        AutoGenerateColumns="False"
+                        Classes="Standard"
                         IsReadOnly="True"
                         SelectionMode="Single"
-                        CanUserSortColumns="False"
                         ItemsSource="{Binding Tracks}"
                         SelectedItem="{Binding SelectedTrack, Mode=TwoWay}">
                         <bh:Interaction.Behaviors>
@@ -76,19 +75,23 @@
                         </DataGrid.ContextMenu>
                         <DataGrid.Columns>
                             <DataGridTextColumn
-                                Width="50"
+                                Width="56"
+                                MinWidth="48"
                                 Header="No"
                                 Binding="{Binding TrackNumber, Converter={StaticResource Increment}}" />
                             <DataGridTextColumn
-                                Width="300"
+                                Width="320"
+                                MinWidth="160"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_TrackName}"
                                 Binding="{Binding}" />
                             <DataGridTextColumn
-                                Width="50"
+                                Width="56"
+                                MinWidth="48"
                                 Header="CH"
                                 Binding="{Binding Channel}" />
                             <DataGridTextColumn
-                                Width="80"
+                                Width="96"
+                                MinWidth="76"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Events}"
                                 Binding="{Binding Events.Count, StringFormat=N0}" />
                         </DataGrid.Columns>
@@ -97,19 +100,23 @@
 
                 <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Common_Tempo}">
                     <DataGrid
-                        AutoGenerateColumns="False"
-                        IsReadOnly="True"
-                        CanUserSortColumns="False"
-                        ItemsSource="{Binding Tempo}">
+                        Classes="Standard"
+                        ItemsSource="{Binding Tempo}"
+                        IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn
+                                Width="120"
+                                MinWidth="90"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}"
                                 Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
                             <DataGridTextColumn
+                                Width="96"
+                                MinWidth="76"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}"
                                 Binding="{Binding AbsoluteTick}" />
                             <DataGridTextColumn
                                 Width="*"
+                                MinWidth="180"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}"
                                 Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
                         </DataGrid.Columns>
@@ -118,19 +125,23 @@
 
                 <TabItem Header="{loc:Loc Key=QBMidicon.Resources.Common_Key}">
                     <DataGrid
-                        AutoGenerateColumns="False"
-                        IsReadOnly="True"
-                        CanUserSortColumns="False"
-                        ItemsSource="{Binding Key}">
+                        Classes="Standard"
+                        ItemsSource="{Binding Key}"
+                        IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn
+                                Width="120"
+                                MinWidth="90"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Measure}"
                                 Binding="{Binding Converter={StaticResource BreakedTimeConverter}}" />
                             <DataGridTextColumn
+                                Width="96"
+                                MinWidth="76"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Ticks}"
                                 Binding="{Binding AbsoluteTick}" />
                             <DataGridTextColumn
                                 Width="*"
+                                MinWidth="180"
                                 Header="{loc:Loc Key=QBMidicon.Resources.Common_Message}"
                                 Binding="{Binding Converter={StaticResource MidiMessageConverter}}" />
                         </DataGrid.Columns>

@@ -23,6 +23,7 @@
                         Grid.Column="1"
                         Margin="6,0,0,0"
                         Content="..."
+                        ToolTip.Tip="{loc:Loc Key=QBMidicon.Resources.Save_SelectFolder}"
                         Command="{Binding SelectFolderCommand}" />
                 </Grid>
             </StackPanel>

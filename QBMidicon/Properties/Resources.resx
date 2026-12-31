@@ -311,4 +311,22 @@
   <data name="Common_Tempo" xml:space="preserve"><value>Tempo</value></data>
   <data name="Common_Key" xml:space="preserve"><value>Key</value></data>
   <data name="Common_License" xml:space="preserve"><value>License</value></data>
+  <data name="Save_Title" xml:space="preserve"><value>Save SMF File</value></data>
+  <data name="Save_SelectFolder" xml:space="preserve"><value>Select Folder</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Source_ReloadConfirm" xml:space="preserve"><value>Reload the current file?</value></data>
+  <data name="Error_OpenFailed" xml:space="preserve"><value>Failed to open the file.</value></data>
+  <data name="Error_SaveFailed" xml:space="preserve"><value>Failed to save the file.</value></data>
+  <data name="Error_ReloadFailed" xml:space="preserve"><value>Failed to reload the file.</value></data>
+  <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>Failed to open the documentation.</value></data>
+  <data name="Setting_Notice_FileInvalid" xml:space="preserve"><value>The settings file could not be read and defaults were restored.&#x0A;File: {0}&#x0A;Backup: {1}</value></data>
+  <data name="Setting_Notice_LanguageInvalid" xml:space="preserve"><value>The configured language '{0}' is invalid. Falling back to English.</value></data>
+  <data name="Language_Notice_LanguageUnavailable" xml:space="preserve"><value>The configured language '{0}' is unavailable. Falling back to English.</value></data>
+  <data name="Language_Notice_LanguagePackDisabled" xml:space="preserve"><value>The selected language pack '{0}' could not be loaded. Falling back to English.</value></data>
+  <data name="Language_Notice_PackErrors" xml:space="preserve"><value>Some external language packs could not be loaded:</value></data>
+  <data name="Language_Notice_PackErrorItem" xml:space="preserve"><value>{0} ({1}): {2}</value></data>
+  <data name="Startup_Error_Failed" xml:space="preserve"><value>Failed to start the application.</value></data>
+  <data name="Setting_Error_BackupFailed" xml:space="preserve"><value>Failed to back up the settings file:&#x0A;{0}</value></data>
+  <data name="Setting_Error_ReadFailed" xml:space="preserve"><value>Failed to read the settings file:&#x0A;{0}</value></data>
+  <data name="Setting_Error_SaveFailed" xml:space="preserve"><value>Failed to save the settings file:&#x0A;{0}</value></data>
 </root>

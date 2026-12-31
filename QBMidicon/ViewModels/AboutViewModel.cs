@@ -1,8 +1,10 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.Localization;
 using QBMidicon.Views;
 
 namespace QBMidicon.ViewModels;
@@ -10,6 +12,9 @@ namespace QBMidicon.ViewModels;
 [DIWindow<About>]
 public partial class AboutViewModel : ViewModelBase
 {
+    [ObservableProperty]
+    private string _title = string.Empty;
+
     [ObservableProperty]
     private string _license = string.Empty;
 
@@ -20,7 +25,7 @@ public partial class AboutViewModel : ViewModelBase
     private string _version = string.Empty;
 
     [ObservableProperty]
-    private string _copyright = "© 2025-2026 Min Max";
+    private string _copyright = "Copyright (c) 2025-2026 Min Max";
 
     public AboutViewModel()
     {
@@ -50,16 +55,13 @@ public partial class AboutViewModel : ViewModelBase
         var assembly = typeof(App).Assembly;
         ApplicationName = assembly.GetName().Name ?? "QBMidicon";
 
-        var infoVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
-        if (!string.IsNullOrWhiteSpace(infoVersion))
-        {
-            Version = $"Version {infoVersion}";
-        }
-        else
-        {
-            var asmVersion = assembly.GetName().Version;
-            Version = asmVersion != null ? $"Version {asmVersion}" : "Version 3.0.0";
-        }
+        Title = LocalizationManager.Instance["QBMidicon.Resources.MenuHelpAbout"] ?? $"About {ApplicationName}";
+
+        var versionString = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+            ?? assembly.GetName().Version?.ToString()
+            ?? "3.0.0";
+        var versionTemplate = LocalizationManager.Instance["QBMidicon.Resources.About_Version"] ?? "Version {0}";
+        Version = string.Format(CultureInfo.CurrentCulture, versionTemplate, versionString);
 
         var path = Path.Combine(AppContext.BaseDirectory, "Resources", "LICENSE.txt");
         if (File.Exists(path))

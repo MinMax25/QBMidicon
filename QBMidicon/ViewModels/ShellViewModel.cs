@@ -188,7 +188,7 @@ public partial class ShellViewModel : ViewModelBase
         {
             CanSave = false;
             Trace.TraceError($"Failed to open SMF '{path}': {ex}");
-            await _dialog.ShowErrorAsync(Text("FileNotFound", "Failed to open the file."));
+            await _dialog.ShowErrorAsync(Text("Error_OpenFailed", "Failed to open the file."));
         }
     }
 
@@ -263,7 +263,7 @@ public partial class ShellViewModel : ViewModelBase
         catch (Exception ex)
         {
             Trace.TraceError($"Failed to save SMF to '{param.FolderPath}': {ex}");
-            await _dialog.ShowErrorAsync(Text("Title_Dialog_Error", "Failed to save the file."));
+            await _dialog.ShowErrorAsync(Text("Error_SaveFailed", "Failed to save the file."));
             return false;
         }
     }
@@ -302,7 +302,7 @@ public partial class ShellViewModel : ViewModelBase
         catch (Exception ex)
         {
             Trace.TraceError($"Failed to open manual '{path}': {ex}");
-            await _dialog.ShowErrorAsync(Text("FileNotFound", "Failed to open the document."));
+            await _dialog.ShowErrorAsync(Text("Error_OpenDocumentFailed", "Failed to open the documentation."));
         }
     }
 

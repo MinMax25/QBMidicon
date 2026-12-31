@@ -121,7 +121,9 @@ public partial class SourceDataViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanExecuteReload))]
     public async Task ReloadAsync()
     {
-        if (await _dialog.ShowConfirmAsync(string.Empty, Text("Source_Reload", "Reload")) != true)
+        if (await _dialog.ShowConfirmAsync(
+                Text("Source_ReloadConfirm", "Reload the current file?"),
+                Text("Source_Reload", "Reload")) != true)
         {
             return;
         }
@@ -137,7 +139,7 @@ public partial class SourceDataViewModel : ViewModelBase
         catch (Exception ex)
         {
             Trace.TraceError($"Failed to reload SMF '{FilePath}': {ex}");
-            await _dialog.ShowErrorAsync(Text("FileNotFound", "Failed to reload the file."));
+            await _dialog.ShowErrorAsync(Text("Error_ReloadFailed", "Failed to reload the file."));
         }
     }
 
