@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using QBMidicon.Utilities;
 using QBMidicon.ViewModels;
 
 namespace QBMidicon.Views;
@@ -18,6 +19,7 @@ public partial class SavePage : Window
 
     private void OnWindowOpened(object sender, EventArgs e)
     {
+        WindowBoundsHelper.ApplyToWindow(this);
         Activate();
     }
 

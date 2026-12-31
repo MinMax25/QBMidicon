@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using QBMidicon.Utilities;
 
 namespace QBMidicon.Views;
 
@@ -9,6 +10,12 @@ public partial class About : Window
     {
         InitializeComponent();
         KeyDown += OnWindowKeyDown;
+        Opened += OnWindowOpened;
+    }
+
+    private void OnWindowOpened(object sender, EventArgs e)
+    {
+        WindowBoundsHelper.ApplyToWindow(this);
     }
 
     private void OnWindowKeyDown(object sender, KeyEventArgs e)

@@ -11,6 +11,8 @@
     WindowStartupLocation="CenterOwner"
     Width="1100"
     Height="700"
+    MinWidth="640"
+    MinHeight="420"
     Background="{DynamicResource QBWorkspaceBackground}">
     <Grid ColumnDefinitions="*,280" Margin="8">
         <Grid Grid.Column="0" RowDefinitions="Auto,*" Margin="0,0,8,0">

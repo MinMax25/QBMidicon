@@ -17,6 +17,7 @@ using Microsoft.Extensions.DependencyInjection;
 using QBMidicon.Contracts.Services;
 using QBMidicon.Models;
 using QBMidicon.Services;
+using QBMidicon.Utilities;
 using QBMidicon.ViewModels;
 using QBMidicon.Views;
 
@@ -571,6 +572,204 @@ public sealed class Phase4UiAndLocalizationTests
             finally
             {
                 app.RequestedThemeVariant = originalTheme;
+                SettingService.ApplyLanguage("en-US");
+            }
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task R13_SrtOffsetNumericValidationHandlesIntermediateInvalidOutOfRangeAndCommitCancel()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            SettingService.ApplyLanguage("en-US");
+
+            var originalOffset = SMFConverter.Def.Setting.SRTOffset;
+            SMFConverter.Def.Setting.SRTOffset = 100;
+
+            var vm = new ConvertSettingPageViewModel();
+            var page = new ConvertSettingPage(vm);
+            var host = new Window { Width = 1000, Height = 700, Content = page };
+
+            try
+            {
+                host.Show();
+                host.UpdateLayout();
+
+                var textBox = page.FindControl<TextBox>("SrtOffsetTextBox");
+                var errorText = page.FindControl<TextBlock>("SrtOffsetErrorText");
+                Assert.NotNull(textBox);
+                Assert.NotNull(errorText);
+                Assert.Equal("100", vm.SRTOffsetText);
+                Assert.False(vm.HasSRTOffsetError);
+                Assert.False(DataValidationErrors.GetHasErrors(textBox));
+
+                // 編集途中の空欄・負号のみは許容し、直前の妥当値を破壊しない
+                vm.SRTOffsetText = string.Empty;
+                Assert.Equal(100, vm.SRTOffset);
+                Assert.Equal(100, SMFConverter.Def.Setting.SRTOffset);
+                Assert.False(vm.HasSRTOffsetError);
+                Assert.False(DataValidationErrors.GetHasErrors(textBox));
+
+                vm.SRTOffsetText = "-";
+                Assert.Equal(100, vm.SRTOffset);
+                Assert.Equal(100, SMFConverter.Def.Setting.SRTOffset);
+                Assert.False(vm.HasSRTOffsetError);
+
+                // 負値の妥当な整数は即時反映
+                vm.SRTOffsetText = "-250";
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
+                Assert.False(vm.HasSRTOffsetError);
+
+                // 不正文字：設定を破壊せず、生の例外ではなくローカライズ済み短文エラーを表示
+                vm.SRTOffsetText = "abc";
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
+                Assert.True(vm.HasSRTOffsetError);
+                Assert.Equal("Enter a valid integer.", vm.SRTOffsetError);
+                Assert.DoesNotContain("Exception", vm.SRTOffsetError, StringComparison.OrdinalIgnoreCase);
+
+                // 日本語切替時にエラー文言も即時更新
+                SettingService.ApplyLanguage("ja-JP");
+                Assert.Equal("整数を入力してください。", vm.SRTOffsetError);
+
+                // 範囲外値：設定を破壊せず範囲外エラーを表示
+                vm.SRTOffsetText = "9999999999999";
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal(-250, SMFConverter.Def.Setting.SRTOffset);
+                Assert.True(vm.HasSRTOffsetError);
+                Assert.Equal("入力値が範囲外です。", vm.SRTOffsetError);
+
+                // 不正状態のまま確定（フォーカス移動相当）しても直前の妥当値へ復元し設定を保護
+                vm.CommitSRTOffset();
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal("-250", vm.SRTOffsetText);
+                Assert.False(vm.HasSRTOffsetError);
+
+                // 空欄で取消（Escape相当）しても直前の妥当値へ復元
+                vm.SRTOffsetText = string.Empty;
+                vm.CancelSRTOffsetEdit();
+                Assert.Equal(-250, vm.SRTOffset);
+                Assert.Equal("-250", vm.SRTOffsetText);
+                Assert.False(vm.HasSRTOffsetError);
+
+                // 符号付き正数の確定で正規化・即時反映
+                vm.SRTOffsetText = " +500 ";
+                vm.CommitSRTOffset();
+                Assert.Equal(500, vm.SRTOffset);
+                Assert.Equal("500", vm.SRTOffsetText);
+                Assert.Equal(500, SMFConverter.Def.Setting.SRTOffset);
+                Assert.False(vm.HasSRTOffsetError);
+            }
+            finally
+            {
+                host.Close();
+                vm.Dispose();
+                SMFConverter.Def.Setting.SRTOffset = originalOffset;
+                SettingService.ApplyLanguage("en-US");
+            }
+        }, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task R14_WindowBoundsHelperClampsHighDpiSmallWorkAreaAndMultiMonitorNegativeCoords()
+    {
+        // 1. 100% DPI (1920x1032): 全ウィンドウの通常サイズを維持
+        var work100 = new PixelRect(0, 0, 1920, 1032);
+        var shell100 = WindowBoundsHelper.FitToWorkingArea(1300, 800, 840, 600, work100, 1.0);
+        Assert.Equal(1300, shell100.Width);
+        Assert.Equal(800, shell100.Height);
+        Assert.True(shell100.Position.X >= 0 && shell100.Position.Y >= 0);
+
+        var detail100 = WindowBoundsHelper.FitToWorkingArea(1100, 700, 640, 420, work100, 1.0);
+        Assert.Equal(1100, detail100.Width);
+        Assert.Equal(700, detail100.Height);
+        Assert.True(detail100.Position.Y >= 0);
+
+        // 2. 150% DPI (1920x1032 => 1280x688 DIP): TrackDetail(1100x700) と Shell(1300x800) が作業領域内に収まりタイトルバーが画面外に出ない
+        var detail150 = WindowBoundsHelper.FitToWorkingArea(1100, 700, 640, 420, work100, 1.5, new PixelPoint(100, -40));
+        Assert.Equal(1100, detail150.Width);
+        Assert.True(detail150.Height <= 648, $"TrackDetail height ({detail150.Height}) exceeded 150% working area.");
+        Assert.True(detail150.Position.Y >= work100.Y);
+        var detail150OuterH = (int)Math.Ceiling((detail150.Height + WindowBoundsHelper.DefaultFrameHeightDip) * 1.5);
+        Assert.True(detail150.Position.Y + detail150OuterH <= work100.Bottom);
+
+        var shell150 = WindowBoundsHelper.FitToWorkingArea(1300, 800, 840, 600, work100, 1.5);
+        Assert.True(shell150.Width <= 1264);
+        Assert.True(shell150.Height <= 648);
+        Assert.True(shell150.Position.X >= work100.X && shell150.Position.Y >= work100.Y);
+
+        var save150 = WindowBoundsHelper.FitToWorkingArea(720, 440, 0, 0, work100, 1.5);
+        Assert.Equal(720, save150.Width);
+        Assert.Equal(440, save150.Height);
+        Assert.True(save150.Position.X >= work100.X && save150.Position.Y >= work100.Y);
+
+        // 3. 125% DPI (1920x1032 => 1536x825.6 DIP): Shell(1300x800) の高さが収まる
+        var shell125 = WindowBoundsHelper.FitToWorkingArea(1300, 800, 840, 600, work100, 1.25);
+        Assert.Equal(1300, shell125.Width);
+        Assert.True(shell125.Height <= 785);
+        Assert.True(shell125.Position.Y >= work100.Y);
+
+        // 4. 小さい作業領域 (1024x600 @ 150% => 682x400 DIP): MinWidth/MinHeight も安全にクランプ
+        var smallWork = new PixelRect(0, 0, 1024, 600);
+        var smallSave = WindowBoundsHelper.FitToWorkingArea(720, 440, 0, 0, smallWork, 1.5);
+        Assert.True(smallSave.Width <= 666);
+        Assert.True(smallSave.Height <= 360);
+        Assert.True(smallSave.Position.X >= 0 && smallSave.Position.Y >= 0);
+
+        // 5. 複数モニター・負座標 ((-1920, -100, 1920, 1032) @ 150%)
+        var leftMonitor = new PixelRect(-1920, -100, 1920, 1032);
+        var multiDetail = WindowBoundsHelper.FitToWorkingArea(1100, 700, 640, 420, leftMonitor, 1.5, new PixelPoint(-2000, -250));
+        Assert.True(multiDetail.Position.X >= leftMonitor.X);
+        Assert.True(multiDetail.Position.Y >= leftMonitor.Y);
+        var multiOuterW = (int)Math.Ceiling((multiDetail.Width + WindowBoundsHelper.DefaultFrameWidthDip) * 1.5);
+        var multiOuterH = (int)Math.Ceiling((multiDetail.Height + WindowBoundsHelper.DefaultFrameHeightDip) * 1.5);
+        Assert.True(multiDetail.Position.X + multiOuterW <= leftMonitor.Right);
+        Assert.True(multiDetail.Position.Y + multiOuterH <= leftMonitor.Bottom);
+
+        // 6. 縮小高さ時でも SavePage のフッター(Save/Cancel)が可視・クリップなしを維持すること
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBMidicon.Resources", QBMidicon.Resources.ResourceManager);
+            LocalizationManager.Instance.Initialize(Path.Combine(AppContext.BaseDirectory, "Languages"));
+            SettingService.ApplyLanguage("ja-JP");
+
+            var vm = new SaveViewModel(new FakeDialogService());
+            var saveWindow = new SavePage
+            {
+                DataContext = vm,
+                Width = smallSave.Width,
+                Height = smallSave.Height
+            };
+
+            try
+            {
+                saveWindow.Show();
+                saveWindow.UpdateLayout();
+
+                var saveBtn = saveWindow.FindControl<Button>("SaveButton");
+                var cancelBtn = saveWindow.FindControl<Button>("CancelButton");
+                Assert.NotNull(saveBtn);
+                Assert.NotNull(cancelBtn);
+                Assert.True(saveBtn.IsVisible);
+                Assert.True(cancelBtn.IsVisible);
+
+                foreach (var btn in new[] { saveBtn, cancelBtn })
+                {
+                    var tl = btn.TranslatePoint(new Point(0, 0), saveWindow);
+                    var br = btn.TranslatePoint(new Point(btn.Bounds.Width, btn.Bounds.Height), saveWindow);
+                    Assert.NotNull(tl);
+                    Assert.NotNull(br);
+                    Assert.True(tl.Value.Y >= 0 && br.Value.Y <= saveWindow.Bounds.Height + 0.5);
+                    Assert.True(tl.Value.X >= 0 && br.Value.X <= saveWindow.Bounds.Width + 0.5);
+                }
+            }
+            finally
+            {
+                saveWindow.Close();
                 SettingService.ApplyLanguage("en-US");
             }
         }, TestContext.Current.CancellationToken);

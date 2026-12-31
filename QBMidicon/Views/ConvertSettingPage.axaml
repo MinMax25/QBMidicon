@@ -49,7 +49,19 @@
                     <StackPanel HorizontalAlignment="Left" Spacing="4">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <TextBlock Width="90" VerticalAlignment="Center" Text="{loc:Loc Key=QBMidicon.Resources.Convert_SRTOffset}" />
-                            <TextBox Width="80" Text="{Binding SRTOffset, Mode=TwoWay}" />
+                            <TextBox
+                                x:Name="SrtOffsetTextBox"
+                                Width="100"
+                                Text="{Binding SRTOffsetText, Mode=TwoWay}"
+                                LostFocus="OnSrtOffsetLostFocus"
+                                KeyDown="OnSrtOffsetKeyDown" />
+                            <TextBlock
+                                x:Name="SrtOffsetErrorText"
+                                VerticalAlignment="Center"
+                                Foreground="#E05252"
+                                FontSize="12"
+                                Text="{Binding SRTOffsetError}"
+                                IsVisible="{Binding HasSRTOffsetError}" />
                         </StackPanel>
                         <CheckBox Content="{loc:Loc Key=QBMidicon.Resources.Convert_RemoveComment}" IsChecked="{Binding SRTRemoveComment, Mode=TwoWay}" />
                     </StackPanel>

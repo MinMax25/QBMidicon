@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using QBMidicon.Contracts.Views;
+using QBMidicon.Utilities;
 using QBMidicon.ViewModels;
 
 namespace QBMidicon.Views;
@@ -9,6 +10,12 @@ public partial class ShellWindow : Window, IShellWindow
     public ShellWindow()
     {
         InitializeComponent();
+        Opened += OnWindowOpened;
+    }
+
+    private void OnWindowOpened(object sender, EventArgs e)
+    {
+        WindowBoundsHelper.ApplyToWindow(this);
     }
 
     public ShellWindow(ShellViewModel viewModel)

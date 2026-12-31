@@ -404,4 +404,6 @@
   <data name="Filter_CC_OmniOn" xml:space="preserve"><value>Omni On</value></data>
   <data name="Filter_CC_Mono" xml:space="preserve"><value>Mono Mode</value></data>
   <data name="Filter_CC_Poly" xml:space="preserve"><value>Poly Mode</value></data>
+  <data name="Convert_Error_SRTOffsetInvalid" xml:space="preserve"><value>Enter a valid integer.</value></data>
+  <data name="Convert_Error_SRTOffsetOutOfRange" xml:space="preserve"><value>Value is out of range.</value></data>
 </root>

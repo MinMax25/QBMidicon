@@ -404,4 +404,6 @@
   <data name="Filter_CC_OmniOn" xml:space="preserve"><value>オムニオン</value></data>
   <data name="Filter_CC_Mono" xml:space="preserve"><value>モノモード</value></data>
   <data name="Filter_CC_Poly" xml:space="preserve"><value>ポリモード</value></data>
+  <data name="Convert_Error_SRTOffsetInvalid" xml:space="preserve"><value>整数を入力してください。</value></data>
+  <data name="Convert_Error_SRTOffsetOutOfRange" xml:space="preserve"><value>入力値が範囲外です。</value></data>
 </root>
